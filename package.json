@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "eslint .",
+    "lint": "eslint . --ignore-pattern \"src/vendor/**\"",
     "preview": "vite preview",
     "test:e2e": "node e2e/smoke.mjs"
   },

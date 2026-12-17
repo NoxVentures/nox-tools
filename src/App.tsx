@@ -8,7 +8,7 @@ function Root() {
   const isDesktop = useDesktop()
   if (!isDesktop) return <DesktopGate />
   return (
-    <AppShell title="首页">
+    <AppShell>
       <Home />
     </AppShell>
   )

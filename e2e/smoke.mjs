@@ -1,5 +1,6 @@
-// NV-214 viewport smoke: serves dist/ on 127.0.0.1 and checks the desktop gate,
-// shell dimensions, disabled state and flat colour for 390/768/1023/1024 × dark/light.
+// NV-214 viewport smoke (shell updated in NV-205 to the CHG-45 product rail + top-bar nav): serves dist/ on
+// 127.0.0.1 and checks the desktop gate, shell dimensions, disabled state and flat colour for
+// 390/768/1023/1024 × dark/light.
 // All non-local requests are aborted; no backend, chain or wallet is contacted.
 import { createServer } from 'node:http'
 import { readFile, stat, mkdir } from 'node:fs/promises'
@@ -9,7 +10,7 @@ import { chromium } from 'playwright'
 const DIST = resolve(process.cwd(), 'dist')
 const SHOT_DIR = process.env.SMOKE_SCREENSHOT_DIR || ''
 const GATE_TEXT = '请在桌面端操作'
-const DISABLED_TEXT = '示例禁用按钮'
+const DISABLED_TEXT = '迁移中'
 const WIDTHS = [390, 768, 1023, 1024]
 const THEMES = ['dark', 'light']
 const FLAT = { dark: 'rgb(154, 166, 173)', light: 'rgb(93, 107, 117)' }
@@ -80,13 +81,8 @@ async function main() {
         if (width <= 1023) {
           record(`${label} shows desktop notice`, text.includes(GATE_TEXT))
           record(`${label} no disabled demo button`, !text.includes(DISABLED_TEXT))
-          const sidebars = await page.evaluate(
-            () =>
-              [...document.querySelectorAll('aside, [data-testid="sidebar"]')].filter(
-                (el) => Math.round(el.getBoundingClientRect().width) === 212,
-              ).length,
-          )
-          record(`${label} no 212px sidebar`, sidebars === 0, sidebars)
+          const shell = await page.evaluate(() => document.querySelectorAll('nox-product-rail, [data-testid="topbar"]').length)
+          record(`${label} no rail or top bar`, shell === 0, shell)
         } else {
           record(`${label} no desktop notice`, !text.includes(GATE_TEXT))
           const m = await page.evaluate(() => {
@@ -95,11 +91,12 @@ async function main() {
               for (let n = el; n; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity)
               return o
             }
-            const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '示例禁用按钮')
+            const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '迁移中')
             const hint = document.querySelector('[data-testid="disabled-hint"]')
             const flat = document.querySelector('[data-testid="flat-text"]')
             return {
-              sidebarW: document.querySelector('[data-testid="sidebar"]').getBoundingClientRect().width,
+              railW: document.querySelector('nox-product-rail').getBoundingClientRect().width,
+              railCurrent: document.querySelector('nox-product-rail').getAttribute('current'),
               topbarH: document.querySelector('[data-testid="topbar"]').getBoundingClientRect().height,
               hasBtn: !!btn,
               btnOpacity: btn ? effOpacity(btn) : null,
@@ -109,7 +106,7 @@ async function main() {
               flatColor: flat ? getComputedStyle(flat).color : null,
             }
           })
-          record(`${label} sidebar 212px`, near(m.sidebarW, 212, 1), m.sidebarW)
+          record(`${label} product rail 56px, current=tools`, near(m.railW, 56, 1) && m.railCurrent === 'tools', m.railW)
           record(`${label} topbar 48px`, near(m.topbarH, 48, 1), m.topbarH)
           record(`${label} disabled button present`, m.hasBtn)
           record(`${label} disabled opacity 0.5`, m.btnOpacity !== null && near(m.btnOpacity, 0.5, 0.01), m.btnOpacity)
@@ -118,10 +115,13 @@ async function main() {
           record(`${label} hint opacity 1`, m.hintOpacity !== null && near(m.hintOpacity, 1, 0.001), m.hintOpacity)
           record(`${label} flat colour`, m.flatColor === FLAT[theme], m.flatColor)
 
-          // Focus ring: first Tab lands on a shell control with a 2px accent outline.
+          // Focus ring: first Tab lands on a shell control (rail) with a 2px accent outline.
           await page.keyboard.press('Tab')
           const focus = await page.evaluate(() => {
-            const s = getComputedStyle(document.activeElement)
+            // The first stop is the product rail's Hub link, inside its open shadow root.
+            let el = document.activeElement
+            while (el && el.shadowRoot && el.shadowRoot.activeElement) el = el.shadowRoot.activeElement
+            const s = getComputedStyle(el)
             return { style: s.outlineStyle, width: s.outlineWidth, color: s.outlineColor }
           })
           record(
@@ -138,14 +138,14 @@ async function main() {
           await page.waitForFunction((t) => document.body.innerText.includes(t), GATE_TEXT)
           const after = await page.evaluate(() => ({
             text: document.body.innerText,
-            sidebar: !!document.querySelector('[data-testid="sidebar"]'),
+            rail: !!document.querySelector('nox-product-rail'),
           }))
           record(
             `${label} resize to 1023 shows notice only`,
-            after.text.includes(GATE_TEXT) && !after.text.includes(DISABLED_TEXT) && !after.sidebar,
+            after.text.includes(GATE_TEXT) && !after.text.includes(DISABLED_TEXT) && !after.rail,
           )
           await page.setViewportSize({ width: 1024, height: 800 })
-          await page.waitForSelector('[data-testid="sidebar"]')
+          await page.waitForSelector('[data-testid="topbar"]')
         }
 
         if (SHOT_DIR) await page.screenshot({ path: join(SHOT_DIR, `${theme}-${width}.png`) })
