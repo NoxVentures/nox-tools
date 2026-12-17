@@ -18,160 +18,94 @@
   color: var(--text);
 }
 
-/* Desktop operations shell (NV-079): 212px sidebar, 48px topbar */
+/* Operations shell (CHG-45): product rail on the left, 48px top bar with page navigation. */
 .shell {
-  --shell-sidebar: var(--sidebar-w);
-  display: grid;
-  grid-template-columns: var(--shell-sidebar) minmax(0, 1fr);
-  grid-template-rows: var(--topbar-h) minmax(0, 1fr);
-  grid-template-areas:
-    'sidebar topbar'
-    'sidebar content';
+  display: flex;
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
   font-family: var(--ui-font);
 }
 
-.shell[data-collapsed='1'] {
-  --shell-sidebar: 48px;
-}
-
-.sidebar {
-  grid-area: sidebar;
-  width: var(--shell-sidebar);
+.main {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--topbar-h);
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 16px 0 20px;
   background: var(--surface);
-  border-right: 1px solid var(--line);
-  overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
-  height: var(--topbar-h);
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
   font-weight: 700;
   font-size: 15px;
   white-space: nowrap;
 }
 
-.brandShort {
-  display: none;
-}
-
-.shell[data-collapsed='1'] .brand {
-  justify-content: center;
-  padding: 0;
-}
-
-.shell[data-collapsed='1'] .brandShort {
-  display: inline;
-}
-
-.shell[data-collapsed='1'] .brandFull {
-  display: none;
-}
-
 .nav {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 8px;
+  align-items: stretch;
+  gap: 4px;
+  height: 100%;
 }
 
 .navLink {
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 6px;
-  color: var(--text);
+  padding: 0 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--text-2);
+  font-size: 14px;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .navLink:hover {
-  background: var(--surface-hover);
+  color: var(--text);
 }
 
 .navLink[aria-current='page'] {
-  color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
 }
 
-.navIcon {
-  width: 16px;
-  text-align: center;
-  flex: none;
+.topbarSpacer {
+  flex: 1;
 }
 
-.shell[data-collapsed='1'] .nav {
-  padding: 8px 4px;
-}
-
-.shell[data-collapsed='1'] .navLink {
-  justify-content: center;
-  padding: 0;
-}
-
-.shell[data-collapsed='1'] .navText {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-
-.collapseBtn,
 .iconBtn {
   appearance: none;
+  width: 32px;
+  height: 32px;
   border: 0;
+  border-radius: 6px;
   background: transparent;
   color: var(--text);
   font: inherit;
   cursor: pointer;
-  border-radius: 6px;
 }
 
-.collapseBtn {
-  margin: auto 8px 8px;
-  height: 32px;
-}
-
-.collapseBtn:hover,
 .iconBtn:hover {
   background: var(--surface-hover);
 }
 
-.topbar {
-  grid-area: topbar;
-  height: var(--topbar-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-}
-
-.pageTitle {
-  margin: 0;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.iconBtn {
-  width: 32px;
-  height: 32px;
-}
-
 .content {
-  grid-area: content;
+  flex: 1;
   min-width: 0;
-  padding: 24px;
+  padding: 20px 24px 32px;
   background: var(--bg);
 }
 
@@ -221,4 +155,43 @@
   font-size: 13px;
   color: var(--text);
   opacity: 1;
+}
+
+/* Home tool directory */
+.toolGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.toolCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+a.toolCard:hover {
+  border-color: var(--accent);
+}
+
+.toolName {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.toolDesc {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.toolGo {
+  margin-top: auto;
+  font-size: 13px;
+  color: var(--accent);
 }

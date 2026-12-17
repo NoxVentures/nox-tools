@@ -1,26 +1,47 @@
+import { lazy, Suspense } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { useDesktop } from './shell/useDesktop'
 import DesktopGate from './shell/DesktopGate'
 import AppShell from './shell/AppShell'
 import Home from './pages/Home'
+import { ToastProvider } from './components/Toast'
+
+// ethers + xlsx live only in the wallet chunk.
+const WalletsPage = lazy(() => import('./pages/wallets/WalletsPage'))
+
+function Desktop() {
+  return (
+    <ToastProvider>
+      <AppShell>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/wallets"
+            element={
+              <Suspense fallback={<p role="status">加载中…</p>}>
+                <WalletsPage />
+              </Suspense>
+            }
+          />
+          {/* Robots path of this tool, kept as an alias. */}
+          <Route path="/tools/importWallet" element={<Navigate to="/wallets" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AppShell>
+    </ToastProvider>
+  )
+}
 
 function Root() {
+  // NV-080 D2: below 1024px nothing but the notice is mounted (no tools, no wallet data in the DOM).
   const isDesktop = useDesktop()
-  if (!isDesktop) return <DesktopGate />
-  return (
-    <AppShell title="首页">
-      <Home />
-    </AppShell>
-  )
+  return isDesktop ? <Desktop /> : <DesktopGate />
 }
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Root />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <Root />
     </BrowserRouter>
   )
 }
