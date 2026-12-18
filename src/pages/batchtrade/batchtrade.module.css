@@ -97,14 +97,14 @@
 /* Takes the free width; cut with … (full address in the title) before it wraps. */
 .address {
   width: 100%;
-  min-width: 140px;
+  min-width: 112px;
   max-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.walletHead + * th,
+.walletHead + * :is(th, td),
 .results th {
   white-space: nowrap;
 }
