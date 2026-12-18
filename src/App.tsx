@@ -8,6 +8,8 @@ import { ToastProvider } from './components/Toast'
 
 // ethers + xlsx live only in the wallet chunk.
 const WalletsPage = lazy(() => import('./pages/wallets/WalletsPage'))
+// wagmi + react-query live only in the disperse chunk.
+const DispersePage = lazy(() => import('./pages/disperse/DispersePage'))
 
 function Desktop() {
   return (
@@ -23,8 +25,17 @@ function Desktop() {
               </Suspense>
             }
           />
-          {/* Robots path of this tool, kept as an alias. */}
+          <Route
+            path="/disperse"
+            element={
+              <Suspense fallback={<p role="status">加载中…</p>}>
+                <DispersePage />
+              </Suspense>
+            }
+          />
+          {/* Robots paths of these tools, kept as aliases. */}
           <Route path="/tools/importWallet" element={<Navigate to="/wallets" replace />} />
+          <Route path="/tools/disperse" element={<Navigate to="/disperse" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>
