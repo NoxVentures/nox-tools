@@ -67,6 +67,8 @@ export function createWorld(options = {}) {
     receipts: 'success', // success | revert | missing
     revertApprove: false,
     failBalanceOf: [], // owners whose token balance read fails
+    nativeOf: {}, // native balance per owner (lower case), default nativeBalance
+    failNative: [], // owners whose native balance read fails
     mode: 'ok', // ok | error
     sendError: () => null, // (decoded tx) → error message, transaction not accepted
     raw: [], // every signed transaction that reached the fixture: { raw, hash, from, tx }
@@ -135,7 +137,7 @@ export function createWorld(options = {}) {
       case 'eth_estimateGas':
         return ok('0xb71b')
       case 'eth_getBalance':
-        return ok(hex(w.nativeBalance))
+        return w.failNative.includes(low(params[0])) ? fail(-32000, 'fixture: balance unavailable') : ok(hex(w.nativeOf[low(params[0])] ?? w.nativeBalance))
       case 'eth_getTransactionCount':
         return ok(hex(nonces.get(low(params[0])) ?? 0))
       case 'eth_getBlockByNumber':

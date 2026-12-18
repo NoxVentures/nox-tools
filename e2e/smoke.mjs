@@ -10,7 +10,6 @@ import { chromium } from 'playwright'
 const DIST = resolve(process.cwd(), 'dist')
 const SHOT_DIR = process.env.SMOKE_SCREENSHOT_DIR || ''
 const GATE_TEXT = '请在桌面端操作'
-const DISABLED_TEXT = '迁移中'
 const WIDTHS = [390, 768, 1023, 1024]
 const THEMES = ['dark', 'light']
 const FLAT = { dark: 'rgb(154, 166, 173)', light: 'rgb(93, 107, 117)' }
@@ -80,32 +79,39 @@ async function main() {
 
         if (width <= 1023) {
           record(`${label} shows desktop notice`, text.includes(GATE_TEXT))
-          record(`${label} no disabled demo button`, !text.includes(DISABLED_TEXT))
           const shell = await page.evaluate(() => document.querySelectorAll('nox-product-rail, [data-testid="topbar"]').length)
           record(`${label} no rail or top bar`, shell === 0, shell)
         } else {
           record(`${label} no desktop notice`, !text.includes(GATE_TEXT))
-          const m = await page.evaluate(() => {
+          // The disabled style is checked on CT Swap: its start button is off until the OKX route is connected.
+          await page.goto(`${origin}/ctswap`, { waitUntil: 'networkidle' })
+          const off = await page.evaluate(() => {
             const effOpacity = (el) => {
               let o = 1
               for (let n = el; n; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity)
               return o
             }
-            const btn = [...document.querySelectorAll('button')].find((b) => b.textContent.trim() === '迁移中')
-            const hint = document.querySelector('[data-testid="disabled-hint"]')
-            const flat = document.querySelector('[data-testid="flat-text"]')
+            const btn = document.querySelector('[data-testid="start"]')
+            const hint = document.querySelector('[data-testid="problem"]')
             return {
-              railW: document.querySelector('nox-product-rail').getBoundingClientRect().width,
-              railCurrent: document.querySelector('nox-product-rail').getAttribute('current'),
-              topbarH: document.querySelector('[data-testid="topbar"]').getBoundingClientRect().height,
               hasBtn: !!btn,
               btnOpacity: btn ? effOpacity(btn) : null,
               btnCursor: btn ? getComputedStyle(btn).cursor : null,
               btnDisabled: btn ? btn.disabled || btn.getAttribute('aria-disabled') === 'true' : false,
               hintOpacity: hint ? effOpacity(hint) : null,
+            }
+          })
+          await page.goto(`${origin}/`, { waitUntil: 'networkidle' })
+          const home = await page.evaluate(() => {
+            const flat = document.querySelector('[data-testid="flat-text"]')
+            return {
+              railW: document.querySelector('nox-product-rail').getBoundingClientRect().width,
+              railCurrent: document.querySelector('nox-product-rail').getAttribute('current'),
+              topbarH: document.querySelector('[data-testid="topbar"]').getBoundingClientRect().height,
               flatColor: flat ? getComputedStyle(flat).color : null,
             }
           })
+          const m = { ...off, ...home }
           record(`${label} product rail 56px, current=tools`, near(m.railW, 56, 1) && m.railCurrent === 'tools', m.railW)
           record(`${label} topbar 48px`, near(m.topbarH, 48, 1), m.topbarH)
           record(`${label} disabled button present`, m.hasBtn)
@@ -142,7 +148,7 @@ async function main() {
           }))
           record(
             `${label} resize to 1023 shows notice only`,
-            after.text.includes(GATE_TEXT) && !after.text.includes(DISABLED_TEXT) && !after.rail,
+            after.text.includes(GATE_TEXT) && !after.rail,
           )
           await page.setViewportSize({ width: 1024, height: 800 })
           await page.waitForSelector('[data-testid="topbar"]')
