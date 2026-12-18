@@ -6,8 +6,9 @@ import { isRange, resolveTargets, type AmountRange, type BatchTradeConfig, type 
 import type { TradeWallet } from './wallets'
 
 /*
- * Batch execution, migrated from Robots src/hooks/trader/useBatchTraderV2.ts (71067c4): amounts, decimals,
- * slippage, deadline, approval, batching and the V3 → V2 fallback are unchanged. Keys are used here only to sign
+ * Batch execution, migrated from Robots src/hooks/trader/useBatchTraderV2.ts (71067c4): slippage,
+ * deadline, approval, batching and the V3 → V2 fallback are unchanged. One deliberate difference (NV-245): a sold
+ * amount is converted with the decimals of the SOLD token; Robots used those of the received token. Keys are used here only to sign
  * locally; they are never logged and only signed transactions reach the RPC.
  */
 
@@ -65,7 +66,7 @@ interface Trade {
   target?: Address
   intermediate?: Address
   amount: number
-  /** Decimals of the base / received token (18 for the native coin). Robots also uses it for the SOLD token's amount. */
+  /** Decimals of the token paid with (18 for the native coin) */
   decimals: number
   config: BatchTradeConfig['tradeConfig']
 }
@@ -138,11 +139,14 @@ export async function runBatchTrade(ctx: RunContext, wallets: TradeWallet[], sid
   const token = c.traderToken as Address
   const { target, intermediate } = resolveTargets(c, side)
   const amount = c.amountOrRange
-  const sample = parseEther((isRange(amount) ? (amount.min + amount.max) / 2 : amount).toString())
   const other = target ?? weth
   const [tokenIn, tokenOut] = side === 'buy' ? [other, token] : [token, other]
+  const paid = side === 'sell' ? token : target
+  const decimals = paid ? Number(await publicClient.readContract({ address: paid, abi: erc20Abi, functionName: 'decimals' })) : 18
+  // Amount used to compare V2 and V3 quotes. Buys keep the 18 decimals of Robots.
+  const middle = (isRange(amount) ? (amount.min + amount.max) / 2 : amount).toString()
+  const sample = side === 'sell' ? parseUnits(middle, decimals) : parseEther(middle)
   const trader = await ctx.selector.select(c.dexMode, publicClient, chainId, tokenIn, tokenOut, sample)
-  const decimals = target ? Number(await publicClient.readContract({ address: target, abi: erc20Abi, functionName: 'decimals' })) : 18
 
   const size = Number(c.batchSize)
   let started = 0

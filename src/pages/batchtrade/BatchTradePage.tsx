@@ -143,9 +143,6 @@ export default function BatchTradePage() {
 
   const amountText = isRange(config.amountOrRange) ? `${config.amountOrRange.min} – ${config.amountOrRange.max}（随机）` : String(config.amountOrRange)
   const highSlippage = parseFloat(config.tradeConfig.slippage) >= HIGH_SLIPPAGE
-  // Robots converts the sold amount with the decimals of the RECEIVED token. Kept (NV-207 boundary), but said clearly.
-  const decimalsDiffer = tokenDecimals !== undefined && receiveDecimals !== undefined && tokenDecimals !== receiveDecimals
-  const soldPerUnit = decimalsDiffer ? formatUnits(10n ** BigInt(receiveDecimals), tokenDecimals) : '1'
   const wrappedOut = config.dexMode !== 'v2' && !customReceive && !customBase
 
   const start = async (side: Side) => {
@@ -546,11 +543,6 @@ export default function BatchTradePage() {
           </div>
         </dl>
         {confirmSide === 'sell' || customBase ? <p className={ui.confirmText}>授权额度不足的钱包会先发送一笔无限额度授权。</p> : null}
-        {confirmSide === 'sell' && decimalsDiffer ? (
-          <div className={`${ui.notice} ${ui.noticeError}`} role="alert" data-testid="decimals-warning">
-            卖出数量按接收代币的精度（{receiveDecimals}）换算，与 {tokenSymbol} 的精度（{tokenDecimals}）不同：填写 1 实际卖出 {soldPerUnit} {tokenSymbol}。
-          </div>
-        ) : null}
         {confirmSide === 'sell' && wrappedOut ? (
           <p className={ui.confirmText} data-testid="wrapped-note">
             走 V3 时收到的是包装代币（W{native}），不是原生 {native}。
