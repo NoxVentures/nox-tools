@@ -119,6 +119,13 @@ const chains = await import('viem/chains')
 const CHAIN = { 56: chains.bsc, 1: chains.mainnet, 97: chains.bscTestnet }
 
 async function runNox(s) {
+  const selector = new dex.DexSelector()
+  const select = selector.select.bind(selector)
+  let sample
+  selector.select = (...a) => {
+    sample = a[5]
+    return select(...a)
+  }
   const { w, out } = await inWorld(worldOf(s), async () => {
     const rows = new Map()
     let error = ''
@@ -128,7 +135,7 @@ async function runNox(s) {
           publicClient: viem.createPublicClient({ chain: CHAIN[s.chainId], transport: viem.http(), batch: { multicall: true } }),
           transport: viem.http(),
           chainId: s.chainId,
-          selector: new dex.DexSelector(),
+          selector,
           shouldStop: () => false,
           onRow: (r) => rows.set(r.id, r),
         },
@@ -143,7 +150,7 @@ async function runNox(s) {
     return { rows: [...rows.values()], error }
   })
   const rows = out.rows.map((r) => ({ address: r.address, status: r.status, input: r.inputAmount, minOut: r.minOut === undefined ? '' : formatUnits(r.minOut, 18) }))
-  return { error: out.error, wallets: summarize(s, w, rows) }
+  return { error: out.error, wallets: summarize(s, w, rows), raw: w.raw, rows: out.rows, sample }
 }
 
 // ---- Robots (unmodified sources) ----------------------------------------------------------------
@@ -239,12 +246,40 @@ if (ROBOTS_SRC) {
 golden ??= JSON.parse(await readFile(GOLDEN, 'utf8'))
 record(`golden covers all ${scenarios.length} scenarios`, Object.keys(golden.scenarios).join('|') === scenarios.map((s) => s.name).join('|'))
 
+// NV-245: Robots converts a sold amount with the decimals of the received token. Sells where the two differ are
+// expected to deviate from Robots and are checked below against the sold token's own decimals instead.
+const decimalsOf = (s, address) => worldOf(s).tokens[address.toLowerCase()].decimals
+const received = (s) => (s.config.sellReceiveTokenType === 'custom' ? s.config.sellReceiveToken : s.config.baseTokenType === 'custom' ? s.config.baseToken : WETH[s.chainId])
+const corrected = (s) => s.side === 'sell' && decimalsOf(s, TOKEN) !== decimalsOf(s, received(s))
+
 let txCount = 0
+let correctedTx = 0
+const sellErrors = []
+const unchanged = []
 const diffs = []
 const statusDiffs = []
 for (const s of scenarios) {
   const nox = await runNox(s)
   const robots = golden.scenarios[s.name]
+  if (s.side === 'sell' && !nox.error) {
+    const d = decimalsOf(s, TOKEN)
+    const a = s.config.amountOrRange
+    if (nox.sample !== viem.parseUnits((typeof a === 'number' ? a : (a.min + a.max) / 2).toString(), d)) sellErrors.push({ name: s.name, sample: nox.sample })
+    for (const { from, tx } of nox.raw.filter((r) => r.tx.functionName !== 'approve')) {
+      const row = nox.rows.find((r) => r.address === from)
+      const [amountIn, minOut] = tx.functionName === 'exactInputSingle' ? [tx.args[0].amountIn, tx.args[0].amountOutMinimum] : tx.args
+      if (amountIn !== viem.parseUnits(row.inputAmount, d) || (row.minOut !== undefined && minOut !== row.minOut)) sellErrors.push({ name: s.name, amountIn, input: row.inputAmount })
+    }
+  }
+  if (corrected(s)) {
+    correctedTx += nox.raw.length
+    // One smallest unit can be quoted as 0 (no trade possible), so such a wallet is left out.
+    const d = decimalsOf(s, TOKEN)
+    const calls = (x) => x.wallets.filter((r) => viem.parseUnits(r.input, d) > 1n).map((r) => [r.status, r.input, ...r.tx.map((t) => t.split(' ')[0])].join()).join('|')
+    if (nox.error || robots.error || calls(nox) !== calls(robots)) sellErrors.push({ name: s.name, nox: calls(nox), robots: calls(robots) })
+    if (nox.wallets.some((n, i) => n.tx.at(-1) === robots.wallets[i].tx.at(-1))) unchanged.push(s.name)
+    continue
+  }
   if (nox.error !== robots.error) diffs.push({ name: s.name, nox: nox.error, robots: robots.error })
   nox.wallets.forEach((n, i) => {
     const r = robots.wallets[i]
@@ -253,7 +288,14 @@ for (const s of scenarios) {
     if (n.status !== r.status) statusDiffs.push(`${s.name}: ${r.status} → ${n.status}`)
   })
 }
-record(`T1 signed transactions, input and minimum output identical (${scenarios.length} scenarios, ${txCount} transactions)`, txCount > 400 && diffs.length === 0, diffs.slice(0, 5))
+const fixed = scenarios.filter(corrected).map((s) => s.name)
+record(`T1 signed transactions, input and minimum output identical (${scenarios.length - fixed.length} scenarios, ${txCount} transactions)`, txCount > 400 && diffs.length === 0, diffs.slice(0, 5))
+record('NV-245 every sell: swap amount and quote comparison use the decimals of the sold token', sellErrors.length === 0, sellErrors.slice(0, 5))
+{
+  const nox = await runNox({ chainId: 56, side: 'sell', config: { ...base, dexMode: 'v2' }, world: { tokens: {} }, wallets: 2 })
+  record('NV-245 decimals of the sold token unreadable: batch does not start, nothing sent', nox.error === 'batch failed' && nox.raw.length === 0 && nox.rows.length === 0)
+}
+record(`NV-245 only sells between different decimals deviate from Robots (${fixed.length} scenarios, ${correctedTx} transactions); same calls, other amount`, fixed.length === 11 && correctedTx > 0 && unchanged.length === 0, { fixed, unchanged })
 record('T1 only status difference: a swap reverted on chain is failed (Robots: pending, later "success")', new Set(statusDiffs).size === 1 && statusDiffs[0] === 'swap reverts on chain (auto V3): not repeated: pending → failed', [...new Set(statusDiffs)])
 
 const kinds = new Set(Object.values(golden.scenarios).flatMap((s) => s.wallets.flatMap((w) => w.tx.map((t) => t.split(' ')[0]))))
