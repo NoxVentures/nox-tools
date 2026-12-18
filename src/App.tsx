@@ -10,6 +10,8 @@ import { ToastProvider } from './components/Toast'
 const WalletsPage = lazy(() => import('./pages/wallets/WalletsPage'))
 // wagmi + react-query live only in the disperse chunk.
 const DispersePage = lazy(() => import('./pages/disperse/DispersePage'))
+// viem signing + DEX logic live only in the batch trade chunk.
+const BatchTradePage = lazy(() => import('./pages/batchtrade/BatchTradePage'))
 
 function Desktop() {
   return (
@@ -33,9 +35,18 @@ function Desktop() {
               </Suspense>
             }
           />
+          <Route
+            path="/batchtrade"
+            element={
+              <Suspense fallback={<p role="status">加载中…</p>}>
+                <BatchTradePage />
+              </Suspense>
+            }
+          />
           {/* Robots paths of these tools, kept as aliases. */}
           <Route path="/tools/importWallet" element={<Navigate to="/wallets" replace />} />
           <Route path="/tools/disperse" element={<Navigate to="/disperse" replace />} />
+          <Route path="/tools/batchtrade" element={<Navigate to="/batchtrade" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>

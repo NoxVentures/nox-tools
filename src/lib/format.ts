@@ -1,5 +1,5 @@
 import { formatUnits } from 'viem'
-import { CHAINS } from '../../lib/chains'
+import { CHAINS } from './chains'
 
 /** Exact amount (formatUnits, as Robots shows it); never rounded. */
 export function amount(value: bigint, decimals: number): string {

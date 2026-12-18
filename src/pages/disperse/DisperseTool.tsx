@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useAccount, useBalance, useConnect, useDisconnect, useSwitchChain } from 'wagmi'
 import ui from '../../components/ui.module.css'
-import styles from './disperse.module.css'
+import styles from '../../components/tool.module.css'
 import { useToast } from '../../components/Toast'
 import { CHAINS } from '../../lib/chains'
 import { loadWalletGroups } from '../../lib/wallet/storage'
@@ -23,7 +23,7 @@ import TokenLoader from './TokenLoader'
 import { useTokenReader } from './useTokenReader'
 import ImportGroupDialog, { type GroupAddresses } from './ImportGroupDialog'
 import TxButton from './TxButton'
-import { STALE_MS, amount, chainName, shortAddr } from './format'
+import { STALE_MS, amount, chainName, shortAddr } from '../../lib/format'
 
 /*
  * 批量分发（NV-206）: Robots /tools/disperse (DisperseToken) migrated and redesigned (CHG-29). Same functions:

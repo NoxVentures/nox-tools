@@ -9,8 +9,8 @@
     "build": "tsc -b && vite build",
     "lint": "eslint . --ignore-pattern \"src/vendor/**\"",
     "preview": "vite preview",
-    "test:e2e": "node e2e/smoke.mjs && node e2e/wallets.mjs && node e2e/disperse.mjs",
-    "test:parity": "node e2e/parity.mjs && node e2e/parity-disperse.mjs"
+    "test:e2e": "node e2e/smoke.mjs && node e2e/wallets.mjs && node e2e/disperse.mjs && node e2e/batchtrade.mjs",
+    "test:parity": "node e2e/parity.mjs && node e2e/parity-disperse.mjs && node e2e/parity-batchtrade.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.6",
