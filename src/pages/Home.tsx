@@ -1,9 +1,8 @@
 import { Link } from 'react-router-dom'
 import styles from '../style/shell.module.css'
 
-/** Tool directory. Only the wallet module is migrated so far; the others stay in Robots until NV-206–208. */
+/** Tool directory. Wallet and disperse are migrated; the others stay in Robots until NV-207–208. */
 const PENDING = [
-  { name: '批量分发', task: 'NV-206', desc: '把原生代币或 Token 分发到钱包组。' },
   { name: '批量交易', task: 'NV-207', desc: '用钱包组在 PancakeSwap 批量买卖。' },
   { name: 'CT Swap', task: 'NV-208', desc: '跨钱包兑换。' },
 ]
@@ -21,6 +20,11 @@ export default function Home() {
         <Link to="/wallets" className={styles.toolCard} data-testid="tool-wallets">
           <span className={styles.toolName}>钱包</span>
           <span className={styles.toolDesc}>生成、导入、导出钱包组并查询余额。其余工具共用这里的钱包组。</span>
+          <span className={styles.toolGo}>打开 →</span>
+        </Link>
+        <Link to="/disperse" className={styles.toolCard} data-testid="tool-disperse">
+          <span className={styles.toolName}>批量分发</span>
+          <span className={styles.toolDesc}>用浏览器钱包把原生代币或 ERC20 一笔分发给多个地址，可从钱包组导入地址。</span>
           <span className={styles.toolGo}>打开 →</span>
         </Link>
         {PENDING.map((t) => (
