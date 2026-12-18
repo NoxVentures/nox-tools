@@ -1,0 +1,6101 @@
+{
+ "source": "CartelAI/robots-frontend 71067c4",
+ "defaults": {
+  "traderToken": "",
+  "baseToken": "",
+  "baseTokenType": "native",
+  "sellReceiveToken": "",
+  "sellReceiveTokenType": "base",
+  "tradeConfig": {
+   "slippage": "50",
+   "gasLimit": "300000",
+   "gasPrice": "0.5"
+  },
+  "batchDelay": 0,
+  "batchSize": 100,
+  "amountOrRange": {
+   "min": 0.005,
+   "max": 0.02
+  },
+  "dexMode": "auto"
+ },
+ "scenarios": {
+  "56 buy native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x09b37588a5f90cf89211a58d210bb8a81c95d61575133475d91ab937e651e548"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021807555"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x17eb087b1bda4605b18dbb25314a1d7ed3ae1e9bdd88c5d5c5235d89276c61f2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007338705"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x448cac12d0494419e3eeff5fb0985e2e27d61598cf4245ccc7478051e13377b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00597872"
+    }
+   ]
+  },
+  "56 buy native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x98dd6f40b378ba59d492f7cc190195d64f379f14f850478bfab157e78dac3d4a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0015634185"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xcbf6b6c6291bb67002a641582da3faaaa012191e397cb821339ca0d4b22d3c5a"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.005261235"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x1c4f38745b508d3ed58403d441246e3822277c67947907e8e661f677c8b4bf77"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00428624"
+    }
+   ]
+  },
+  "56 buy native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xeb3760e942474a5e353ed767298e929132811df7a1e49197e19c28ec8370361f"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0065422665"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x53b58e9ec7ce9c07f9a2e47a12ef3b17d5764e716af75c24eb213d5081ddae8b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022016115"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc02e960f4deff707e7c60ccefbe6242cbee1441cc1016453f1222c76f548b20d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01793616"
+    }
+   ]
+  },
+  "56 buy native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x937e6c3feccb510a3ce919f977ce6293e806fc8783663468813b168586d11eb0"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0046902555"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xe176b09ec8b7871e22c27bcbc37e54a39a8fa97bbf9e4901944282b1a9960ed7"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.015783705"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xd4704522e68ab3f8081a53341420f9844a563ea9e737efce31e1c67a1055f24c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01285872"
+    }
+   ]
+  },
+  "56 buy usdt v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x79f53d2f2afaf976f56b03eba212a274094577d87fa531c85be8f118d3b8d447",
+      "swapExactTokensForTokens 0x5e824b7830f1b79eeed48dc82799d945f18836b318487d8dee3cb44dcdcdf7b8"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021305655"
+    },
+    {
+     "tx": [
+      "approve 0x26af7504c6139a8abb37f2e56160c25425fdc895ff92e8c1467192bc6ec70651",
+      "swapExactTokensForTokens 0x45ac436f5638501aa33f021a24e8da31381f8504a76b7b90b33ce3f783fff4c6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007169805"
+    },
+    {
+     "tx": [
+      "approve 0xf4aa174ea40eca943b6d8858133e5251d0a6d95efa2af4bfb0ed8657d8a00ae5",
+      "swapExactTokensForTokens 0xcc9be9f1db9f519f38ae436d9b6a158b07c58f9130ff7be38d22086fda1239b7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00584112"
+    }
+   ]
+  },
+  "56 buy usdt v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x39ae4798fdbb429c8cad3cd213b4197c753c578abc6933ca5b19cff2ed5f55a1",
+      "exactInputSingle 0xb6a5193caeeb441d9edb04589815b3f0d41729e571c79ee2ca01e4874f747a4b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x7a29298d798cc4cca01b7e62a52c8ecd1d8abaf861405fdd8eaa2156f15f650e",
+      "exactInputSingle 0xec126dfc3740fe4189246ee83fcb468d11a487de24955c8e365ecd49f34c7d57"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x4b28deb17d6c861ef079f030baad89b3737f31a4defac8e11f9fa5d28bd30948",
+      "exactInputSingle 0x55b389f1976f704588608cdf905ba75c35bf95f23c89fc13c1c7ff3f67c73f7c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "56 buy usdt auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x79f53d2f2afaf976f56b03eba212a274094577d87fa531c85be8f118d3b8d447",
+      "swapExactTokensForTokens 0x9dd9ccdc172bcd7d43413385d0e4aaf12ee7217480a10f99845c99cf0cdd18c4"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0063916965"
+    },
+    {
+     "tx": [
+      "approve 0x26af7504c6139a8abb37f2e56160c25425fdc895ff92e8c1467192bc6ec70651",
+      "swapExactTokensForTokens 0x0e84d121a80caf456e44c22d787a85d6360be6d4468b16f4c7be119f6a688713"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.021509415"
+    },
+    {
+     "tx": [
+      "approve 0xf4aa174ea40eca943b6d8858133e5251d0a6d95efa2af4bfb0ed8657d8a00ae5",
+      "swapExactTokensForTokens 0x0fd633f14a9ddf3d6e7f4566f11daae75593228c481fcee765c0f07d8befcfd7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01752336"
+    }
+   ]
+  },
+  "56 buy usdt auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x39ae4798fdbb429c8cad3cd213b4197c753c578abc6933ca5b19cff2ed5f55a1",
+      "exactInputSingle 0xa3764e272a3072d238019efd05fa648e00875799024bb5eb35775def93ae9953"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061206705"
+    },
+    {
+     "tx": [
+      "approve 0x7a29298d798cc4cca01b7e62a52c8ecd1d8abaf861405fdd8eaa2156f15f650e",
+      "exactInputSingle 0x61ce8f10e404f72c3ab3e7cd5e9ff3bc82b29be8a58fb28261d5c5fb3b41964d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020597355"
+    },
+    {
+     "tx": [
+      "approve 0x4b28deb17d6c861ef079f030baad89b3737f31a4defac8e11f9fa5d28bd30948",
+      "exactInputSingle 0xcd589790962a964e4aa70336a59773097469e571a3e6826083179f00ae9c7f27"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01678032"
+    }
+   ]
+  },
+  "56 buy usdt-lowercase v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x79f53d2f2afaf976f56b03eba212a274094577d87fa531c85be8f118d3b8d447",
+      "swapExactTokensForTokens 0x5e824b7830f1b79eeed48dc82799d945f18836b318487d8dee3cb44dcdcdf7b8"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021305655"
+    },
+    {
+     "tx": [
+      "approve 0x26af7504c6139a8abb37f2e56160c25425fdc895ff92e8c1467192bc6ec70651",
+      "swapExactTokensForTokens 0x45ac436f5638501aa33f021a24e8da31381f8504a76b7b90b33ce3f783fff4c6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007169805"
+    },
+    {
+     "tx": [
+      "approve 0xf4aa174ea40eca943b6d8858133e5251d0a6d95efa2af4bfb0ed8657d8a00ae5",
+      "swapExactTokensForTokens 0xcc9be9f1db9f519f38ae436d9b6a158b07c58f9130ff7be38d22086fda1239b7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00584112"
+    }
+   ]
+  },
+  "56 buy usdt-lowercase v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x39ae4798fdbb429c8cad3cd213b4197c753c578abc6933ca5b19cff2ed5f55a1",
+      "exactInputSingle 0xb6a5193caeeb441d9edb04589815b3f0d41729e571c79ee2ca01e4874f747a4b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x7a29298d798cc4cca01b7e62a52c8ecd1d8abaf861405fdd8eaa2156f15f650e",
+      "exactInputSingle 0xec126dfc3740fe4189246ee83fcb468d11a487de24955c8e365ecd49f34c7d57"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x4b28deb17d6c861ef079f030baad89b3737f31a4defac8e11f9fa5d28bd30948",
+      "exactInputSingle 0x55b389f1976f704588608cdf905ba75c35bf95f23c89fc13c1c7ff3f67c73f7c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "56 buy usdt-lowercase auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x79f53d2f2afaf976f56b03eba212a274094577d87fa531c85be8f118d3b8d447",
+      "swapExactTokensForTokens 0x9dd9ccdc172bcd7d43413385d0e4aaf12ee7217480a10f99845c99cf0cdd18c4"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0063916965"
+    },
+    {
+     "tx": [
+      "approve 0x26af7504c6139a8abb37f2e56160c25425fdc895ff92e8c1467192bc6ec70651",
+      "swapExactTokensForTokens 0x0e84d121a80caf456e44c22d787a85d6360be6d4468b16f4c7be119f6a688713"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.021509415"
+    },
+    {
+     "tx": [
+      "approve 0xf4aa174ea40eca943b6d8858133e5251d0a6d95efa2af4bfb0ed8657d8a00ae5",
+      "swapExactTokensForTokens 0x0fd633f14a9ddf3d6e7f4566f11daae75593228c481fcee765c0f07d8befcfd7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01752336"
+    }
+   ]
+  },
+  "56 buy usdt-lowercase auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x39ae4798fdbb429c8cad3cd213b4197c753c578abc6933ca5b19cff2ed5f55a1",
+      "exactInputSingle 0xa3764e272a3072d238019efd05fa648e00875799024bb5eb35775def93ae9953"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061206705"
+    },
+    {
+     "tx": [
+      "approve 0x7a29298d798cc4cca01b7e62a52c8ecd1d8abaf861405fdd8eaa2156f15f650e",
+      "exactInputSingle 0x61ce8f10e404f72c3ab3e7cd5e9ff3bc82b29be8a58fb28261d5c5fb3b41964d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020597355"
+    },
+    {
+     "tx": [
+      "approve 0x4b28deb17d6c861ef079f030baad89b3737f31a4defac8e11f9fa5d28bd30948",
+      "exactInputSingle 0xcd589790962a964e4aa70336a59773097469e571a3e6826083179f00ae9c7f27"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01678032"
+    }
+   ]
+  },
+  "56 buy wrapped-native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf415869954555842593bcca216bdd30061a1cf6fd14ada706ff471dd02d01fb1",
+      "swapExactETHForTokens 0x842d4985e33ef8575cc283190a8b9f71bd1c031d3829506770d3176163c96148"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021807555"
+    },
+    {
+     "tx": [
+      "approve 0x56c79ee595607d2ce2b8bd65f9e7886f03dd9a61c5bd6669768fb27afdd18a5d",
+      "swapExactETHForTokens 0x972ecbeec0f745abc9b3cbfddfe37bee2186a573e1336aaccaf1c262c9ce6f9a"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007338705"
+    },
+    {
+     "tx": [
+      "approve 0xc9e64d0c3bcb988e8137225400a21869f40229253e11ead007b45642afb2e28d",
+      "swapExactETHForTokens 0xf49a7afd388108a3715fb14255cef3cdb5d7b5e994281ec474198a960c995ae7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00597872"
+    }
+   ]
+  },
+  "56 buy wrapped-native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x424f388f46f577d315ae300e41cc8f97ba576125637825f95fe7f33351a4d580",
+      "exactInputSingle 0x14789b6a854990e2913986ea332888c1e5ffffd2c5aed298b54b5100ceeef362"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0015634185"
+    },
+    {
+     "tx": [
+      "approve 0x15e7f3ca6f4fc9f611fc01c21c47b003df1337f7b02be40a45daca5eb46d5fc0",
+      "exactInputSingle 0x9baec43252a3ff7184516d96042c26bfa7404d40bc39eee20c4137526ad285cb"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.005261235"
+    },
+    {
+     "tx": [
+      "approve 0x0e14e9aee4a7790d7c74c5f6419a5369e6e434a63e844241fc7049107ce19697",
+      "exactInputSingle 0x1d98e9d514b21f6f73b940386fd5edb15d9f114f19737cf115a7806e4ed03926"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00428624"
+    }
+   ]
+  },
+  "56 buy wrapped-native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf415869954555842593bcca216bdd30061a1cf6fd14ada706ff471dd02d01fb1",
+      "swapExactETHForTokens 0x734a6886e5905b30bd82f41ab42c30b83f0761c9285e72a71d1c49cf4c25bca8"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0065422665"
+    },
+    {
+     "tx": [
+      "approve 0x56c79ee595607d2ce2b8bd65f9e7886f03dd9a61c5bd6669768fb27afdd18a5d",
+      "swapExactETHForTokens 0xf7726ee1c019c0927b10cc46eb256cd2115821809f2001ab52ea56438cce4ba9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022016115"
+    },
+    {
+     "tx": [
+      "approve 0xc9e64d0c3bcb988e8137225400a21869f40229253e11ead007b45642afb2e28d",
+      "swapExactETHForTokens 0x3c545be295919a96248d7647ab429d4ad7a0f111d38b210eb41eac204a732f4a"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01793616"
+    }
+   ]
+  },
+  "56 buy wrapped-native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x424f388f46f577d315ae300e41cc8f97ba576125637825f95fe7f33351a4d580",
+      "exactInputSingle 0x6efc812c8a50196386b165d804139076d8fd68dcd857ff855b1912ab9f0525c5"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0046902555"
+    },
+    {
+     "tx": [
+      "approve 0x15e7f3ca6f4fc9f611fc01c21c47b003df1337f7b02be40a45daca5eb46d5fc0",
+      "exactInputSingle 0x499da09d203f49388d21f2173f5802e2b260f9a22b1e081fab584de5531833d3"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.015783705"
+    },
+    {
+     "tx": [
+      "approve 0x0e14e9aee4a7790d7c74c5f6419a5369e6e434a63e844241fc7049107ce19697",
+      "exactInputSingle 0x2ce9b9e662dd27fcad9dd0b326112058276ef8417fb16acfb60b23edcbc3d173"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01285872"
+    }
+   ]
+  },
+  "56 buy native, receive usd v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x09b37588a5f90cf89211a58d210bb8a81c95d61575133475d91ab937e651e548"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021807555"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x17eb087b1bda4605b18dbb25314a1d7ed3ae1e9bdd88c5d5c5235d89276c61f2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007338705"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x448cac12d0494419e3eeff5fb0985e2e27d61598cf4245ccc7478051e13377b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00597872"
+    }
+   ]
+  },
+  "56 buy native, receive usd v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x98dd6f40b378ba59d492f7cc190195d64f379f14f850478bfab157e78dac3d4a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0015634185"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xcbf6b6c6291bb67002a641582da3faaaa012191e397cb821339ca0d4b22d3c5a"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.005261235"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x1c4f38745b508d3ed58403d441246e3822277c67947907e8e661f677c8b4bf77"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00428624"
+    }
+   ]
+  },
+  "56 buy native, receive usd auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xeb3760e942474a5e353ed767298e929132811df7a1e49197e19c28ec8370361f"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0065422665"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x53b58e9ec7ce9c07f9a2e47a12ef3b17d5764e716af75c24eb213d5081ddae8b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022016115"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc02e960f4deff707e7c60ccefbe6242cbee1441cc1016453f1222c76f548b20d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01793616"
+    }
+   ]
+  },
+  "56 buy native, receive usd auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x937e6c3feccb510a3ce919f977ce6293e806fc8783663468813b168586d11eb0"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0046902555"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xe176b09ec8b7871e22c27bcbc37e54a39a8fa97bbf9e4901944282b1a9960ed7"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.015783705"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xd4704522e68ab3f8081a53341420f9844a563ea9e737efce31e1c67a1055f24c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01285872"
+    }
+   ]
+  },
+  "56 buy usdt, receive wrapped v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x79f53d2f2afaf976f56b03eba212a274094577d87fa531c85be8f118d3b8d447",
+      "swapExactTokensForTokens 0x5e824b7830f1b79eeed48dc82799d945f18836b318487d8dee3cb44dcdcdf7b8"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021305655"
+    },
+    {
+     "tx": [
+      "approve 0x26af7504c6139a8abb37f2e56160c25425fdc895ff92e8c1467192bc6ec70651",
+      "swapExactTokensForTokens 0x45ac436f5638501aa33f021a24e8da31381f8504a76b7b90b33ce3f783fff4c6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007169805"
+    },
+    {
+     "tx": [
+      "approve 0xf4aa174ea40eca943b6d8858133e5251d0a6d95efa2af4bfb0ed8657d8a00ae5",
+      "swapExactTokensForTokens 0xcc9be9f1db9f519f38ae436d9b6a158b07c58f9130ff7be38d22086fda1239b7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00584112"
+    }
+   ]
+  },
+  "56 buy usdt, receive wrapped v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x39ae4798fdbb429c8cad3cd213b4197c753c578abc6933ca5b19cff2ed5f55a1",
+      "exactInputSingle 0xb6a5193caeeb441d9edb04589815b3f0d41729e571c79ee2ca01e4874f747a4b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x7a29298d798cc4cca01b7e62a52c8ecd1d8abaf861405fdd8eaa2156f15f650e",
+      "exactInputSingle 0xec126dfc3740fe4189246ee83fcb468d11a487de24955c8e365ecd49f34c7d57"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x4b28deb17d6c861ef079f030baad89b3737f31a4defac8e11f9fa5d28bd30948",
+      "exactInputSingle 0x55b389f1976f704588608cdf905ba75c35bf95f23c89fc13c1c7ff3f67c73f7c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "56 buy usdt, receive wrapped auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x79f53d2f2afaf976f56b03eba212a274094577d87fa531c85be8f118d3b8d447",
+      "swapExactTokensForTokens 0x9dd9ccdc172bcd7d43413385d0e4aaf12ee7217480a10f99845c99cf0cdd18c4"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0063916965"
+    },
+    {
+     "tx": [
+      "approve 0x26af7504c6139a8abb37f2e56160c25425fdc895ff92e8c1467192bc6ec70651",
+      "swapExactTokensForTokens 0x0e84d121a80caf456e44c22d787a85d6360be6d4468b16f4c7be119f6a688713"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.021509415"
+    },
+    {
+     "tx": [
+      "approve 0xf4aa174ea40eca943b6d8858133e5251d0a6d95efa2af4bfb0ed8657d8a00ae5",
+      "swapExactTokensForTokens 0x0fd633f14a9ddf3d6e7f4566f11daae75593228c481fcee765c0f07d8befcfd7"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01752336"
+    }
+   ]
+  },
+  "56 buy usdt, receive wrapped auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x39ae4798fdbb429c8cad3cd213b4197c753c578abc6933ca5b19cff2ed5f55a1",
+      "exactInputSingle 0xa3764e272a3072d238019efd05fa648e00875799024bb5eb35775def93ae9953"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061206705"
+    },
+    {
+     "tx": [
+      "approve 0x7a29298d798cc4cca01b7e62a52c8ecd1d8abaf861405fdd8eaa2156f15f650e",
+      "exactInputSingle 0x61ce8f10e404f72c3ab3e7cd5e9ff3bc82b29be8a58fb28261d5c5fb3b41964d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020597355"
+    },
+    {
+     "tx": [
+      "approve 0x4b28deb17d6c861ef079f030baad89b3737f31a4defac8e11f9fa5d28bd30948",
+      "exactInputSingle 0xcd589790962a964e4aa70336a59773097469e571a3e6826083179f00ae9c7f27"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01678032"
+    }
+   ]
+  },
+  "56 sell native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x66e232db534f8027bd0c20dee936400cc6f6fae24dea57ddfbc5fe5ab2282905"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x51e110f97faa7d400e58f82264f7706d051e39f34e38ece0346712349bf04b80"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x9f84a01f40beb1447145dacd9cb0dbd7b35d5d970e99c97ee52b8d6d03123e52"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "56 sell native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xf87411832e8a1582517b22e854185c29e6229f7ff63d9d21ce7fec9472778889"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002032695"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xee66d75531c9bd558ec8692792774d35ebf18608f7748068712da5bfab5d61cb"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00684045"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x31a96dba6e2e46e8ff2d745319dcc962c0e13a1b6a349f615118d82cccc90e78"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0055728"
+    }
+   ]
+  },
+  "56 sell native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x70a39e9abab15355182ab7aee1f67d7b270e3d6f3e8050066c9a2f10504a6141"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061206705"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x1e8acddaddc22ab9c3d865a89b1591e3f8418e19094108597e8f3cc8bf15234f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020597355"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x31594753443eb3eea2ddfa66e3d8a610c80ee660f3018b4525968462294d0c19"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01678032"
+    }
+   ]
+  },
+  "56 sell native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x17099823806e6172947c2d1ef71f4d4e17c545589e213256d47d291bebf4d186"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006098085"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0x6d5ba977fead007408aab01c7cf62e807a3b2250584dc81d6ec0d00bb4f6a9b6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02052135"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0xa6590cfb453752e51869c65f48f5c73d433fd8fedf7cc7e655a0544768e72526"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0167184"
+    }
+   ]
+  },
+  "56 sell usdt v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0xd1b907d53362946092ea0259fabe7b17c1a2fff9d4c6a7c862732dd7c4938f09"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002218398"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x779f6c91bbc7b454d2d6db0e2f15e75c903ecc58f778d9d5e01592d20ca0bd7a"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00746538"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x7b2a94239daaae9f28bd0ecdc4289d3b233766887ef1852db2329c400c841caa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00608192"
+    }
+   ]
+  },
+  "56 sell usdt v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x63b20696284b98e015100ba38900c851a5f8930da85ebbe945ee99cac323b172"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001711479"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xb819dabd0b30d7a2daabefb41a88faaf82bc14c39be9292787f33b716b8d9d1b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00575949"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x46c8c9142810b88299cbea019a9c467ec100e83d39f4f74024e33db53f1a7ea3"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00469216"
+    }
+   ]
+  },
+  "56 sell usdt auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x90b7ee2ce099b1b7aa2163082eaae4e3c70c2190287f4e7de41e27b92e2e1f38"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006655194"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0xd34011db6cfa6667ed6d9f38e20a74a31fbd37e91eff9b8814d7812ce8fecb5f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02239614"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xb8ef1f32e0148183c16d7e8ed110a92b86d11b707375f347d9e6b7b58a1e9d90"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01824576"
+    }
+   ]
+  },
+  "56 sell usdt auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xf0c71867b25bd5a8057ecf555e4e8a73d8a1c134eaa1baac6383d7e92243751b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005134437"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xc40ef9c810434dfe3978b3c946e6e3312bcc22be4f7c55a75e30599d12abba30"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01727847"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x334533a2ca66a3f4036458a6811bb462ef419a8dd136cb1c989b4f778aca4d66"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01407648"
+    }
+   ]
+  },
+  "56 sell usdt-lowercase v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0xd1b907d53362946092ea0259fabe7b17c1a2fff9d4c6a7c862732dd7c4938f09"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002218398"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x779f6c91bbc7b454d2d6db0e2f15e75c903ecc58f778d9d5e01592d20ca0bd7a"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00746538"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x7b2a94239daaae9f28bd0ecdc4289d3b233766887ef1852db2329c400c841caa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00608192"
+    }
+   ]
+  },
+  "56 sell usdt-lowercase v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x63b20696284b98e015100ba38900c851a5f8930da85ebbe945ee99cac323b172"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001711479"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xb819dabd0b30d7a2daabefb41a88faaf82bc14c39be9292787f33b716b8d9d1b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00575949"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x46c8c9142810b88299cbea019a9c467ec100e83d39f4f74024e33db53f1a7ea3"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00469216"
+    }
+   ]
+  },
+  "56 sell usdt-lowercase auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x90b7ee2ce099b1b7aa2163082eaae4e3c70c2190287f4e7de41e27b92e2e1f38"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006655194"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0xd34011db6cfa6667ed6d9f38e20a74a31fbd37e91eff9b8814d7812ce8fecb5f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02239614"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xb8ef1f32e0148183c16d7e8ed110a92b86d11b707375f347d9e6b7b58a1e9d90"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01824576"
+    }
+   ]
+  },
+  "56 sell usdt-lowercase auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xf0c71867b25bd5a8057ecf555e4e8a73d8a1c134eaa1baac6383d7e92243751b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005134437"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xc40ef9c810434dfe3978b3c946e6e3312bcc22be4f7c55a75e30599d12abba30"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01727847"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x334533a2ca66a3f4036458a6811bb462ef419a8dd136cb1c989b4f778aca4d66"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01407648"
+    }
+   ]
+  },
+  "56 sell wrapped-native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x66e232db534f8027bd0c20dee936400cc6f6fae24dea57ddfbc5fe5ab2282905"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x51e110f97faa7d400e58f82264f7706d051e39f34e38ece0346712349bf04b80"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x9f84a01f40beb1447145dacd9cb0dbd7b35d5d970e99c97ee52b8d6d03123e52"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "56 sell wrapped-native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xf87411832e8a1582517b22e854185c29e6229f7ff63d9d21ce7fec9472778889"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002032695"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xee66d75531c9bd558ec8692792774d35ebf18608f7748068712da5bfab5d61cb"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00684045"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x31a96dba6e2e46e8ff2d745319dcc962c0e13a1b6a349f615118d82cccc90e78"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0055728"
+    }
+   ]
+  },
+  "56 sell wrapped-native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x70a39e9abab15355182ab7aee1f67d7b270e3d6f3e8050066c9a2f10504a6141"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061206705"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x1e8acddaddc22ab9c3d865a89b1591e3f8418e19094108597e8f3cc8bf15234f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020597355"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x31594753443eb3eea2ddfa66e3d8a610c80ee660f3018b4525968462294d0c19"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01678032"
+    }
+   ]
+  },
+  "56 sell wrapped-native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x17099823806e6172947c2d1ef71f4d4e17c545589e213256d47d291bebf4d186"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006098085"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0x6d5ba977fead007408aab01c7cf62e807a3b2250584dc81d6ec0d00bb4f6a9b6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02052135"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0xa6590cfb453752e51869c65f48f5c73d433fd8fedf7cc7e655a0544768e72526"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0167184"
+    }
+   ]
+  },
+  "56 sell native, receive usd v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x3ab2a4aec2c745f7252341d37e3e8ec48e42d089074678d3be25606be656cc7c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022460025"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0xa79c0f666f446c86a952ecd5e191ab6293d1dfe84d0428b05bea2cfd01bdeadd"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007558275"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x3fb7341241bb12682314fac2acaae1e91ff01c00738a5746176b7895d9ddb171"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0061576"
+    }
+   ]
+  },
+  "56 sell native, receive usd v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x0e32b8fe0203b32db50b467e7d5b692179f6b94c307a9476ec83f9cd32811d3a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002243493"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0x689cca9692b07edc74fc276c125861857ed79c1d6f9a72a6d4de627e56ba835f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00754983"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0xca86991936497dfc7f79393cdab995fe257d8b78a1a3b05b2524068e1fab45a5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00615072"
+    }
+   ]
+  },
+  "56 sell native, receive usd auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x9b769fd758ed9c1a3ec0659f3a8e28d1bc6ef44e3c6f8b85abe05d3478784908"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0067380075"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x62908b7e008d183f0175dc983fb7aa9ede8a3728e2d0aeb7c34cbf1a29880c2d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022674825"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xe7e3d543a10adb1a3ee0e52f04d09a2e7b820e2604aa7d3e7a18f402bbed2bbb"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0184728"
+    }
+   ]
+  },
+  "56 sell native, receive usd auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x606133da3bb92060e784eb7cb2204f3908f33f5650661397037e12794238f165"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006730479"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xc12cdd3522efcda9f07fa069f71025db5eb2a2dd20473d91a291819b75ce3a32"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02264949"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x689ffc8518ebb75554c99864e3017a6f62b655e73b8cc05f6cb8ed96e0bab91e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01845216"
+    }
+   ]
+  },
+  "56 sell usdt, receive wrapped v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x66e232db534f8027bd0c20dee936400cc6f6fae24dea57ddfbc5fe5ab2282905"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x51e110f97faa7d400e58f82264f7706d051e39f34e38ece0346712349bf04b80"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x9f84a01f40beb1447145dacd9cb0dbd7b35d5d970e99c97ee52b8d6d03123e52"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "56 sell usdt, receive wrapped v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xf87411832e8a1582517b22e854185c29e6229f7ff63d9d21ce7fec9472778889"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002032695"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xee66d75531c9bd558ec8692792774d35ebf18608f7748068712da5bfab5d61cb"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00684045"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x31a96dba6e2e46e8ff2d745319dcc962c0e13a1b6a349f615118d82cccc90e78"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0055728"
+    }
+   ]
+  },
+  "56 sell usdt, receive wrapped auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x70a39e9abab15355182ab7aee1f67d7b270e3d6f3e8050066c9a2f10504a6141"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061206705"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x1e8acddaddc22ab9c3d865a89b1591e3f8418e19094108597e8f3cc8bf15234f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020597355"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x31594753443eb3eea2ddfa66e3d8a610c80ee660f3018b4525968462294d0c19"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01678032"
+    }
+   ]
+  },
+  "56 sell usdt, receive wrapped auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x17099823806e6172947c2d1ef71f4d4e17c545589e213256d47d291bebf4d186"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006098085"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0x6d5ba977fead007408aab01c7cf62e807a3b2250584dc81d6ec0d00bb4f6a9b6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02052135"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0xa6590cfb453752e51869c65f48f5c73d433fd8fedf7cc7e655a0544768e72526"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0167184"
+    }
+   ]
+  },
+  "1 buy native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xa247f76ad9bb37fa2a3bf3fe2d0ae8ac88d21334fe693673e7049cb91b34c81f"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001872087"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xefd1f342c558656bb815fec5ffbbe71a700bb72ad1040c7dce6759ba3f1f2e28"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00629997"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x47ee62aab9f31048860ec60e3c5311ef8647e721291ea531b12ddb5140a4c371"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00513248"
+    }
+   ]
+  },
+  "1 buy native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x62da276b9c0d48d042199907f74287732bc13c0310c0335f149fff20f8030495"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0014730765"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x1d259a909babc96e4f4989d741f25271c226add4638f5733f7025310433d24d8"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.004957215"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xa5e37a3f81ab9a0714f7e3835fd8f40c9fef34715c4c776592bf74025ed107a1"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00403856"
+    }
+   ]
+  },
+  "1 buy native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x2d7e3df775cef2e553a09d81e621c654c60a1329e56f74822ae3f72fcb4568f6"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005616261"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xa2e8c0f521ed899ce05a8f72268a93457514e844fcb2a34204355783c85f2439"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01889991"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc4939eaf5714a520e5f6e22333f0137def675aa67f38d62e87ab18aea6a58d11"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01539744"
+    }
+   ]
+  },
+  "1 buy native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0xffa5f398cc27e1d679f3f7ea8f2cadff5184d4f057627159d05a1dee024bf448"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0044192295"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xccd55033c69e74e2df3f62facd712d4d0148aaaac7a23f539f63ff95fa07d656"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.014871645"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x1483892205fe1801b80b337b0a480991c145dbddc26f574bf1906d7c3e6c1d9d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01211568"
+    }
+   ]
+  },
+  "1 buy usdt v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xefe8a0f0122bd96267f3077b1677b2f8c0e8262b77848408f4247a0dcc30346b",
+      "swapExactTokensForTokens 0x536cddd1db874bc4754741f96b172553bc3a7744e4ae491d1f9c732e1fd3aeb5"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002246"
+    },
+    {
+     "tx": [
+      "approve 0x159a6dc6e12b30bdfe5d4075ee78471bb48b670efc47ac27671b46f61bf749e3",
+      "swapExactTokensForTokens 0xe3985a5a6bb278f4f8f975334033e13a12f00701fde1ae0a5d34d5277a8d4bdc"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007558"
+    },
+    {
+     "tx": [
+      "approve 0xad0445060ff2c9d06443fffa746365cf39db8303e0333c1851138709f620cde9",
+      "swapExactTokensForTokens 0xe5b9e42f3a4c5a07913c972d8e69647cc72a0901c875a043e0b1d806aa5d5807"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000006157"
+    }
+   ]
+  },
+  "1 buy usdt v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x690a357fb419b11524088fc44c3ff981e1ab0e7b2a6dba13e53ff8fb2d580c22",
+      "exactInputSingle 0xc1ed5a3b4a839ed20f7b60a66aded071e655ae0ee3cb1737679e2d858aeb137c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002213"
+    },
+    {
+     "tx": [
+      "approve 0x608833cf32da3402011116f3b9ee27e0e171f561096fd69c9e4271107b3227db",
+      "exactInputSingle 0x4ef31b60909066b7b5de2bb775dc1cec2874b942726551615b69dc99f57a6ca7"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007448"
+    },
+    {
+     "tx": [
+      "approve 0x6e5981221aee9deec8ce76d838b6fdcfb0a3d53ee419935285cf1f5053acc46a",
+      "exactInputSingle 0xe99b07c0ee7c058dc37fbee6277d4e28c40975ccd464b238b3412d27bc4a436c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000006068"
+    }
+   ]
+  },
+  "1 buy usdt auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xefe8a0f0122bd96267f3077b1677b2f8c0e8262b77848408f4247a0dcc30346b",
+      "swapExactTokensForTokens 0x445391b3d3f74c7f02c149f03d7dfe053b627ec5a839849b4209cd4e3288f835"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000006738"
+    },
+    {
+     "tx": [
+      "approve 0x159a6dc6e12b30bdfe5d4075ee78471bb48b670efc47ac27671b46f61bf749e3",
+      "swapExactTokensForTokens 0x589bac9f8a7ad3c93f90f808334fc37ac3675619f5c28d80526022355f13a97c"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000022674"
+    },
+    {
+     "tx": [
+      "approve 0xad0445060ff2c9d06443fffa746365cf39db8303e0333c1851138709f620cde9",
+      "swapExactTokensForTokens 0x51065308d9e11450505d89b23e6c47627cecb6846559a8d44e13313304219f0f"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000018472"
+    }
+   ]
+  },
+  "1 buy usdt auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x690a357fb419b11524088fc44c3ff981e1ab0e7b2a6dba13e53ff8fb2d580c22",
+      "exactInputSingle 0x05565705ebc6436242932b8f6bce05ead3b3ca64f151230c9a4f090d64460ffa"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000664"
+    },
+    {
+     "tx": [
+      "approve 0x608833cf32da3402011116f3b9ee27e0e171f561096fd69c9e4271107b3227db",
+      "exactInputSingle 0x02429d0cc9b41a0065eb54b35f255755ebd48566564c3b0b037c954b12a85705"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000022345"
+    },
+    {
+     "tx": [
+      "approve 0x6e5981221aee9deec8ce76d838b6fdcfb0a3d53ee419935285cf1f5053acc46a",
+      "exactInputSingle 0x7495e3e42d332ed150ebf42e8f18025a1e6b37cf6a641046253aaef5242a3ab8"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000018204"
+    }
+   ]
+  },
+  "1 buy usdt-lowercase v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xefe8a0f0122bd96267f3077b1677b2f8c0e8262b77848408f4247a0dcc30346b",
+      "swapExactTokensForTokens 0x536cddd1db874bc4754741f96b172553bc3a7744e4ae491d1f9c732e1fd3aeb5"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002246"
+    },
+    {
+     "tx": [
+      "approve 0x159a6dc6e12b30bdfe5d4075ee78471bb48b670efc47ac27671b46f61bf749e3",
+      "swapExactTokensForTokens 0xe3985a5a6bb278f4f8f975334033e13a12f00701fde1ae0a5d34d5277a8d4bdc"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007558"
+    },
+    {
+     "tx": [
+      "approve 0xad0445060ff2c9d06443fffa746365cf39db8303e0333c1851138709f620cde9",
+      "swapExactTokensForTokens 0xe5b9e42f3a4c5a07913c972d8e69647cc72a0901c875a043e0b1d806aa5d5807"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000006157"
+    }
+   ]
+  },
+  "1 buy usdt-lowercase v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x690a357fb419b11524088fc44c3ff981e1ab0e7b2a6dba13e53ff8fb2d580c22",
+      "exactInputSingle 0xc1ed5a3b4a839ed20f7b60a66aded071e655ae0ee3cb1737679e2d858aeb137c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002213"
+    },
+    {
+     "tx": [
+      "approve 0x608833cf32da3402011116f3b9ee27e0e171f561096fd69c9e4271107b3227db",
+      "exactInputSingle 0x4ef31b60909066b7b5de2bb775dc1cec2874b942726551615b69dc99f57a6ca7"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007448"
+    },
+    {
+     "tx": [
+      "approve 0x6e5981221aee9deec8ce76d838b6fdcfb0a3d53ee419935285cf1f5053acc46a",
+      "exactInputSingle 0xe99b07c0ee7c058dc37fbee6277d4e28c40975ccd464b238b3412d27bc4a436c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000006068"
+    }
+   ]
+  },
+  "1 buy usdt-lowercase auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xefe8a0f0122bd96267f3077b1677b2f8c0e8262b77848408f4247a0dcc30346b",
+      "swapExactTokensForTokens 0x445391b3d3f74c7f02c149f03d7dfe053b627ec5a839849b4209cd4e3288f835"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000006738"
+    },
+    {
+     "tx": [
+      "approve 0x159a6dc6e12b30bdfe5d4075ee78471bb48b670efc47ac27671b46f61bf749e3",
+      "swapExactTokensForTokens 0x589bac9f8a7ad3c93f90f808334fc37ac3675619f5c28d80526022355f13a97c"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000022674"
+    },
+    {
+     "tx": [
+      "approve 0xad0445060ff2c9d06443fffa746365cf39db8303e0333c1851138709f620cde9",
+      "swapExactTokensForTokens 0x51065308d9e11450505d89b23e6c47627cecb6846559a8d44e13313304219f0f"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000018472"
+    }
+   ]
+  },
+  "1 buy usdt-lowercase auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x690a357fb419b11524088fc44c3ff981e1ab0e7b2a6dba13e53ff8fb2d580c22",
+      "exactInputSingle 0x05565705ebc6436242932b8f6bce05ead3b3ca64f151230c9a4f090d64460ffa"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000664"
+    },
+    {
+     "tx": [
+      "approve 0x608833cf32da3402011116f3b9ee27e0e171f561096fd69c9e4271107b3227db",
+      "exactInputSingle 0x02429d0cc9b41a0065eb54b35f255755ebd48566564c3b0b037c954b12a85705"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000022345"
+    },
+    {
+     "tx": [
+      "approve 0x6e5981221aee9deec8ce76d838b6fdcfb0a3d53ee419935285cf1f5053acc46a",
+      "exactInputSingle 0x7495e3e42d332ed150ebf42e8f18025a1e6b37cf6a641046253aaef5242a3ab8"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000018204"
+    }
+   ]
+  },
+  "1 buy wrapped-native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x1b75dd559ff178b0d61058e0875db3bbbe0f8ed50800406577ccafc448a307c0",
+      "swapExactETHForTokens 0x2dc2fc36b5f67b7a859ba52e66baaf5a42c0a7d180122a76abe8f5af614e3245"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001872087"
+    },
+    {
+     "tx": [
+      "approve 0x084e219f5e9f051be079170fe09b98efbaa858b7ce478c6467d7cc7526c0fe1c",
+      "swapExactETHForTokens 0xc4c37f0ade3291985f80c59acc49bd0db5ac7a3ff6fdb3e76fd2b8ca2263422e"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00629997"
+    },
+    {
+     "tx": [
+      "approve 0xe6e256b73bd61b148df161b8aa448460b894fc96911dc099eb790423bf305186",
+      "swapExactETHForTokens 0x8f32678a75fbc20f58df865a013424244696902f412891590de71e45595051dd"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00513248"
+    }
+   ]
+  },
+  "1 buy wrapped-native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x228c02fc42d5551e422aee2d42dbf316df9dbf426c557fb024f57839ed30eadf",
+      "exactInputSingle 0xa480585cd1278c7f8fe37824ab1b2a12fd5388a155db8abdb2b29e582d5e9d0a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0014730765"
+    },
+    {
+     "tx": [
+      "approve 0x3961cda7e7d219ec6f358b51f2ea72bbbc9cd37ac0d1cfea64241977e927ab06",
+      "exactInputSingle 0xb58a2dc997e653faca24a031a3825a4145994210f810e4c321603c9195ce83e1"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.004957215"
+    },
+    {
+     "tx": [
+      "approve 0x22b5330841a07ff18fdc06ba91899a674c3209d31c216dbcac296e1738ca356a",
+      "exactInputSingle 0x4f3ad79491135f2ba43947f8fadf975444c8ffeda27228c3c57f878d5668296f"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00403856"
+    }
+   ]
+  },
+  "1 buy wrapped-native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x1b75dd559ff178b0d61058e0875db3bbbe0f8ed50800406577ccafc448a307c0",
+      "swapExactETHForTokens 0x6364c3c773b4bb572cca9e239504d02fba5385271335533ec210af1b1a0138b4"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005616261"
+    },
+    {
+     "tx": [
+      "approve 0x084e219f5e9f051be079170fe09b98efbaa858b7ce478c6467d7cc7526c0fe1c",
+      "swapExactETHForTokens 0x7a81c80a13198904632f163b7f3ad23c5e4208fae0f71fd65c2da978f4f9ccc5"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01889991"
+    },
+    {
+     "tx": [
+      "approve 0xe6e256b73bd61b148df161b8aa448460b894fc96911dc099eb790423bf305186",
+      "swapExactETHForTokens 0x4053da5868324bfc84b404519e0b32839db7bbf5e5ae43248b423910b4260138"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01539744"
+    }
+   ]
+  },
+  "1 buy wrapped-native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x228c02fc42d5551e422aee2d42dbf316df9dbf426c557fb024f57839ed30eadf",
+      "exactInputSingle 0x8ab97c86f80b68ddb1d79696536fc9bde0fa1a7358e84f081cf740c78ff977e6"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0044192295"
+    },
+    {
+     "tx": [
+      "approve 0x3961cda7e7d219ec6f358b51f2ea72bbbc9cd37ac0d1cfea64241977e927ab06",
+      "exactInputSingle 0x4b110eb00a3e5c2916dff760c624a88016b8534c8f573db5b5a326b95cc1ea5f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.014871645"
+    },
+    {
+     "tx": [
+      "approve 0x22b5330841a07ff18fdc06ba91899a674c3209d31c216dbcac296e1738ca356a",
+      "exactInputSingle 0xeae65185e987af06de6708a1cfb59e07f12e4f39ebcbb6828a597d551c5e1d2c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01211568"
+    }
+   ]
+  },
+  "1 buy native, receive usd v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xa247f76ad9bb37fa2a3bf3fe2d0ae8ac88d21334fe693673e7049cb91b34c81f"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001872087"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xefd1f342c558656bb815fec5ffbbe71a700bb72ad1040c7dce6759ba3f1f2e28"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00629997"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x47ee62aab9f31048860ec60e3c5311ef8647e721291ea531b12ddb5140a4c371"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00513248"
+    }
+   ]
+  },
+  "1 buy native, receive usd v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x62da276b9c0d48d042199907f74287732bc13c0310c0335f149fff20f8030495"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0014730765"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x1d259a909babc96e4f4989d741f25271c226add4638f5733f7025310433d24d8"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.004957215"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xa5e37a3f81ab9a0714f7e3835fd8f40c9fef34715c4c776592bf74025ed107a1"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00403856"
+    }
+   ]
+  },
+  "1 buy native, receive usd auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x2d7e3df775cef2e553a09d81e621c654c60a1329e56f74822ae3f72fcb4568f6"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005616261"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xa2e8c0f521ed899ce05a8f72268a93457514e844fcb2a34204355783c85f2439"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01889991"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc4939eaf5714a520e5f6e22333f0137def675aa67f38d62e87ab18aea6a58d11"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01539744"
+    }
+   ]
+  },
+  "1 buy native, receive usd auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0xffa5f398cc27e1d679f3f7ea8f2cadff5184d4f057627159d05a1dee024bf448"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0044192295"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xccd55033c69e74e2df3f62facd712d4d0148aaaac7a23f539f63ff95fa07d656"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.014871645"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x1483892205fe1801b80b337b0a480991c145dbddc26f574bf1906d7c3e6c1d9d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01211568"
+    }
+   ]
+  },
+  "1 buy usdt, receive wrapped v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xefe8a0f0122bd96267f3077b1677b2f8c0e8262b77848408f4247a0dcc30346b",
+      "swapExactTokensForTokens 0x536cddd1db874bc4754741f96b172553bc3a7744e4ae491d1f9c732e1fd3aeb5"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002246"
+    },
+    {
+     "tx": [
+      "approve 0x159a6dc6e12b30bdfe5d4075ee78471bb48b670efc47ac27671b46f61bf749e3",
+      "swapExactTokensForTokens 0xe3985a5a6bb278f4f8f975334033e13a12f00701fde1ae0a5d34d5277a8d4bdc"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007558"
+    },
+    {
+     "tx": [
+      "approve 0xad0445060ff2c9d06443fffa746365cf39db8303e0333c1851138709f620cde9",
+      "swapExactTokensForTokens 0xe5b9e42f3a4c5a07913c972d8e69647cc72a0901c875a043e0b1d806aa5d5807"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000006157"
+    }
+   ]
+  },
+  "1 buy usdt, receive wrapped v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x690a357fb419b11524088fc44c3ff981e1ab0e7b2a6dba13e53ff8fb2d580c22",
+      "exactInputSingle 0xc1ed5a3b4a839ed20f7b60a66aded071e655ae0ee3cb1737679e2d858aeb137c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002213"
+    },
+    {
+     "tx": [
+      "approve 0x608833cf32da3402011116f3b9ee27e0e171f561096fd69c9e4271107b3227db",
+      "exactInputSingle 0x4ef31b60909066b7b5de2bb775dc1cec2874b942726551615b69dc99f57a6ca7"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007448"
+    },
+    {
+     "tx": [
+      "approve 0x6e5981221aee9deec8ce76d838b6fdcfb0a3d53ee419935285cf1f5053acc46a",
+      "exactInputSingle 0xe99b07c0ee7c058dc37fbee6277d4e28c40975ccd464b238b3412d27bc4a436c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000006068"
+    }
+   ]
+  },
+  "1 buy usdt, receive wrapped auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xefe8a0f0122bd96267f3077b1677b2f8c0e8262b77848408f4247a0dcc30346b",
+      "swapExactTokensForTokens 0x445391b3d3f74c7f02c149f03d7dfe053b627ec5a839849b4209cd4e3288f835"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000006738"
+    },
+    {
+     "tx": [
+      "approve 0x159a6dc6e12b30bdfe5d4075ee78471bb48b670efc47ac27671b46f61bf749e3",
+      "swapExactTokensForTokens 0x589bac9f8a7ad3c93f90f808334fc37ac3675619f5c28d80526022355f13a97c"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000022674"
+    },
+    {
+     "tx": [
+      "approve 0xad0445060ff2c9d06443fffa746365cf39db8303e0333c1851138709f620cde9",
+      "swapExactTokensForTokens 0x51065308d9e11450505d89b23e6c47627cecb6846559a8d44e13313304219f0f"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000018472"
+    }
+   ]
+  },
+  "1 buy usdt, receive wrapped auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x690a357fb419b11524088fc44c3ff981e1ab0e7b2a6dba13e53ff8fb2d580c22",
+      "exactInputSingle 0x05565705ebc6436242932b8f6bce05ead3b3ca64f151230c9a4f090d64460ffa"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000664"
+    },
+    {
+     "tx": [
+      "approve 0x608833cf32da3402011116f3b9ee27e0e171f561096fd69c9e4271107b3227db",
+      "exactInputSingle 0x02429d0cc9b41a0065eb54b35f255755ebd48566564c3b0b037c954b12a85705"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000022345"
+    },
+    {
+     "tx": [
+      "approve 0x6e5981221aee9deec8ce76d838b6fdcfb0a3d53ee419935285cf1f5053acc46a",
+      "exactInputSingle 0x7495e3e42d332ed150ebf42e8f18025a1e6b37cf6a641046253aaef5242a3ab8"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000018204"
+    }
+   ]
+  },
+  "1 sell native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForETH 0x16438d8a025ecce97faab335a22c78c4465bf0f1a5fc54aa2b56baf29f7a065b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0017190075"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForETH 0xb2849a55995ebbd4c6494e874f698af5cf0c672b470811954931fddc4020280e"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.005784825"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForETH 0x825a72a7277f8d90ffb5c3a71ae961682d8ae1d5fecf955d026fea6ddb9c48ab"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0047128"
+    }
+   ]
+  },
+  "1 sell native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0x4813792fdad5663ecad579b73477819c307408ee0f7fb8576fa8d8407a419d29"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020452425"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0x274cf8753f2cfc6b73a5e8854575b1793da1093b16e039c04a6ce4842962a8ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006882675"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0xf3a23e47caf760fdc5c9c6b95714f036683a16b09967abdf84bc5dcb34df552d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0056072"
+    }
+   ]
+  },
+  "1 sell native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForETH 0x991a47f5615ffd6df90245f7aeefd6c8c429144d4087d1294ec7cadabcfef35d"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0051570225"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForETH 0xd68cef6fca8ce7aa30aa006e4972185237660e3e2124a23f6f328d1b616ce597"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.017354475"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForETH 0xa13f25bf9d75d266a1007d5354cff13ec1b3ad8ea209ac92cb745761af78a01e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0141384"
+    }
+   ]
+  },
+  "1 sell native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0xd96d19e3fd22dd9a5b24ec6368692b5a739350548b054f9f6c01ea5ac498f2f3"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061357275"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0xf8c077a7dc1348d1d0b3e52dadcc1395de55abc03604797a66a65228f5237b9b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020648025"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x2c6421f9d2eee96fc89580e391cdd17aa4070c8c9a3765bfcf44c47dd7b37b5e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0168216"
+    }
+   ]
+  },
+  "1 sell usdt v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForTokens 0xc9245f22fb05bcadfa7be4bdb52a0d108796b752d87d6c7a58bc8ec1f6973f3c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002163"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForTokens 0x1eb758bb0916fa4c9c5fc675fce7b14250a5b06b8c785d022351ac1335535f56"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007279"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForTokens 0x93654b68dfeff26c92dcdb1fdbbed59e4d00da7a16308c6d8aba74f975038035"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00000000000000593"
+    }
+   ]
+  },
+  "1 sell usdt v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0x7bc595b18a97071c0846d1d8356040b6c3e37f31307837ec3448bc42e7a34a35"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000203"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0x5d752b7134759445e00249dd9e616a5447b2b1ff7361261302b2d3ec6236f470"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000006832"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x78dedc911adc5fdcebb5c8ae9cafa2691472baae704889209e4782af4ecf79fa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000005565"
+    }
+   ]
+  },
+  "1 sell usdt auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForTokens 0x6c8722109273525bcb90804a85257567f990db2c3ff1379e38cfce5cf85a6450"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000006489"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForTokens 0xc9ebe8515760620def12409f119781c368f4205320ea359d1ce89b589252bf69"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000021838"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForTokens 0xe952eba40b9f27ab2adf032a8619d8e254b7781d088edcbbcae1380bc227ec2e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000017791"
+    }
+   ]
+  },
+  "1 sell usdt auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0xca1a00b0b3c7064ed8655a9e7a52a95795ef6e8c855fe9f2b95041fb737c6fb5"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000609"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0xf705ac43f3a81a3f7a6a1f14342f8d6a149eabcedc201fe02419f4ecf4fca826"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000020496"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x04885ee7138738cfe3b5c12b62c01409c0850bdf66bdd3556bc50c4f52e1aa31"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000016697"
+    }
+   ]
+  },
+  "1 sell usdt-lowercase v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForTokens 0xc9245f22fb05bcadfa7be4bdb52a0d108796b752d87d6c7a58bc8ec1f6973f3c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000002163"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForTokens 0x1eb758bb0916fa4c9c5fc675fce7b14250a5b06b8c785d022351ac1335535f56"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000007279"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForTokens 0x93654b68dfeff26c92dcdb1fdbbed59e4d00da7a16308c6d8aba74f975038035"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00000000000000593"
+    }
+   ]
+  },
+  "1 sell usdt-lowercase v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0x7bc595b18a97071c0846d1d8356040b6c3e37f31307837ec3448bc42e7a34a35"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000203"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0x5d752b7134759445e00249dd9e616a5447b2b1ff7361261302b2d3ec6236f470"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000006832"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x78dedc911adc5fdcebb5c8ae9cafa2691472baae704889209e4782af4ecf79fa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000005565"
+    }
+   ]
+  },
+  "1 sell usdt-lowercase auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForTokens 0x6c8722109273525bcb90804a85257567f990db2c3ff1379e38cfce5cf85a6450"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.000000000000006489"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForTokens 0xc9ebe8515760620def12409f119781c368f4205320ea359d1ce89b589252bf69"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000021838"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForTokens 0xe952eba40b9f27ab2adf032a8619d8e254b7781d088edcbbcae1380bc227ec2e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000017791"
+    }
+   ]
+  },
+  "1 sell usdt-lowercase auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0xca1a00b0b3c7064ed8655a9e7a52a95795ef6e8c855fe9f2b95041fb737c6fb5"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00000000000000609"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0xf705ac43f3a81a3f7a6a1f14342f8d6a149eabcedc201fe02419f4ecf4fca826"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000000000000020496"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x04885ee7138738cfe3b5c12b62c01409c0850bdf66bdd3556bc50c4f52e1aa31"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000000000016697"
+    }
+   ]
+  },
+  "1 sell wrapped-native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForETH 0x16438d8a025ecce97faab335a22c78c4465bf0f1a5fc54aa2b56baf29f7a065b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0017190075"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForETH 0xb2849a55995ebbd4c6494e874f698af5cf0c672b470811954931fddc4020280e"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.005784825"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForETH 0x825a72a7277f8d90ffb5c3a71ae961682d8ae1d5fecf955d026fea6ddb9c48ab"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0047128"
+    }
+   ]
+  },
+  "1 sell wrapped-native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0x4813792fdad5663ecad579b73477819c307408ee0f7fb8576fa8d8407a419d29"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020452425"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0x274cf8753f2cfc6b73a5e8854575b1793da1093b16e039c04a6ce4842962a8ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006882675"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0xf3a23e47caf760fdc5c9c6b95714f036683a16b09967abdf84bc5dcb34df552d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0056072"
+    }
+   ]
+  },
+  "1 sell wrapped-native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForETH 0x991a47f5615ffd6df90245f7aeefd6c8c429144d4087d1294ec7cadabcfef35d"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0051570225"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForETH 0xd68cef6fca8ce7aa30aa006e4972185237660e3e2124a23f6f328d1b616ce597"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.017354475"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForETH 0xa13f25bf9d75d266a1007d5354cff13ec1b3ad8ea209ac92cb745761af78a01e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0141384"
+    }
+   ]
+  },
+  "1 sell wrapped-native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0xd96d19e3fd22dd9a5b24ec6368692b5a739350548b054f9f6c01ea5ac498f2f3"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061357275"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0xf8c077a7dc1348d1d0b3e52dadcc1395de55abc03604797a66a65228f5237b9b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020648025"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x2c6421f9d2eee96fc89580e391cdd17aa4070c8c9a3765bfcf44c47dd7b37b5e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0168216"
+    }
+   ]
+  },
+  "1 sell native, receive usd v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForTokens 0xb37b9425b188f96ed49fbbb38aeb0f3cb247857de2b829f5b0bfe77770666b13"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002223417"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForTokens 0xfc9d22d4114c18b148de3f2fbace99cd97ae46e9690694281ca77935337c5d13"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00748227"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForTokens 0x3e1abd80b23dabe8d5eb67a8ae6fbc85e703cea0cd1257fd97c3a37a4f4b6b5e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00609568"
+    }
+   ]
+  },
+  "1 sell native, receive usd v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0x067bc93a9cd1a6a005cf450f7e9c015292db2ba1d1a54a657823873adb895446"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002243493"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0xf285c427bfcf403a5dfe1e79722e5ef6fe253f8731ec79268db85f08a4328cb3"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00754983"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x4e78c14e5adc3170808df8f926e53c776b02550bd17ad559d615b579382acd5d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00615072"
+    }
+   ]
+  },
+  "1 sell native, receive usd auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForTokens 0xa53c7416bf1777b78218cf06743d360ae43556ff26a697891729797afa2cae9e"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006670251"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForTokens 0x919f8457e7824bd3388b2bc38b59ee44b5e0fe8a1345660c59b53cdd2da749ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02244681"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForTokens 0xe2d0ff5240a7e80afb78b2295c1f7d10c0fdff7dfce4e3b02eebcfd8c5f4d54b"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01828704"
+    }
+   ]
+  },
+  "1 sell native, receive usd auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0xee4fc138ba2bd4d5b72b8b8897b82e84a814b55b27b6a7e9096ff1d5bb193769"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006730479"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0x745a231265494ac2162dd9b1c654512b889f355613a86709ace6e671dd9a1565"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02264949"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x363642681fe3a4750b563e2be1474c0ca44b91ace18ea99d3db9bbbd882bc386"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01845216"
+    }
+   ]
+  },
+  "1 sell usdt, receive wrapped v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForETH 0x16438d8a025ecce97faab335a22c78c4465bf0f1a5fc54aa2b56baf29f7a065b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0017190075"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForETH 0xb2849a55995ebbd4c6494e874f698af5cf0c672b470811954931fddc4020280e"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.005784825"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForETH 0x825a72a7277f8d90ffb5c3a71ae961682d8ae1d5fecf955d026fea6ddb9c48ab"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0047128"
+    }
+   ]
+  },
+  "1 sell usdt, receive wrapped v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0x4813792fdad5663ecad579b73477819c307408ee0f7fb8576fa8d8407a419d29"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020452425"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0x274cf8753f2cfc6b73a5e8854575b1793da1093b16e039c04a6ce4842962a8ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006882675"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0xf3a23e47caf760fdc5c9c6b95714f036683a16b09967abdf84bc5dcb34df552d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0056072"
+    }
+   ]
+  },
+  "1 sell usdt, receive wrapped auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe1c205016147bc92c4a87d8f14bbdf11fb2c27625caf213c8e344f58d52d4c1e",
+      "swapExactTokensForETH 0x991a47f5615ffd6df90245f7aeefd6c8c429144d4087d1294ec7cadabcfef35d"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0051570225"
+    },
+    {
+     "tx": [
+      "approve 0x9bf4776af60ccecea7d7e836bf538d7cd5228e1ba40931b246c8abd702df618c",
+      "swapExactTokensForETH 0xd68cef6fca8ce7aa30aa006e4972185237660e3e2124a23f6f328d1b616ce597"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.017354475"
+    },
+    {
+     "tx": [
+      "approve 0x90d3d88951bb9f7d3deb3b7694c42a45a3fe99dd1f36fd1e4c35196575cc1355",
+      "swapExactTokensForETH 0xa13f25bf9d75d266a1007d5354cff13ec1b3ad8ea209ac92cb745761af78a01e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0141384"
+    }
+   ]
+  },
+  "1 sell usdt, receive wrapped auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x3a4218391f57a80f2610232868545bf3cbfb89034dffc56663037cf7cb371f7d",
+      "exactInputSingle 0xd96d19e3fd22dd9a5b24ec6368692b5a739350548b054f9f6c01ea5ac498f2f3"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0061357275"
+    },
+    {
+     "tx": [
+      "approve 0xda75d6cab239a3c0fc43b3566680cb41d3ae1e8244782d600f8da8a115e4b6a5",
+      "exactInputSingle 0xf8c077a7dc1348d1d0b3e52dadcc1395de55abc03604797a66a65228f5237b9b"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.020648025"
+    },
+    {
+     "tx": [
+      "approve 0xafbbcb39707f88fe976253d2aaa9fde914ed1f1036ab83fd398820523fb1c831",
+      "exactInputSingle 0x2c6421f9d2eee96fc89580e391cdd17aa4070c8c9a3765bfcf44c47dd7b37b5e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0168216"
+    }
+   ]
+  },
+  "97 buy native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xbaf50c1dcf99cf65b624dc0e8e495a508320dabc1111c536ddc5ede1f576f668"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001781745"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc3344ee7cc6281215ad59bcab13f02774f876b0f6f940eddc7e7b3904b54ae33"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00599595"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x200d95fabac7ebb6c0044793d9a875be2a28b3381ee7cc959dc4d8a2a298e610"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0048848"
+    }
+   ]
+  },
+  "97 buy native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x86a2c632b02e73d359204845a9f73510ec1bfdd5422d06de016a0628e4d1acf7"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022058505"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x780b0ac4e78272fbc519e12068e12bf3f85b820230773182ecbd56df1fbea3f2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007423155"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xaf7711dba623ab53f32c1862bd911505556af29b07018ee930fe5ede1115352c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00604752"
+    }
+   ]
+  },
+  "97 buy native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xe321e064cf882fc916fa7e29101d935cf55768700a7e58ed01475d05f9c3f5bd"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005345235"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x507ed8cce2af48d9f389435e2ebb879448a0a9e76d77cbb09c3fb43c834f45dc"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01798785"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x1bf507225e4f9f854709ab3ef97de3c522968668e69139965f9ec9e9bc5fa4a0"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0146544"
+    }
+   ]
+  },
+  "97 buy native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0xe8600c9c7a7c70d40a0a8d2688ab533e13537d4ef61aceb5dc7d6da3bca6371a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0066175515"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x6b737a946b0b86d1a5460863dca7e60ec1bb95966d688d41911da153de9e5a2e"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022269465"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x084fc46a16b193506a8c58fd43a00bc0d3ba9c79bbb845cd26b9803e5a273d51"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01814256"
+    }
+   ]
+  },
+  "97 buy usdt v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x83e59724c3bf0e9dfe1bf0862795bf042c2d199b1e5c399459bf69c42a62607a",
+      "swapExactTokensForTokens 0xd9614d868ed6d56150f9aeff3c5f312acc0884c215d3a63c64f9ff63c039c8b1"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001751631"
+    },
+    {
+     "tx": [
+      "approve 0x9bc123af5a878c8a90fb90086ba5c7092b80722469c16fd3f5439ceda18de1d5",
+      "swapExactTokensForTokens 0xb70f890fa0c72e5e2955968580f0e8dff89d352dfd3ee4bb88db0d2a341761ff"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00589461"
+    },
+    {
+     "tx": [
+      "approve 0xacaca0157bb23fdeddb97d0dc4ffcff0c2cb0aeddc56a7d0df7e30faa57c2597",
+      "swapExactTokensForTokens 0x14430eb5b53d2efec4a3f7f00659513988a27927f557ea52cde825c37a89dbcf"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00480224"
+    }
+   ]
+  },
+  "97 buy usdt v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x5f69f02984807b26ec727ce7d3bc20b9b10ec1f1db015ffd4385f99d7059a4b5",
+      "exactInputSingle 0xb48c2dab9ed28bbe9e4cb9641fa8950fd5d409f1bcbb76615b655e45e8301cdd"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021907935"
+    },
+    {
+     "tx": [
+      "approve 0x0159216cd8e9cd27c94558f895bec4e8558e791a82bdfcc367f55ef4103a5404",
+      "exactInputSingle 0x52e955f73dd1285802c1df8e8afa55cbc8433f99ff229400ceb7b7cb41c1c72f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007372485"
+    },
+    {
+     "tx": [
+      "approve 0xd21e86dcf60b21a162e4d6ecde180b94b62314efa702479e77dcd754723ce6e9",
+      "exactInputSingle 0x4aac845e7dc48e898a41d694cf0f1d95cfc0b0f2f5bd783804bbb51adec2b88e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00600624"
+    }
+   ]
+  },
+  "97 buy usdt auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x83e59724c3bf0e9dfe1bf0862795bf042c2d199b1e5c399459bf69c42a62607a",
+      "swapExactTokensForTokens 0x39a9f03e1c87325f28fc0d43da42a637f5e50803ef1b918b9208026d4818b897"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005254893"
+    },
+    {
+     "tx": [
+      "approve 0x9bc123af5a878c8a90fb90086ba5c7092b80722469c16fd3f5439ceda18de1d5",
+      "swapExactTokensForTokens 0xc2095a729ff2569c2971294bb22367e343bc8477f0a5491e1ddc9cc32c9162fd"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01768383"
+    },
+    {
+     "tx": [
+      "approve 0xacaca0157bb23fdeddb97d0dc4ffcff0c2cb0aeddc56a7d0df7e30faa57c2597",
+      "swapExactTokensForTokens 0x0ef01d14c38800ea1471284b75e6833b17ba8aefd3af9c28881aef13cae3190d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01440672"
+    }
+   ]
+  },
+  "97 buy usdt auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x5f69f02984807b26ec727ce7d3bc20b9b10ec1f1db015ffd4385f99d7059a4b5",
+      "exactInputSingle 0xe2250135325216cd849670aa453dddb5f8721ebb78785f96b39d794a4ff5dec3"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0065723805"
+    },
+    {
+     "tx": [
+      "approve 0x0159216cd8e9cd27c94558f895bec4e8558e791a82bdfcc367f55ef4103a5404",
+      "exactInputSingle 0x3b400fbe6cf8273329c485c36e5149a8df07fa30d507e72365b29d5471119a38"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022117455"
+    },
+    {
+     "tx": [
+      "approve 0xd21e86dcf60b21a162e4d6ecde180b94b62314efa702479e77dcd754723ce6e9",
+      "exactInputSingle 0xb8e210b08cadf9af0eaf3103aaa30ca760a365186bdb4750ac77ca739fb1d3b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01801872"
+    }
+   ]
+  },
+  "97 buy usdt-lowercase v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x83e59724c3bf0e9dfe1bf0862795bf042c2d199b1e5c399459bf69c42a62607a",
+      "swapExactTokensForTokens 0xd9614d868ed6d56150f9aeff3c5f312acc0884c215d3a63c64f9ff63c039c8b1"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001751631"
+    },
+    {
+     "tx": [
+      "approve 0x9bc123af5a878c8a90fb90086ba5c7092b80722469c16fd3f5439ceda18de1d5",
+      "swapExactTokensForTokens 0xb70f890fa0c72e5e2955968580f0e8dff89d352dfd3ee4bb88db0d2a341761ff"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00589461"
+    },
+    {
+     "tx": [
+      "approve 0xacaca0157bb23fdeddb97d0dc4ffcff0c2cb0aeddc56a7d0df7e30faa57c2597",
+      "swapExactTokensForTokens 0x14430eb5b53d2efec4a3f7f00659513988a27927f557ea52cde825c37a89dbcf"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00480224"
+    }
+   ]
+  },
+  "97 buy usdt-lowercase v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x5f69f02984807b26ec727ce7d3bc20b9b10ec1f1db015ffd4385f99d7059a4b5",
+      "exactInputSingle 0xb48c2dab9ed28bbe9e4cb9641fa8950fd5d409f1bcbb76615b655e45e8301cdd"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021907935"
+    },
+    {
+     "tx": [
+      "approve 0x0159216cd8e9cd27c94558f895bec4e8558e791a82bdfcc367f55ef4103a5404",
+      "exactInputSingle 0x52e955f73dd1285802c1df8e8afa55cbc8433f99ff229400ceb7b7cb41c1c72f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007372485"
+    },
+    {
+     "tx": [
+      "approve 0xd21e86dcf60b21a162e4d6ecde180b94b62314efa702479e77dcd754723ce6e9",
+      "exactInputSingle 0x4aac845e7dc48e898a41d694cf0f1d95cfc0b0f2f5bd783804bbb51adec2b88e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00600624"
+    }
+   ]
+  },
+  "97 buy usdt-lowercase auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x83e59724c3bf0e9dfe1bf0862795bf042c2d199b1e5c399459bf69c42a62607a",
+      "swapExactTokensForTokens 0x39a9f03e1c87325f28fc0d43da42a637f5e50803ef1b918b9208026d4818b897"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005254893"
+    },
+    {
+     "tx": [
+      "approve 0x9bc123af5a878c8a90fb90086ba5c7092b80722469c16fd3f5439ceda18de1d5",
+      "swapExactTokensForTokens 0xc2095a729ff2569c2971294bb22367e343bc8477f0a5491e1ddc9cc32c9162fd"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01768383"
+    },
+    {
+     "tx": [
+      "approve 0xacaca0157bb23fdeddb97d0dc4ffcff0c2cb0aeddc56a7d0df7e30faa57c2597",
+      "swapExactTokensForTokens 0x0ef01d14c38800ea1471284b75e6833b17ba8aefd3af9c28881aef13cae3190d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01440672"
+    }
+   ]
+  },
+  "97 buy usdt-lowercase auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x5f69f02984807b26ec727ce7d3bc20b9b10ec1f1db015ffd4385f99d7059a4b5",
+      "exactInputSingle 0xe2250135325216cd849670aa453dddb5f8721ebb78785f96b39d794a4ff5dec3"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0065723805"
+    },
+    {
+     "tx": [
+      "approve 0x0159216cd8e9cd27c94558f895bec4e8558e791a82bdfcc367f55ef4103a5404",
+      "exactInputSingle 0x3b400fbe6cf8273329c485c36e5149a8df07fa30d507e72365b29d5471119a38"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022117455"
+    },
+    {
+     "tx": [
+      "approve 0xd21e86dcf60b21a162e4d6ecde180b94b62314efa702479e77dcd754723ce6e9",
+      "exactInputSingle 0xb8e210b08cadf9af0eaf3103aaa30ca760a365186bdb4750ac77ca739fb1d3b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01801872"
+    }
+   ]
+  },
+  "97 buy wrapped-native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x0bc5d694de4616f66ce8039249d38a8b43302d04fbbd01a6b33ac4f796b4cc4a",
+      "swapExactETHForTokens 0x99aed617452f5ffbfdb3ee0270f3a5d6d22cf033f63468cce22276db433ae7ac"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001781745"
+    },
+    {
+     "tx": [
+      "approve 0x984e1d6ac9f44c90ae9a25d65218507cc7f7dfbbff2706b7a612ffda436c315e",
+      "swapExactETHForTokens 0x73079b9302ad5443fb26197462affc4878fc9397c938738e06fe246f18d19253"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00599595"
+    },
+    {
+     "tx": [
+      "approve 0x7f20eb169e804c0f5fc34afb575017a9c42d66b6b67d9f49621ab408119ec527",
+      "swapExactETHForTokens 0xad23aadb6169acb2350a1838019ece1b4d7e65370e4ef3420a9a54dff0c4f4bd"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0048848"
+    }
+   ]
+  },
+  "97 buy wrapped-native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x519ad3723c7c80d3febb1dce716734c2d84ecbb2a8d2c75894fa4ba7df71f47b",
+      "exactInputSingle 0xd8a345aede5840e9ff3e1e14903cff8b26c46bd6e3f3c685f7c5b3dafcc6a76a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022058505"
+    },
+    {
+     "tx": [
+      "approve 0x10ef706cdc3ad80cf8794676a4283e27e8e3da06153e5368c7faccea6c6ed7bf",
+      "exactInputSingle 0xf1dfe91d7f492a32a2f8032934d1c0d20bb513531990c41aa86bdd75ddc7d0da"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007423155"
+    },
+    {
+     "tx": [
+      "approve 0x53dd78da40be3663563ec152da08b95d57af98b85f826504fc7776e65b22168d",
+      "exactInputSingle 0xd3322a84de31f54356b4bd39a459870819d98438f35725fe73c597e40074e729"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00604752"
+    }
+   ]
+  },
+  "97 buy wrapped-native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x0bc5d694de4616f66ce8039249d38a8b43302d04fbbd01a6b33ac4f796b4cc4a",
+      "swapExactETHForTokens 0xfd34f06ecd5ad786344d50a72bd8ca44b59f6ae9977f90c8970b5cdfbe1301da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005345235"
+    },
+    {
+     "tx": [
+      "approve 0x984e1d6ac9f44c90ae9a25d65218507cc7f7dfbbff2706b7a612ffda436c315e",
+      "swapExactETHForTokens 0x1e778b3d48a6236c2505b728de3f94dd576dad4b0838f134501afb98e4cd3090"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01798785"
+    },
+    {
+     "tx": [
+      "approve 0x7f20eb169e804c0f5fc34afb575017a9c42d66b6b67d9f49621ab408119ec527",
+      "swapExactETHForTokens 0x302c9c837061655ce9af6a679bff14078f0804054047585f796639361342f106"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0146544"
+    }
+   ]
+  },
+  "97 buy wrapped-native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x519ad3723c7c80d3febb1dce716734c2d84ecbb2a8d2c75894fa4ba7df71f47b",
+      "exactInputSingle 0xb987cbdb67afd5ab692bf745e179a046b11f8fd178cd821655b36377c31908aa"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0066175515"
+    },
+    {
+     "tx": [
+      "approve 0x10ef706cdc3ad80cf8794676a4283e27e8e3da06153e5368c7faccea6c6ed7bf",
+      "exactInputSingle 0x7c210619427cf99424067855c7d919acc24318254256714df1574fc743356b62"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022269465"
+    },
+    {
+     "tx": [
+      "approve 0x53dd78da40be3663563ec152da08b95d57af98b85f826504fc7776e65b22168d",
+      "exactInputSingle 0x85ebdd4a1d2a53e6c7718ae43105d435f84304b400b9e819064de3938d0f5a80"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01814256"
+    }
+   ]
+  },
+  "97 buy native, receive usd v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xbaf50c1dcf99cf65b624dc0e8e495a508320dabc1111c536ddc5ede1f576f668"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001781745"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc3344ee7cc6281215ad59bcab13f02774f876b0f6f940eddc7e7b3904b54ae33"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00599595"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x200d95fabac7ebb6c0044793d9a875be2a28b3381ee7cc959dc4d8a2a298e610"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0048848"
+    }
+   ]
+  },
+  "97 buy native, receive usd v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x86a2c632b02e73d359204845a9f73510ec1bfdd5422d06de016a0628e4d1acf7"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022058505"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x780b0ac4e78272fbc519e12068e12bf3f85b820230773182ecbd56df1fbea3f2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007423155"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xaf7711dba623ab53f32c1862bd911505556af29b07018ee930fe5ede1115352c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00604752"
+    }
+   ]
+  },
+  "97 buy native, receive usd auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xe321e064cf882fc916fa7e29101d935cf55768700a7e58ed01475d05f9c3f5bd"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005345235"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x507ed8cce2af48d9f389435e2ebb879448a0a9e76d77cbb09c3fb43c834f45dc"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01798785"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x1bf507225e4f9f854709ab3ef97de3c522968668e69139965f9ec9e9bc5fa4a0"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0146544"
+    }
+   ]
+  },
+  "97 buy native, receive usd auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0xe8600c9c7a7c70d40a0a8d2688ab533e13537d4ef61aceb5dc7d6da3bca6371a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0066175515"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x6b737a946b0b86d1a5460863dca7e60ec1bb95966d688d41911da153de9e5a2e"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022269465"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x084fc46a16b193506a8c58fd43a00bc0d3ba9c79bbb845cd26b9803e5a273d51"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01814256"
+    }
+   ]
+  },
+  "97 buy usdt, receive wrapped v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x83e59724c3bf0e9dfe1bf0862795bf042c2d199b1e5c399459bf69c42a62607a",
+      "swapExactTokensForTokens 0xd9614d868ed6d56150f9aeff3c5f312acc0884c215d3a63c64f9ff63c039c8b1"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.001751631"
+    },
+    {
+     "tx": [
+      "approve 0x9bc123af5a878c8a90fb90086ba5c7092b80722469c16fd3f5439ceda18de1d5",
+      "swapExactTokensForTokens 0xb70f890fa0c72e5e2955968580f0e8dff89d352dfd3ee4bb88db0d2a341761ff"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00589461"
+    },
+    {
+     "tx": [
+      "approve 0xacaca0157bb23fdeddb97d0dc4ffcff0c2cb0aeddc56a7d0df7e30faa57c2597",
+      "swapExactTokensForTokens 0x14430eb5b53d2efec4a3f7f00659513988a27927f557ea52cde825c37a89dbcf"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00480224"
+    }
+   ]
+  },
+  "97 buy usdt, receive wrapped v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x5f69f02984807b26ec727ce7d3bc20b9b10ec1f1db015ffd4385f99d7059a4b5",
+      "exactInputSingle 0xb48c2dab9ed28bbe9e4cb9641fa8950fd5d409f1bcbb76615b655e45e8301cdd"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021907935"
+    },
+    {
+     "tx": [
+      "approve 0x0159216cd8e9cd27c94558f895bec4e8558e791a82bdfcc367f55ef4103a5404",
+      "exactInputSingle 0x52e955f73dd1285802c1df8e8afa55cbc8433f99ff229400ceb7b7cb41c1c72f"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007372485"
+    },
+    {
+     "tx": [
+      "approve 0xd21e86dcf60b21a162e4d6ecde180b94b62314efa702479e77dcd754723ce6e9",
+      "exactInputSingle 0x4aac845e7dc48e898a41d694cf0f1d95cfc0b0f2f5bd783804bbb51adec2b88e"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00600624"
+    }
+   ]
+  },
+  "97 buy usdt, receive wrapped auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x83e59724c3bf0e9dfe1bf0862795bf042c2d199b1e5c399459bf69c42a62607a",
+      "swapExactTokensForTokens 0x39a9f03e1c87325f28fc0d43da42a637f5e50803ef1b918b9208026d4818b897"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.005254893"
+    },
+    {
+     "tx": [
+      "approve 0x9bc123af5a878c8a90fb90086ba5c7092b80722469c16fd3f5439ceda18de1d5",
+      "swapExactTokensForTokens 0xc2095a729ff2569c2971294bb22367e343bc8477f0a5491e1ddc9cc32c9162fd"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01768383"
+    },
+    {
+     "tx": [
+      "approve 0xacaca0157bb23fdeddb97d0dc4ffcff0c2cb0aeddc56a7d0df7e30faa57c2597",
+      "swapExactTokensForTokens 0x0ef01d14c38800ea1471284b75e6833b17ba8aefd3af9c28881aef13cae3190d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01440672"
+    }
+   ]
+  },
+  "97 buy usdt, receive wrapped auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x5f69f02984807b26ec727ce7d3bc20b9b10ec1f1db015ffd4385f99d7059a4b5",
+      "exactInputSingle 0xe2250135325216cd849670aa453dddb5f8721ebb78785f96b39d794a4ff5dec3"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0065723805"
+    },
+    {
+     "tx": [
+      "approve 0x0159216cd8e9cd27c94558f895bec4e8558e791a82bdfcc367f55ef4103a5404",
+      "exactInputSingle 0x3b400fbe6cf8273329c485c36e5149a8df07fa30d507e72365b29d5471119a38"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022117455"
+    },
+    {
+     "tx": [
+      "approve 0xd21e86dcf60b21a162e4d6ecde180b94b62314efa702479e77dcd754723ce6e9",
+      "exactInputSingle 0xb8e210b08cadf9af0eaf3103aaa30ca760a365186bdb4750ac77ca739fb1d3b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01801872"
+    }
+   ]
+  },
+  "97 sell native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f"
+     ],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312"
+     ],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f"
+     ],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "97 sell native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0xbba369cb8bd047f2a37524f5f7f8e86f5b6ee17b0a78e34abbe03e9c549187da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002123037"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xe772fbfc23311f5bdafd83c62fc53772d5e2aaffb039d0646f8ddcea2db896a9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00714447"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0xaa471e783ad31a5a437dd61c7b47b1dd3026e490796176fb0b05b1114f4d4da5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00582048"
+    }
+   ]
+  },
+  "97 sell native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0xbba369cb8bd047f2a37524f5f7f8e86f5b6ee17b0a78e34abbe03e9c549187da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002123037"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xe772fbfc23311f5bdafd83c62fc53772d5e2aaffb039d0646f8ddcea2db896a9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00714447"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0xaa471e783ad31a5a437dd61c7b47b1dd3026e490796176fb0b05b1114f4d4da5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00582048"
+    }
+   ]
+  },
+  "97 sell native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x3f955c12f37ce77a63eefc66829bf98319cfcc5afcb9eb67267bc649b1dccd0c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006369111"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xac546f2e5e78905962ffe8d7fe3faabea65c5ed607dff75960a5f06b6c39d2ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02143341"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x5f2ba90cc8602e56b434156bff1e909fbf0cd9d39345eb2903bc643437e74617"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01746144"
+    }
+   ]
+  },
+  "97 sell usdt v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForTokens 0xf2d57bd7f7974e26125d873b7b6b8e833015a55ed7eba92103f1d3f7fd3cc835"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022209075"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForTokens 0x47849b510318a8d3db038f1198fbf94814f8bdee38ac4f493cae1fb92e26b61d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007473825"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForTokens 0xc9524f60c52feeb91f144640bd1a1af1a183c8929f0f1740ed1cf5ad7b2004aa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0060888"
+    }
+   ]
+  },
+  "97 sell usdt v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x8ac854d631dcdb743361b3fb98248f5e34e128d11686cc491177df480b11f83a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002243493"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0x0f554421c6f046b1c3888789be098041daac501d4b448232f9c9a695698e97a6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00754983"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x90767ebe8c5568a8eba120b817e211867c9de4a822126876f697ec9093828488"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00615072"
+    }
+   ]
+  },
+  "97 sell usdt auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForTokens 0x0a8eec5c788bb56cf83f976dd7fbd2704fd016559165f3c34eece2e49708ab17"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0066627225"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForTokens 0xff80cf0fa163bd688b91a2371079027603f0665248c31655069dc189ae642a18"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022421475"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForTokens 0x95e76756d861c4b4aec83136ed2e55ce2a76e30cd278f6d028a07244860afa4d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0182664"
+    }
+   ]
+  },
+  "97 sell usdt auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x7b2fc60324c76b69590e4d21a46feaee468b5a5823db2e409f0bb28db93b0e62"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006730479"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0x5fff68515c9366ab57f83b67e21f9443738ba94009d6af5680f4a06c1446d256"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02264949"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x087b8039ee07ab8a68db737e36d4a5b156ee3ab26b616d4b8561e81090055696"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01845216"
+    }
+   ]
+  },
+  "97 sell usdt-lowercase v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForTokens 0xf2d57bd7f7974e26125d873b7b6b8e833015a55ed7eba92103f1d3f7fd3cc835"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022209075"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForTokens 0x47849b510318a8d3db038f1198fbf94814f8bdee38ac4f493cae1fb92e26b61d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007473825"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForTokens 0xc9524f60c52feeb91f144640bd1a1af1a183c8929f0f1740ed1cf5ad7b2004aa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0060888"
+    }
+   ]
+  },
+  "97 sell usdt-lowercase v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x8ac854d631dcdb743361b3fb98248f5e34e128d11686cc491177df480b11f83a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002243493"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0x0f554421c6f046b1c3888789be098041daac501d4b448232f9c9a695698e97a6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00754983"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x90767ebe8c5568a8eba120b817e211867c9de4a822126876f697ec9093828488"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00615072"
+    }
+   ]
+  },
+  "97 sell usdt-lowercase auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForTokens 0x0a8eec5c788bb56cf83f976dd7fbd2704fd016559165f3c34eece2e49708ab17"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0066627225"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForTokens 0xff80cf0fa163bd688b91a2371079027603f0665248c31655069dc189ae642a18"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022421475"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForTokens 0x95e76756d861c4b4aec83136ed2e55ce2a76e30cd278f6d028a07244860afa4d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0182664"
+    }
+   ]
+  },
+  "97 sell usdt-lowercase auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x7b2fc60324c76b69590e4d21a46feaee468b5a5823db2e409f0bb28db93b0e62"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006730479"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0x5fff68515c9366ab57f83b67e21f9443738ba94009d6af5680f4a06c1446d256"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02264949"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x087b8039ee07ab8a68db737e36d4a5b156ee3ab26b616d4b8561e81090055696"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01845216"
+    }
+   ]
+  },
+  "97 sell wrapped-native v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f"
+     ],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312"
+     ],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f"
+     ],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "97 sell wrapped-native v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0xbba369cb8bd047f2a37524f5f7f8e86f5b6ee17b0a78e34abbe03e9c549187da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002123037"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xe772fbfc23311f5bdafd83c62fc53772d5e2aaffb039d0646f8ddcea2db896a9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00714447"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0xaa471e783ad31a5a437dd61c7b47b1dd3026e490796176fb0b05b1114f4d4da5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00582048"
+    }
+   ]
+  },
+  "97 sell wrapped-native auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0xbba369cb8bd047f2a37524f5f7f8e86f5b6ee17b0a78e34abbe03e9c549187da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002123037"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xe772fbfc23311f5bdafd83c62fc53772d5e2aaffb039d0646f8ddcea2db896a9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00714447"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0xaa471e783ad31a5a437dd61c7b47b1dd3026e490796176fb0b05b1114f4d4da5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00582048"
+    }
+   ]
+  },
+  "97 sell wrapped-native auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x3f955c12f37ce77a63eefc66829bf98319cfcc5afcb9eb67267bc649b1dccd0c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006369111"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xac546f2e5e78905962ffe8d7fe3faabea65c5ed607dff75960a5f06b6c39d2ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02143341"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x5f2ba90cc8602e56b434156bff1e909fbf0cd9d39345eb2903bc643437e74617"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01746144"
+    }
+   ]
+  },
+  "97 sell native, receive usd v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForTokens 0xf2d57bd7f7974e26125d873b7b6b8e833015a55ed7eba92103f1d3f7fd3cc835"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0022209075"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForTokens 0x47849b510318a8d3db038f1198fbf94814f8bdee38ac4f493cae1fb92e26b61d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007473825"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForTokens 0xc9524f60c52feeb91f144640bd1a1af1a183c8929f0f1740ed1cf5ad7b2004aa"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0060888"
+    }
+   ]
+  },
+  "97 sell native, receive usd v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x8ac854d631dcdb743361b3fb98248f5e34e128d11686cc491177df480b11f83a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002243493"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0x0f554421c6f046b1c3888789be098041daac501d4b448232f9c9a695698e97a6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00754983"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x90767ebe8c5568a8eba120b817e211867c9de4a822126876f697ec9093828488"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00615072"
+    }
+   ]
+  },
+  "97 sell native, receive usd auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForTokens 0x0a8eec5c788bb56cf83f976dd7fbd2704fd016559165f3c34eece2e49708ab17"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0066627225"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForTokens 0xff80cf0fa163bd688b91a2371079027603f0665248c31655069dc189ae642a18"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.022421475"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForTokens 0x95e76756d861c4b4aec83136ed2e55ce2a76e30cd278f6d028a07244860afa4d"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0182664"
+    }
+   ]
+  },
+  "97 sell native, receive usd auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x7b2fc60324c76b69590e4d21a46feaee468b5a5823db2e409f0bb28db93b0e62"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006730479"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0x5fff68515c9366ab57f83b67e21f9443738ba94009d6af5680f4a06c1446d256"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02264949"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x087b8039ee07ab8a68db737e36d4a5b156ee3ab26b616d4b8561e81090055696"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01845216"
+    }
+   ]
+  },
+  "97 sell usdt, receive wrapped v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xd63b953bda77da83f8b36d2259dd722fe4fbadd9663289731b0ba5560c64b32f",
+      "swapExactTokensForETH 0x282ef4587a0f348abd4603ff8dfbfe57004ec87f9c3e4380512941fd315d2df6"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0014279055"
+    },
+    {
+     "tx": [
+      "approve 0x5c62b3345e98fb163462208ff4008128ad3bf22bb67cc4c8a1d3306c6f4db312",
+      "swapExactTokensForETH 0xfc92a33df3818ffc9afc5aea8345c4d591a51cb26a1c3d852fc277175cd58228"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.004805205"
+    },
+    {
+     "tx": [
+      "approve 0xfda618890581ee2cb66c10e5942a5fbbed4ca5ca0b7162a30034f1dfddd3895f",
+      "swapExactTokensForETH 0x5980dff3b95bbbc5961107073ff52e92b480672674de182eaffd15ec658d112f"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00391472"
+    }
+   ]
+  },
+  "97 sell usdt, receive wrapped v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0xbba369cb8bd047f2a37524f5f7f8e86f5b6ee17b0a78e34abbe03e9c549187da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002123037"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xe772fbfc23311f5bdafd83c62fc53772d5e2aaffb039d0646f8ddcea2db896a9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00714447"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0xaa471e783ad31a5a437dd61c7b47b1dd3026e490796176fb0b05b1114f4d4da5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00582048"
+    }
+   ]
+  },
+  "97 sell usdt, receive wrapped auto→v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0xbba369cb8bd047f2a37524f5f7f8e86f5b6ee17b0a78e34abbe03e9c549187da"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002123037"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xe772fbfc23311f5bdafd83c62fc53772d5e2aaffb039d0646f8ddcea2db896a9"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00714447"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0xaa471e783ad31a5a437dd61c7b47b1dd3026e490796176fb0b05b1114f4d4da5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00582048"
+    }
+   ]
+  },
+  "97 sell usdt, receive wrapped auto→v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xe39147558620efc12906921838369ae2a370e8a557900e66abbe60bde7b800e5",
+      "exactInputSingle 0x3f955c12f37ce77a63eefc66829bf98319cfcc5afcb9eb67267bc649b1dccd0c"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.006369111"
+    },
+    {
+     "tx": [
+      "approve 0x48a0294e2c9a3d0db8be6b48257581a96012f2b5e7b072687b5dcb1efa5fc1b0",
+      "exactInputSingle 0xac546f2e5e78905962ffe8d7fe3faabea65c5ed607dff75960a5f06b6c39d2ab"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.02143341"
+    },
+    {
+     "tx": [
+      "approve 0xc7aec69e848ee1a0595b6d3f0d0fda199bce0696dcc869ea33b93bedeb1550ee",
+      "exactInputSingle 0x5f2ba90cc8602e56b434156bff1e909fbf0cd9d39345eb2903bc643437e74617"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01746144"
+    }
+   ]
+  },
+  "slippage 0 v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xa9ef1052078b7f412aec39db318726d10f1f4f66da1b1768d1c5be8167b15a03"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.004361511"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xf163467531a2bdadf01b6a6aaf0d2e070fdea2e6bfd7870927b1ed602114fca5"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01467741"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x67e028952f6c2c8772edfe053d2a9422d780b72d84ebea5c182a1317b5e96631"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01195744"
+    }
+   ]
+  },
+  "slippage 0 v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x029b68f361ce91dd59875d87d9d945f3ba405ef16f9aec17daade40d1c97ad03"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.003126837"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xc9f5b7f23f2b8b714135ad69c93265247043a3dee8b6afada6782faaaa607a16"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01052247"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xc54a476af42a2f959008e286a4abeb2a3e19219c5d304c6638ff6d5316759c44"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00857248"
+    }
+   ]
+  },
+  "slippage 0.5 v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0xc2f025090c95a1d58ab68c14c811e3edb1ee9508ac2e3a7949e05201e00ca6c1"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.004339703445"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x58ec78d8e5d8b17ef7d5af0d3ad5ca6bf7c43b278abdeac542d3a4898768da07"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01460402295"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xeabb5802a8e2a6ee45ddf8753dcc234411e56d8d33f72223470a921f416f39f9"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0118976528"
+    }
+   ]
+  },
+  "slippage 0.5 v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x8307da90dcc2345f6c77c32d3512df1ea4820e8d94c0fe361ce84d925d35bb66"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.003111202815"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x029db080e74822a2027cfa09d6116dd25a46fb50a1ecacf428ed2fd726ea0a3a"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.01046985765"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x92f2de71033d9b15f1bf40841fd239362b1afb6b741663dd9e446fcf52eb6c81"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0085296176"
+    }
+   ]
+  },
+  "slippage 0.29 v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x9c77690221415a991c62be5b632aff38ecb599c69bf991047cf6f7e59fa0c203"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0043492987692"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x90f3a41b835b35688450c756a9064fdba07dece9e656b3ffcd2f66cfeb695545"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.014636313252"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x246ff4161fbf59ab91a23af48b3a44f5710d4391aa84343a2a6ce31efcad6280"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.011923959168"
+    }
+   ]
+  },
+  "slippage 0.29 v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0xd238d28601518c527745cfab005430eb89a278030b2b31ed6ca596a615896285"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0031180818564"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xadc62e4e427285bc1e5ca6b4c6afd7d1726f2d1235787c3d0225dac5b15624e2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.010493007084"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xbf223b0e1ad9fd4094b48cf22d6279896d4a8b4f5bce03b0443b8db377723569"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.008548477056"
+    }
+   ]
+  },
+  "slippage 12.345 v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x1b73a790c2e203a0e84ba350e58394519c4982c45831518c5a0bbab69f231602"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0038233005426"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x87b01150fe2e8f1610a27313fd1743f0d2ebd7acad8852a5936324583305e5ff"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.012866217606"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0xa251c9f5a9e928c6b8fba2d8c1d5ed93a76602f8fc97a5e8bd83f1e22019579b"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.010481891904"
+    }
+   ]
+  },
+  "slippage 12.345 v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0xcf15f7d88b17f9c49262634b992fd7c901f31fe9901f9063497548fa7eb86e6d"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0027409853142"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x9f0e31fec20c5d619f948c416ed949208f9d5052dad37572a44f6d24c8fcdfa6"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.009223997202"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x2c8f0c45a4a9aced8e3f34bb97fd0cfc921f3cae1bffe2a9da872be26d575df3"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.007514635968"
+    }
+   ]
+  },
+  "slippage 99.99 v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x6bf0dae5e36fd34dde4bc41daa45efd9ba60c3d453e87b6c56fe8d4c5a8ba132"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0000004361511"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x471af33c533140e5e162cbaa74802fc6126df4237ac71e95b5c5b9b95881b880"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000001467741"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x184113477e33c1d094be66e22938badabc1563815c7b32ba9bf28aa7a64e2949"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000001195744"
+    }
+   ]
+  },
+  "slippage 99.99 v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x7580b303c83d77426c8ba8275afab31aa553ea59bbca17eac39336f4bf0c01b8"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0000003126837"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x74c2c318ad1d209a258e07ea79d9e15e1da988ecec4abd9889cea93992f1f989"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.000001052247"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xd1e0664e7eea5c7e2ded8de8ba1649cde5e4b369d64768cb5f17fbe2a4bc11b5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.000000857248"
+    }
+   ]
+  },
+  "slippage 100 v2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x675d0f87581ccaedb0ff5b8c44fb3be35d77994b24b3a38dd741f0721975b605"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x7d134ad0093b0fd0b84cb05affb87579f96292bfe6aade50773d92dccd1e5f27"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x6bfb41bfdfa1971a3216d337020b86e3ed331084883d7f2a56d700be08acacad"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0"
+    }
+   ]
+  },
+  "slippage 100 v3": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x0458b8c3e3183ac6e9a29d611379c2040742d3d3503d8df71de9b00c89cadae0"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xbcef4b66c5bb7bdd49b6c43f7aa14a03f438759c1a507211e0a705d5764c8648"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0x78858223dd2a1ee64c34443bb20f5f39b8e516ef714b3d68d5cfbe8624f46b2c"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0"
+    }
+   ]
+  },
+  "gas 0/1": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x6f5d1fe606a1dd0aace665de2da538871c26d4cb4ca460e773eb773b1948d28a"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00426740475"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x956e7ba9083e131a31baed3d6b4fa59cdee8eb56c7e272250a4b3b7be989f64d"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.0143607225"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xc1b6637e6c1e7ce22f28b74158d2f460da71f75d6ef872e57d738ab40e46131a"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01169944"
+    }
+   ]
+  },
+  "gas 1.123456789/999999": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0xfc3c174ab81301aa9dfa37766e8542dc60a6610cb289f5cea6680871cbb4db6b"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00426740475"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x2eac799a0d8e727d762212308ae5ea2e6e70b3d1beb156df5e2c9a7012a9dce1"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.0143607225"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x31039c2d896d7cc02cf3e99d2ad45e1929d015d04a7ffe95b0fb03dd756df2f8"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01169944"
+    }
+   ]
+  },
+  "gas 25/": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x6afc2dc3578cd7b478557f64ec5a0ae5addd697afe09649f3cb9ed6ced524e05"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.00426740475"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x89fa6417cb789adb058d94ef960536538ed7cfa637974967b638cc9c67e4a818"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.0143607225"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x0638eac3fff27067d7d47ea3e85fff66070463c267be74afd373d0e9a67043f5"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.01169944"
+    }
+   ]
+  },
+  "amount 1 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf53849a7011fa8431c31df1ed346a66ca47bb75230d3ae15c946abb17cebb85d",
+      "swapExactTokensForTokens 0x0f9174562351f001a4d6f5721867e64803132e170c8a9c5deb092ce0f19fcd32"
+     ],
+     "status": "success",
+     "input": "1",
+     "minOut": "0.449"
+    },
+    {
+     "tx": [
+      "approve 0x431c4ac1807b391084d778c01dceaa33e49ac7a5e5b70f7d4c7aa2c8d2f6d94d",
+      "swapExactTokensForTokens 0x88a0e60f2329d6cbb8e94dcc64ae4520772857487d9f98703b378a81fd700dfb"
+     ],
+     "status": "success",
+     "input": "1",
+     "minOut": "0.449"
+    },
+    {
+     "tx": [
+      "approve 0xad3c38eca5bc76ec8ea8c38ac7f787847a581b8b36970da4aa2c434b135a6053",
+      "swapExactTokensForTokens 0xed8938fde2a254b4156337ad0eea050d494f4b2ef8a8a536c8c7e8d246f1a423"
+     ],
+     "status": "success",
+     "input": "1",
+     "minOut": "0.449"
+    }
+   ]
+  },
+  "amount 1 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x5b990f5d650907616f56b097d3f3258023c82141d6a6b7a4cd18931e7f3de04c"
+     ],
+     "status": "success",
+     "input": "1",
+     "minOut": "0.4475"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x6cf729687ce3e90040b764499a89285eb02eb8a5a500ddbef660b9d5b01433c8"
+     ],
+     "status": "success",
+     "input": "1",
+     "minOut": "0.4475"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xb0d82e47054089e98382b7657de037db4b066fc112ee95992542d52468d503d1"
+     ],
+     "status": "success",
+     "input": "1",
+     "minOut": "0.4475"
+    }
+   ]
+  },
+  "amount 0.1 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf53849a7011fa8431c31df1ed346a66ca47bb75230d3ae15c946abb17cebb85d",
+      "swapExactTokensForTokens 0x88ee3adb02bd7f7b75b6e6dcdcef2369b18a0db7a99be7604d4bd8c789327c16"
+     ],
+     "status": "success",
+     "input": "0.1",
+     "minOut": "0.0449"
+    },
+    {
+     "tx": [
+      "approve 0x431c4ac1807b391084d778c01dceaa33e49ac7a5e5b70f7d4c7aa2c8d2f6d94d",
+      "swapExactTokensForTokens 0x3e81592f66b0ffe315a62b2a32559092475545eb615ef93a34bff971013d89b7"
+     ],
+     "status": "success",
+     "input": "0.1",
+     "minOut": "0.0449"
+    },
+    {
+     "tx": [
+      "approve 0xad3c38eca5bc76ec8ea8c38ac7f787847a581b8b36970da4aa2c434b135a6053",
+      "swapExactTokensForTokens 0x19880e07b0b5dd16a47b8903848bc4f22624717ed62fa9ef6341a0b5e2a4a2cd"
+     ],
+     "status": "success",
+     "input": "0.1",
+     "minOut": "0.0449"
+    }
+   ]
+  },
+  "amount 0.1 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x3240f061668d3d05c23ec79b7ceb52772563fdff0881542c6e2974752fd0cfd8"
+     ],
+     "status": "success",
+     "input": "0.1",
+     "minOut": "0.04475"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0xac26c0331b33bb0b79608b0655119cffd09b98e0a60fc84b63659e4d6bee54f7"
+     ],
+     "status": "success",
+     "input": "0.1",
+     "minOut": "0.04475"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xa6eb364416fb042d5fcf90c1c63d0abd5093d3a94c24de78fedd616eaaf5b39e"
+     ],
+     "status": "success",
+     "input": "0.1",
+     "minOut": "0.04475"
+    }
+   ]
+  },
+  "amount 0.000001 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf53849a7011fa8431c31df1ed346a66ca47bb75230d3ae15c946abb17cebb85d",
+      "swapExactTokensForTokens 0x905993c3696a910fa569fceff2921318883a5c9960e325b76083bc7a7e66fb24"
+     ],
+     "status": "success",
+     "input": "0.000001",
+     "minOut": "0.000000449"
+    },
+    {
+     "tx": [
+      "approve 0x431c4ac1807b391084d778c01dceaa33e49ac7a5e5b70f7d4c7aa2c8d2f6d94d",
+      "swapExactTokensForTokens 0x2483b694ab1796d63dcb815c63e4760673c803fb883118f82d4253f7ca794166"
+     ],
+     "status": "success",
+     "input": "0.000001",
+     "minOut": "0.000000449"
+    },
+    {
+     "tx": [
+      "approve 0xad3c38eca5bc76ec8ea8c38ac7f787847a581b8b36970da4aa2c434b135a6053",
+      "swapExactTokensForTokens 0x5413e5a360b777468f8fb444e197b14ebddb0b8f8b34b73680b0a310e5ddeb6d"
+     ],
+     "status": "success",
+     "input": "0.000001",
+     "minOut": "0.000000449"
+    }
+   ]
+  },
+  "amount 0.000001 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x26c5cb8f8f51eb3872ceafb27cb6290083fdf93d99e4d31e839ed14f1a45ab16"
+     ],
+     "status": "success",
+     "input": "0.000001",
+     "minOut": "0.0000004475"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x63a4e1443d72c1e80a82a94b5f9c2deb9e642ab84ca573f664140936ea572eb5"
+     ],
+     "status": "success",
+     "input": "0.000001",
+     "minOut": "0.0000004475"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0xd284416bf6d55bb095f561d170a94f7cd1012a9a7ee9752665aeec681a0e3d39"
+     ],
+     "status": "success",
+     "input": "0.000001",
+     "minOut": "0.0000004475"
+    }
+   ]
+  },
+  "amount 1e-7 buy": {
+   "error": "batch failed",
+   "wallets": [
+    {
+     "tx": [],
+     "status": "none",
+     "input": "",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "none",
+     "input": "",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "none",
+     "input": "",
+     "minOut": ""
+    }
+   ]
+  },
+  "amount 1e-7 sell": {
+   "error": "batch failed",
+   "wallets": [
+    {
+     "tx": [],
+     "status": "none",
+     "input": "",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "none",
+     "input": "",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "none",
+     "input": "",
+     "minOut": ""
+    }
+   ]
+  },
+  "amount 123456.789 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf53849a7011fa8431c31df1ed346a66ca47bb75230d3ae15c946abb17cebb85d",
+      "swapExactTokensForTokens 0xb9c9c70f8540dc3846d85a9cfafa8f90d05e0418e9347b6ec32e6514da2b0ba4"
+     ],
+     "status": "success",
+     "input": "123456.789",
+     "minOut": "55432.098261"
+    },
+    {
+     "tx": [
+      "approve 0x431c4ac1807b391084d778c01dceaa33e49ac7a5e5b70f7d4c7aa2c8d2f6d94d",
+      "swapExactTokensForTokens 0x7439fe47c7921a3e86879631b57180b8068d67ab944a99044820e276317c37a4"
+     ],
+     "status": "success",
+     "input": "123456.789",
+     "minOut": "55432.098261"
+    },
+    {
+     "tx": [
+      "approve 0xad3c38eca5bc76ec8ea8c38ac7f787847a581b8b36970da4aa2c434b135a6053",
+      "swapExactTokensForTokens 0xf9dbc2c1f8f544def7db4b05d69a576b0d2e5a134d35d029bc4235512db7c498"
+     ],
+     "status": "success",
+     "input": "123456.789",
+     "minOut": "55432.098261"
+    }
+   ]
+  },
+  "amount 123456.789 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0xe7db4e90caf9e938f5c776cc817355a69790b5281eb7dedd0543c41bc7fc0968"
+     ],
+     "status": "success",
+     "input": "123456.789",
+     "minOut": "55246.9130775"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0xf8415f500a720b50b259a644c3637a53b2dc666e0f086bd9d15675c551e1e1cc"
+     ],
+     "status": "success",
+     "input": "123456.789",
+     "minOut": "55246.9130775"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x13461d9df745ea51eb6f91f4b40fedea9ac5d3f574f6ef758e7eb3445a0cf63f"
+     ],
+     "status": "success",
+     "input": "123456.789",
+     "minOut": "55246.9130775"
+    }
+   ]
+  },
+  "amount {\"min\":0.1,\"max\":0.2} buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf53849a7011fa8431c31df1ed346a66ca47bb75230d3ae15c946abb17cebb85d",
+      "swapExactTokensForTokens 0x504cc346987d8159692eedbb25c591671ffde6d73e4c0cbee3752b7bd6ef42b2"
+     ],
+     "status": "success",
+     "input": "0.10013",
+     "minOut": "0.04495837"
+    },
+    {
+     "tx": [
+      "approve 0x431c4ac1807b391084d778c01dceaa33e49ac7a5e5b70f7d4c7aa2c8d2f6d94d",
+      "swapExactTokensForTokens 0xdcd7ea56b8bc931ebf9fdccdd837bac807560e56873dc6c4220359d53773c535"
+     ],
+     "status": "success",
+     "input": "0.179265",
+     "minOut": "0.080489985"
+    },
+    {
+     "tx": [
+      "approve 0xad3c38eca5bc76ec8ea8c38ac7f787847a581b8b36970da4aa2c434b135a6053",
+      "swapExactTokensForTokens 0xeb4dd4189934ea091be084be929de6eabd5cc65fdd772b4d11eb4497cac41fd5"
+     ],
+     "status": "success",
+     "input": "0.158399",
+     "minOut": "0.071121151"
+    }
+   ]
+  },
+  "amount {\"min\":0.1,\"max\":0.2} sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0xda2984fc9a39aab652ee91d5c333011fe86135b072eb4d6e6cb72767b5d32004"
+     ],
+     "status": "success",
+     "input": "0.10013",
+     "minOut": "0.044808175"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x8b20cec947cb76d812de0cfbe306e36fea3444f31437444a447e760b692670fe"
+     ],
+     "status": "success",
+     "input": "0.179265",
+     "minOut": "0.0802210875"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x91e4b0c08727679736523380771cb603c0a06ec4c5b9b580c9ce6e3c2f794d18"
+     ],
+     "status": "success",
+     "input": "0.158399",
+     "minOut": "0.0708835525"
+    }
+   ]
+  },
+  "amount {\"min\":1e-7,\"max\":3} buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xf53849a7011fa8431c31df1ed346a66ca47bb75230d3ae15c946abb17cebb85d",
+      "swapExactTokensForTokens 0x4e343d3fab7fc6c95df782a60f2c268fbef29b5c8acdf1014c0554240ea0b31f"
+     ],
+     "status": "success",
+     "input": "0.003897",
+     "minOut": "0.001749753"
+    },
+    {
+     "tx": [
+      "approve 0x431c4ac1807b391084d778c01dceaa33e49ac7a5e5b70f7d4c7aa2c8d2f6d94d",
+      "swapExactTokensForTokens 0x3e7eca59ba18e212d51cfd353159e57eea37d68a3f273629e0ebf02ccf6ce9fe"
+     ],
+     "status": "success",
+     "input": "2.377935",
+     "minOut": "1.067692815"
+    },
+    {
+     "tx": [
+      "approve 0xad3c38eca5bc76ec8ea8c38ac7f787847a581b8b36970da4aa2c434b135a6053",
+      "swapExactTokensForTokens 0x768477b824157a70cb3ff4ce467a283db522f39a1844a75880ec8f00ec938484"
+     ],
+     "status": "success",
+     "input": "1.751974",
+     "minOut": "0.786636326"
+    }
+   ]
+  },
+  "amount {\"min\":1e-7,\"max\":3} sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForTokens 0x071fb56cc1c519a7ec061fbb890164ac554e89a8e8192d8ca5593fec25a183c2"
+     ],
+     "status": "success",
+     "input": "0.003897",
+     "minOut": "0.0017439075"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForTokens 0x01ce46f9fce4d248cd8c45d271a02aa058ec399dab2071ac2990d38db16acc01"
+     ],
+     "status": "success",
+     "input": "2.377935",
+     "minOut": "1.0641259125"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForTokens 0x6eee891308608c6c6c1ff55ba37d0ae6cc0db7b19fbda151564e182f9d7bc8d2"
+     ],
+     "status": "success",
+     "input": "1.751974",
+     "minOut": "0.784008365"
+    }
+   ]
+  },
+  "decimals token 18 / usd 6 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x1b591681daa95b40b7124d090a1096f6c7e5caec4410c3ee16902c0830a13738",
+      "exactInputSingle 0x1dc32643b7a95910a116572a4556c92e5df91a69bf8fedc48dc00af56b32ddf6"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.000000000000438768"
+    },
+    {
+     "tx": [
+      "approve 0xa9845bfed4104229b18d4c0712de9f46915ce436d520b4e5e0f964f4f09fcc80",
+      "exactInputSingle 0xbe3943534f76b7806481339909bbb300b7b096b3673aeb0892f3bb060e9f91bc"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "0.000000000001820458"
+    },
+    {
+     "tx": [
+      "approve 0xa8091da6454a845f450fe8ff3ef4dd9dcdf3e95675c22b65470f21e8e20653bb",
+      "exactInputSingle 0xe5b5d06aac9555e8049dab8f80caa96984da451c89475a2566a72f12efff24a3"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "0.000000000001456148"
+    }
+   ]
+  },
+  "decimals token 18 / usd 6 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x53cd0238526455e35129bf63f3c707702af66fd9b986bdb8ad637103b7a5f435"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.000000000000449322"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xaef439047003237214b7fb536124b45196b9e0e842af321caf2463db13d13c6c"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "0.000000000001864249"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x61385a67629ea8cf27b306cfcbe13bfe183ee9534030f447e7c16d545c0d13e7"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "0.000000000001491176"
+    }
+   ]
+  },
+  "decimals token 6 / usd 18 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x1b591681daa95b40b7124d090a1096f6c7e5caec4410c3ee16902c0830a13738",
+      "exactInputSingle 0x99405cc523376018a16eea83aee78f247d1541899f065f1d93f23e88095bb3a2"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.438768054"
+    },
+    {
+     "tx": [
+      "approve 0xa9845bfed4104229b18d4c0712de9f46915ce436d520b4e5e0f964f4f09fcc80",
+      "exactInputSingle 0xe01e156e011593993949c5e4bce4c0a56e66ef33c046d7ab1942d27e8b6f3a8a"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "1.8204586065"
+    },
+    {
+     "tx": [
+      "approve 0xa8091da6454a845f450fe8ff3ef4dd9dcdf3e95675c22b65470f21e8e20653bb",
+      "exactInputSingle 0xa0f69075cd1a74210131b122751dc8f1e7d29eb978a313f43443b4a056ea8817"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "1.4561487225"
+    }
+   ]
+  },
+  "decimals token 6 / usd 18 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x11b16bc8dcb3eb57cf90552669127e1e97a757752c4aaae5f87c00f8c1fca36b"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.449322612"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0x45e593a1596137c9b0aa5ea0f88eaa11c09a49eb0589fb4227f508910eb79e6c"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "1.864249707"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x1eb5f8e8ecec9c205783bbd817dc645d10702021a6a736bfe79eb1eca8a7f073"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "1.491176355"
+    }
+   ]
+  },
+  "decimals token 9 / usd 9 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x1b591681daa95b40b7124d090a1096f6c7e5caec4410c3ee16902c0830a13738",
+      "exactInputSingle 0xf9c00c721208888833cd1c8b69a921bc94f62a65e339e01ceb53998b8e407a14"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.000000000438768054"
+    },
+    {
+     "tx": [
+      "approve 0xa9845bfed4104229b18d4c0712de9f46915ce436d520b4e5e0f964f4f09fcc80",
+      "exactInputSingle 0x7452f04d3d6e4bc22c6850853092ad921f598bb991f20a3ecbc8c23147edc013"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "0.000000001820458606"
+    },
+    {
+     "tx": [
+      "approve 0xa8091da6454a845f450fe8ff3ef4dd9dcdf3e95675c22b65470f21e8e20653bb",
+      "exactInputSingle 0x226a9293788f2e24752c676efa65709766695a62ebc4b776641906c4bcd2f51f"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "0.000000001456148722"
+    }
+   ]
+  },
+  "decimals token 9 / usd 9 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xdaa228878c51ab0721e34da035bf24be3de89fd811949ef43dc25208da5dbb03"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.000000000449322612"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xfe77fbf2315ed31175d328aa6aabe0b006ea0a3f103a671211b06b86b7647157"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "0.000000001864249707"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x9f9616c706347848f39fdc074b23af4d574dc19cbd9c272cdba1571289d6fc2a"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "0.000000001491176355"
+    }
+   ]
+  },
+  "decimals token 0 / usd 18 buy": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x1b591681daa95b40b7124d090a1096f6c7e5caec4410c3ee16902c0830a13738",
+      "exactInputSingle 0x99405cc523376018a16eea83aee78f247d1541899f065f1d93f23e88095bb3a2"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.438768054"
+    },
+    {
+     "tx": [
+      "approve 0xa9845bfed4104229b18d4c0712de9f46915ce436d520b4e5e0f964f4f09fcc80",
+      "exactInputSingle 0xe01e156e011593993949c5e4bce4c0a56e66ef33c046d7ab1942d27e8b6f3a8a"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "1.8204586065"
+    },
+    {
+     "tx": [
+      "approve 0xa8091da6454a845f450fe8ff3ef4dd9dcdf3e95675c22b65470f21e8e20653bb",
+      "exactInputSingle 0xa0f69075cd1a74210131b122751dc8f1e7d29eb978a313f43443b4a056ea8817"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "1.4561487225"
+    }
+   ]
+  },
+  "decimals token 0 / usd 18 sell": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0x11b16bc8dcb3eb57cf90552669127e1e97a757752c4aaae5f87c00f8c1fca36b"
+     ],
+     "status": "success",
+     "input": "1.005196",
+     "minOut": "0.449322612"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0x45e593a1596137c9b0aa5ea0f88eaa11c09a49eb0589fb4227f508910eb79e6c"
+     ],
+     "status": "success",
+     "input": "4.170581",
+     "minOut": "1.864249707"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x1eb5f8e8ecec9c205783bbd817dc645d10702021a6a736bfe79eb1eca8a7f073"
+     ],
+     "status": "success",
+     "input": "3.335965",
+     "minOut": "1.491176355"
+    }
+   ]
+  },
+  "allowance already enough": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactTokensForETH 0x81a89b155800d7fa5aee362ec053a4b6d3ce271c5adb0174716764696a9e5c04"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "swapExactTokensForETH 0x0193672741079d1859f363c04f9bcd1d9645166571e3dc83b5eb9f7a97f56b64"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "swapExactTokensForETH 0x391d73f18b8cb4a0c0185ab35891898bfa305e2482ad8838fbd95e334fd44239"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "allowance too small": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "exactInputSingle 0xf87411832e8a1582517b22e854185c29e6229f7ff63d9d21ce7fec9472778889"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.002032695"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "exactInputSingle 0xee66d75531c9bd558ec8692792774d35ebf18608f7748068712da5bfab5d61cb"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.00684045"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "exactInputSingle 0x31a96dba6e2e46e8ff2d745319dcc962c0e13a1b6a349f615118d82cccc90e78"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.0055728"
+    }
+   ]
+  },
+  "approve reverts": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a"
+     ],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7"
+     ],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e"
+     ],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "no pool at all (auto)": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "no V3 pool in V3 mode": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "auto: V3 send fails → V2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x09b37588a5f90cf89211a58d210bb8a81c95d61575133475d91ab937e651e548"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021807555"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x17eb087b1bda4605b18dbb25314a1d7ed3ae1e9bdd88c5d5c5235d89276c61f2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007338705"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x448cac12d0494419e3eeff5fb0985e2e27d61598cf4245ccc7478051e13377b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00597872"
+    }
+   ]
+  },
+  "auto sell: V3 send fails → V2 (approves both)": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0x16fd9454d631ecb9edd2d0540325db1df2cd02a093f80f7f43865308dacd6e38",
+      "approve 0x6b40b3d686954cb90493774b48cd7bef351dde4a06806df34e5f5b7c558783ca",
+      "swapExactTokensForETH 0xfd10efad04ec12bc5e1a7dc9c273d57bd960893751952d6a30e2142fb3fc747e"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0xf693f602fad6aa6195b40ae9394e52e5ad84975b628f660f3d68f95964ca6389",
+      "approve 0x97110306b3d8ca4958d507de285381fdada5bdd0244863189c846635c9e93e83",
+      "swapExactTokensForETH 0x58f6b06d8f230961afedc92437141fce780e73e4351c5557f52d57de0dd4c4fe"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0xa8d52fed4fae1aa5e5e965f668f55c116cecaebfd1580a5db35c9578c6c57086",
+      "approve 0x579c204324ccd3d891c5ee59d8c2f51b70c1249f6898a7e1f2ce98fa4874f16e",
+      "swapExactTokensForETH 0xdad5587c474206d1a2824b4105e6bffb03f0a8c8dfe55ef7de52d73486607967"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    }
+   ]
+  },
+  "auto: V3 insufficient funds → no fallback": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "V3 mode: send fails → no fallback": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.005019",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01689",
+     "minOut": ""
+    },
+    {
+     "tx": [],
+     "status": "failed",
+     "input": "0.01376",
+     "minOut": ""
+    }
+   ]
+  },
+  "swap reverts on chain (auto V3): not repeated": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x937e6c3feccb510a3ce919f977ce6293e806fc8783663468813b168586d11eb0"
+     ],
+     "status": "pending",
+     "input": "0.005019",
+     "minOut": "0.0046902555"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xe176b09ec8b7871e22c27bcbc37e54a39a8fa97bbf9e4901944282b1a9960ed7"
+     ],
+     "status": "pending",
+     "input": "0.01689",
+     "minOut": "0.015783705"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xd4704522e68ab3f8081a53341420f9844a563ea9e737efce31e1c67a1055f24c"
+     ],
+     "status": "pending",
+     "input": "0.01376",
+     "minOut": "0.01285872"
+    }
+   ]
+  },
+  "swap not confirmed in time: not repeated": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "exactInputSingle 0x937e6c3feccb510a3ce919f977ce6293e806fc8783663468813b168586d11eb0"
+     ],
+     "status": "pending",
+     "input": "0.005019",
+     "minOut": "0.0046902555"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xe176b09ec8b7871e22c27bcbc37e54a39a8fa97bbf9e4901944282b1a9960ed7"
+     ],
+     "status": "pending",
+     "input": "0.01689",
+     "minOut": "0.015783705"
+    },
+    {
+     "tx": [
+      "exactInputSingle 0xd4704522e68ab3f8081a53341420f9844a563ea9e737efce31e1c67a1055f24c"
+     ],
+     "status": "pending",
+     "input": "0.01376",
+     "minOut": "0.01285872"
+    }
+   ]
+  },
+  "batches of 2": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "swapExactETHForTokens 0x09b37588a5f90cf89211a58d210bb8a81c95d61575133475d91ab937e651e548"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0021807555"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x17eb087b1bda4605b18dbb25314a1d7ed3ae1e9bdd88c5d5c5235d89276c61f2"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.007338705"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x448cac12d0494419e3eeff5fb0985e2e27d61598cf4245ccc7478051e13377b4"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00597872"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x37fa7509e80f21dba394dfabf2f286ea23b78b5d18d2abb680b0cb8b90304651"
+     ],
+     "status": "success",
+     "input": "0.01063",
+     "minOut": "0.004618735"
+    },
+    {
+     "tx": [
+      "swapExactETHForTokens 0x94a69427ff6e997cb54b58362b6c4833a289c3bc0efe633cdc23ab891535b378"
+     ],
+     "status": "success",
+     "input": "0.0075",
+     "minOut": "0.00325875"
+    }
+   ]
+  },
+  "batch size as string (Robots form)": {
+   "error": "",
+   "wallets": [
+    {
+     "tx": [
+      "approve 0xff1e4e0215da3a61db02dc162d9a87eca4e05a9585e240c3d8d5cc6270f1507a",
+      "swapExactTokensForETH 0x66e232db534f8027bd0c20dee936400cc6f6fae24dea57ddfbc5fe5ab2282905"
+     ],
+     "status": "success",
+     "input": "0.005019",
+     "minOut": "0.0020402235"
+    },
+    {
+     "tx": [
+      "approve 0x2a746a4270af277a228d619435d04b030347ffe2139427b134fbf6a3fd206ce7",
+      "swapExactTokensForETH 0x51e110f97faa7d400e58f82264f7706d051e39f34e38ece0346712349bf04b80"
+     ],
+     "status": "success",
+     "input": "0.01689",
+     "minOut": "0.006865785"
+    },
+    {
+     "tx": [
+      "approve 0x5870adcc28726de75960cfdee82d911f8eadd71c3855f2196606b6587b9b795e",
+      "swapExactTokensForETH 0x9f84a01f40beb1447145dacd9cb0dbd7b35d5d970e99c97ee52b8d6d03123e52"
+     ],
+     "status": "success",
+     "input": "0.01376",
+     "minOut": "0.00559344"
+    },
+    {
+     "tx": [
+      "approve 0xf856566de7f65a0362d8cf5fb54fab4e05dd12fb135d9a00a51d849fcbf8abaa",
+      "swapExactTokensForETH 0x42eb8a37580bf2c1fb13cecb14f1c7cbeb108bf43ef2e2a23f96f6a607c94c68"
+     ],
+     "status": "success",
+     "input": "0.01063",
+     "minOut": "0.004321095"
+    },
+    {
+     "tx": [
+      "approve 0x4aadb21fa9e1e8e0cab3551a07ccf47beb982b42b4d39e426e1ed85b99a146c4",
+      "swapExactTokensForETH 0x80c01a910fedda50a0bd47fc2277d6aadfdbb10dd50516031e35a6876cd5d413"
+     ],
+     "status": "success",
+     "input": "0.0075",
+     "minOut": "0.00304875"
+    },
+    {
+     "tx": [
+      "approve 0x638eb69798abedb3202c1a03b529078768c95e7b292e6567968d1bf0b2005b5c",
+      "swapExactTokensForETH 0xa65d41f32a9842ae1ce79bf2e3002e714a7aad16b566b7055db66e64baa8fd4a"
+     ],
+     "status": "success",
+     "input": "0.01937",
+     "minOut": "0.007873905"
+    },
+    {
+     "tx": [
+      "approve 0x5510748fef29f6cf589f0858716e7391ba35a1b2abd34368293d3842661b74d6",
+      "swapExactTokensForETH 0x9f6ae2e3fa79bd696a0ef3fddef61bce390a67f2ec4f2f5060ea645f62f1ba25"
+     ],
+     "status": "success",
+     "input": "0.016241",
+     "minOut": "0.0066019665"
+    }
+   ]
+  }
+ }
+}
