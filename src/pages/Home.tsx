@@ -1,11 +1,7 @@
 import { Link } from 'react-router-dom'
 import styles from '../style/shell.module.css'
 
-/** Tool directory. CT Swap stays in Robots until NV-208. */
-const PENDING = [
-  { name: 'CT Swap', task: 'NV-208', desc: '跨钱包兑换。' },
-]
-
+/** Tool directory. */
 export default function Home() {
   return (
     <section className={styles.page} aria-labelledby="home-title">
@@ -31,20 +27,11 @@ export default function Home() {
           <span className={styles.toolDesc}>用一组钱包在 PancakeSwap 批量买入或卖出同一个代币，自动比较 V2 与 V3 报价。</span>
           <span className={styles.toolGo}>打开 →</span>
         </Link>
-        {PENDING.map((t) => (
-          <div key={t.task} className={styles.toolCard} data-pending="1">
-            <span className={styles.toolName}>{t.name}</span>
-            <span className={styles.toolDesc}>{t.desc}</span>
-            <div className={styles.disabledRow}>
-              <button type="button" className={styles.button} disabled aria-disabled="true">
-                迁移中
-              </button>
-              <span className={styles.disabledHint} data-testid="disabled-hint">
-                尚未迁入（{t.task}），暂请使用 Robots 原工具。
-              </span>
-            </div>
-          </div>
-        ))}
+        <Link to="/ctswap" className={styles.toolCard} data-testid="tool-ctswap">
+          <span className={styles.toolName}>CT Swap</span>
+          <span className={styles.toolDesc}>选择一对代币，用一组钱包批量兑换。可走 PancakeSwap；OKX 聚合器尚未接通。</span>
+          <span className={styles.toolGo}>打开 →</span>
+        </Link>
       </div>
     </section>
   )

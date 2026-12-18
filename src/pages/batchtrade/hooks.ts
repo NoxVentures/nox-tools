@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { erc20Abi, isAddress, type Address, type BaseError } from 'viem'
-import { tradeClient, tradeTransport } from '../../lib/batchtrade/client'
+import { readClient, tradeClient, tradeTransport } from '../../lib/batchtrade/client'
 import { DexSelector } from '../../lib/batchtrade/dex'
 import { checkReceipt, runBatchTrade, type TradeRow } from '../../lib/batchtrade/run'
 import { queryBalances, type WalletBalances } from '../../lib/batchtrade/balances'
@@ -21,16 +21,16 @@ export type TokenState =
   | { state: 'ready'; address: Address; symbol: string; decimals: number }
 
 /** symbol + decimals of a token on one network (Robots useReadContract pairs). Re-read when either changes. */
-export function useTokenInfo(chainId: number, address: string | undefined): { info: TokenState; retry: () => void } {
+export function useTokenInfo(chainId: number, address: string | undefined, rpcUrl?: string): { info: TokenState; retry: () => void } {
   const [attempt, setAttempt] = useState(0)
   const [result, setResult] = useState<{ key: string; info: TokenState }>({ key: '', info: { state: 'idle' } })
   const valid = !!address && isAddress(address)
-  const key = valid ? `${chainId}:${address}:${attempt}` : ''
+  const key = valid ? `${chainId}:${address}:${attempt}:${rpcUrl ?? ''}` : ''
   useEffect(() => {
     if (!key) return undefined
     let live = true
     const read = { address: address as Address, abi: erc20Abi } as const
-    const client = tradeClient(chainId)
+    const client = readClient(chainId, rpcUrl)
     Promise.all([client.readContract({ ...read, functionName: 'symbol' }), client.readContract({ ...read, functionName: 'decimals' })]).then(
       ([symbol, decimals]) => live && setResult({ key, info: { state: 'ready', address: address as Address, symbol, decimals: Number(decimals) } }),
       (e: BaseError) => live && setResult({ key, info: { state: 'error', reason: (e.shortMessage || e.message || '未知错误').split('\n')[0] } }),
@@ -38,7 +38,7 @@ export function useTokenInfo(chainId: number, address: string | undefined): { in
     return () => {
       live = false
     }
-  }, [key, address, chainId])
+  }, [key, address, chainId, rpcUrl])
   const retry = useCallback(() => setAttempt((n) => n + 1), [])
   // A result for another token or network is never shown.
   return { info: !key ? { state: 'idle' } : result.key === key ? result.info : { state: 'loading' }, retry }

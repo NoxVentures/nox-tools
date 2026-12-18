@@ -1,0 +1,209 @@
+/* CT Swap (NV-208): additions to components/tool.module.css and the batch trade page styles. */
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.side {
+  min-width: 0;
+}
+
+.token {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 6px);
+  background: var(--surface-2, transparent);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.token:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.token:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.tokenSymbol {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--fs-14, 14px);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tokenMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-top: 4px;
+  font-size: var(--fs-12, 12px);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.routes legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.route {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 6px);
+  cursor: pointer;
+}
+
+.routes:disabled .route {
+  cursor: not-allowed;
+}
+
+.route[data-checked] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.route input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.routeName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 2px;
+  font-size: var(--fs-13, 13px);
+  font-weight: 600;
+}
+
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.payNote {
+  margin: 12px 0 0;
+  font-size: var(--fs-13, 13px);
+}
+
+.warn {
+  margin: 0 0 8px;
+  font-size: var(--fs-13, 13px);
+  line-height: 1.5;
+}
+
+.delay {
+  margin-top: 10px;
+}
+
+.wallets :is(th, td) {
+  white-space: nowrap;
+}
+
+/* The cell is cut with … ; the full address is in its title. */
+.address button {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.start {
+  width: 100%;
+  height: 36px;
+}
+
+.tokenList {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tokenItem {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 6px);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tokenItem:hover {
+  border-color: var(--accent);
+}
+
+.group + .group {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: var(--fs-13, 13px);
+  font-weight: 600;
+}
+
+.slippage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 12px;
+}
+
+.presets {
+  display: flex;
+  gap: 6px;
+  padding-top: 26px;
+}
+
+.presets [aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
