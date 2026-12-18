@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { isAddress, type BaseError } from 'viem'
 import { useBytecode } from 'wagmi'
 import ui from '../../components/ui.module.css'
-import styles from './disperse.module.css'
+import styles from '../../components/tool.module.css'
 import { allowanceSpender, type Hex, type TokenInfo } from '../../lib/disperse/logic'
 import { useTokenReader } from './useTokenReader'
 

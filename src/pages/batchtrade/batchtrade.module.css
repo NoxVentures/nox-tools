@@ -1,0 +1,218 @@
+/* 批量交易 (NV-207): additions to components/tool.module.css. */
+
+.page :is(input, select, textarea):disabled,
+.page [role='radio']:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 20px;
+}
+
+.pair fieldset,
+.plain {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.wide > label {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pair legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.pair .wide {
+  grid-column: 1 / -1;
+}
+
+.info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  font-size: var(--fs-12, 12px);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.modes legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.mode {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius, 6px);
+  cursor: pointer;
+}
+
+.modes:disabled .mode {
+  cursor: not-allowed;
+}
+
+.mode[data-checked] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mode input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.modeName {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-13, 13px);
+  font-weight: 600;
+}
+
+.walletHead {
+  flex-wrap: wrap;
+}
+
+/* Takes the free width; cut with … (full address in the title) before it wraps. */
+.address {
+  width: 100%;
+  min-width: 140px;
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.walletHead + * th,
+.results th {
+  white-space: nowrap;
+}
+
+.check {
+  width: 40px;
+}
+
+.check input {
+  accent-color: var(--accent);
+}
+
+.sell {
+  border-color: var(--down);
+  background: var(--down);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.sell:hover:not(:disabled) {
+  background: var(--down);
+  filter: brightness(1.1);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.actions .btn {
+  height: 36px;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.stats,
+.note {
+  font-size: var(--fs-12, 12px);
+  color: var(--text-2);
+}
+
+.results {
+  min-width: 1000px;
+}
+
+.results a {
+  color: var(--accent);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.err {
+  max-width: 260px;
+  font-size: var(--fs-12, 12px);
+  color: var(--down);
+}
+
+.status {
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.status[data-status='success'] {
+  color: var(--up);
+}
+
+.status[data-status='failed'] {
+  color: var(--down);
+}
+
+.status[data-status='pending'] {
+  color: var(--warn);
+}
+
+.copy {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--fs-12, 12px);
+  cursor: copy;
+}
+
+.copy:hover {
+  color: var(--accent);
+}
+
+.totals {
+  margin: 8px 0 4px;
+}
+
+.confirmList {
+  margin: 0 0 12px;
+}

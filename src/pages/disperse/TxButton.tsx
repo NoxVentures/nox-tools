@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import type { BaseError } from 'viem'
 import { useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 import ui from '../../components/ui.module.css'
-import styles from './disperse.module.css'
+import styles from '../../components/tool.module.css'
 import type { BuiltCall } from '../../lib/disperse/logic'
-import { explorerTx } from './format'
+import { explorerTx } from '../../lib/format'
 
 interface Props {
   label: string

@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react'
 import type { BaseError } from 'viem'
 import { useBytecode, useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 import ui from '../../components/ui.module.css'
-import styles from './disperse.module.css'
+import styles from '../../components/tool.module.css'
 import { CREATEX_ADDRESS, DISPERSE_CREATEX, createXDeployAbi } from '../../lib/disperse/contracts'
 import type { Hex } from '../../lib/disperse/logic'
-import { chainName, explorerTx } from './format'
+import { chainName, explorerTx } from '../../lib/format'
 
 interface Props {
   chainId: number

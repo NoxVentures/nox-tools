@@ -1,4 +1,4 @@
-/* 批量分发 (NV-206). NV-078 tokens; disabled 0.5 + not-allowed comes from ui.module.css; focus ring is global. */
+/* Tool-page layout shared by 批量分发 (NV-206) and 批量交易 (NV-207). NV-078 tokens; disabled 0.5 + not-allowed comes from ui.module.css; focus ring is global. */
 
 .page {
   display: flex;
