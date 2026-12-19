@@ -12,6 +12,7 @@ const WalletsPage = lazy(() => import('./pages/wallets/WalletsPage'))
 const DispersePage = lazy(() => import('./pages/disperse/DispersePage'))
 // viem signing + DEX logic live only in the batch trade chunk.
 const BatchTradePage = lazy(() => import('./pages/batchtrade/BatchTradePage'))
+const CtSwapPage = lazy(() => import('./pages/ctswap/CtSwapPage'))
 
 function Desktop() {
   return (
@@ -43,10 +44,19 @@ function Desktop() {
               </Suspense>
             }
           />
+          <Route
+            path="/ctswap"
+            element={
+              <Suspense fallback={<p role="status">加载中…</p>}>
+                <CtSwapPage />
+              </Suspense>
+            }
+          />
           {/* Robots paths of these tools, kept as aliases. */}
           <Route path="/tools/importWallet" element={<Navigate to="/wallets" replace />} />
           <Route path="/tools/disperse" element={<Navigate to="/disperse" replace />} />
           <Route path="/tools/batchtrade" element={<Navigate to="/batchtrade" replace />} />
+          <Route path="/tools/ctswap" element={<Navigate to="/ctswap" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AppShell>

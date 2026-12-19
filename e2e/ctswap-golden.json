@@ -1,0 +1,1842 @@
+{
+ "source": "CartelAI/robots-frontend 71067c4 src/pages/tools/ctswap",
+ "defaults": {
+  "fromToken": "",
+  "toToken": "",
+  "customRpc": "",
+  "randomDelay": false,
+  "delayMin": 0,
+  "delayMax": 1,
+  "threads": 1,
+  "dexType": "okx",
+  "amountMode": "random",
+  "randomAmountMin": 0,
+  "randomAmountMax": 0,
+  "decimalPlaces": 3,
+  "slippage": 3,
+  "slippageMode": "preset",
+  "walletExecutionOrder": "sequential",
+  "autoSell": false,
+  "loopCount": 1,
+  "stopMode": "count",
+  "gasPriceMode": "auto",
+  "gasPriceIncrease": 0,
+  "gasLimitMode": "fixed",
+  "gasPriceFixed": "0.1",
+  "gasLimitFixed": 300000
+ },
+ "scenarios": {
+  "56 native → token v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → token v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x22f90a89ae3a489ed27d85abb3a179a42f828f010b2b57509a4d5f6bc9ccf9c1"
+    ],
+    [
+     "exactInputSingle 0xc602504aa14fabbd1e1fcc2abb97aef8f776a72c7079f759a7d0905b920929ea"
+    ],
+    [
+     "exactInputSingle 0xc95b439832bd32462d6bf604e53829208b2f1d9293e8be53381464bbe8898aff"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → token auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf6f1af38bd2ef2c1b8d08c2308528ef9af78b009a68c64baba5aa4db3f2a0083"
+    ],
+    [
+     "swapExactETHForTokens 0x717384a0d259b92b3dda66ef9edb428db5659c0ad66536f0ee8a6f38e5c7cc38"
+    ],
+    [
+     "swapExactETHForTokens 0xb01fe981e7d4e06a4aff4df7acbf34967fb3fbb1ccec9003333a68b3856a5143"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → token auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xdf9329ba8807cb13be9c3742fcfa7cdefcc45bbb18bfb325eff8ecaaf2321c1d"
+    ],
+    [
+     "exactInputSingle 0x26cb60651d54aa06da19f445214d8e93d761aa48b6a1ebda077b705f26b9a303"
+    ],
+    [
+     "exactInputSingle 0xae0005395e2568622f6730fce257f9cb9406901ac66f16880fd40cb3f8adc5dc"
+    ]
+   ],
+   "records": 0
+  },
+  "56 usdt → token v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "56 usdt → token v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x22f90a89ae3a489ed27d85abb3a179a42f828f010b2b57509a4d5f6bc9ccf9c1"
+    ],
+    [
+     "exactInputSingle 0xc602504aa14fabbd1e1fcc2abb97aef8f776a72c7079f759a7d0905b920929ea"
+    ],
+    [
+     "exactInputSingle 0xc95b439832bd32462d6bf604e53829208b2f1d9293e8be53381464bbe8898aff"
+    ]
+   ],
+   "records": 0
+  },
+  "56 usdt → token auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf6f1af38bd2ef2c1b8d08c2308528ef9af78b009a68c64baba5aa4db3f2a0083"
+    ],
+    [
+     "swapExactETHForTokens 0x717384a0d259b92b3dda66ef9edb428db5659c0ad66536f0ee8a6f38e5c7cc38"
+    ],
+    [
+     "swapExactETHForTokens 0xb01fe981e7d4e06a4aff4df7acbf34967fb3fbb1ccec9003333a68b3856a5143"
+    ]
+   ],
+   "records": 0
+  },
+  "56 usdt → token auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xdf9329ba8807cb13be9c3742fcfa7cdefcc45bbb18bfb325eff8ecaaf2321c1d"
+    ],
+    [
+     "exactInputSingle 0x26cb60651d54aa06da19f445214d8e93d761aa48b6a1ebda077b705f26b9a303"
+    ],
+    [
+     "exactInputSingle 0xae0005395e2568622f6730fce257f9cb9406901ac66f16880fd40cb3f8adc5dc"
+    ]
+   ],
+   "records": 0
+  },
+  "56 token → usdt v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xdbb3f02c8cd4499a76a664b0b84d6cf598884af31bb86ed7ac34dfedf6d50827"
+    ],
+    [
+     "swapExactETHForTokens 0xd3cd6bd5b8859032c6303702875b9d37c61dd39f413762567cbb85865e39f949"
+    ],
+    [
+     "swapExactETHForTokens 0xa094ab2000003748ce20b3f2c5bb63dae8a52fff7ddba5d1a552ecd0199bb7b3"
+    ]
+   ],
+   "records": 0
+  },
+  "56 token → usdt v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x20a9b29939ad3309bf4e5d4f505c174cea872faf5d24cba614f9581bc6705503"
+    ],
+    [
+     "exactInputSingle 0x98064aeeb5b4aa8d3f1dc2f63ac8cccf4e9b827f2fd5a9dd4c262daf20719023"
+    ],
+    [
+     "exactInputSingle 0x57a1d54d3d7f970477a9489564dc3d37697fcf5152024ffae4336298528f2b6c"
+    ]
+   ],
+   "records": 0
+  },
+  "56 token → usdt auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x0d5645a5c0d4d80b7fc250dd53721c0d6f5ac9c79f86a1b3119d4fdcac1d3874"
+    ],
+    [
+     "swapExactETHForTokens 0x88b031588dcebd351a9d3b15b86c4c545505331f185787ec9979971cae391d68"
+    ],
+    [
+     "swapExactETHForTokens 0x7f64df3b41b83d0978d7e737688962ce7b9530b425b08b42f534fd39c9809a2c"
+    ]
+   ],
+   "records": 0
+  },
+  "56 token → usdt auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x40a4de0629b5c7b9a630d8722037b58914f9fd65240dff88ed3117c71dab521e"
+    ],
+    [
+     "exactInputSingle 0xece5d6a7c0b2d154fd73b1114aa02edb64c4d86100a5145a42141e735d8d8a58"
+    ],
+    [
+     "exactInputSingle 0x8126c4becde6bb8903382c71aefd3a72facdf6ffc05debd5da6720b40f759a7e"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → usdt lower case v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xdbb3f02c8cd4499a76a664b0b84d6cf598884af31bb86ed7ac34dfedf6d50827"
+    ],
+    [
+     "swapExactETHForTokens 0xd3cd6bd5b8859032c6303702875b9d37c61dd39f413762567cbb85865e39f949"
+    ],
+    [
+     "swapExactETHForTokens 0xa094ab2000003748ce20b3f2c5bb63dae8a52fff7ddba5d1a552ecd0199bb7b3"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → usdt lower case v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x20a9b29939ad3309bf4e5d4f505c174cea872faf5d24cba614f9581bc6705503"
+    ],
+    [
+     "exactInputSingle 0x98064aeeb5b4aa8d3f1dc2f63ac8cccf4e9b827f2fd5a9dd4c262daf20719023"
+    ],
+    [
+     "exactInputSingle 0x57a1d54d3d7f970477a9489564dc3d37697fcf5152024ffae4336298528f2b6c"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → usdt lower case auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x0d5645a5c0d4d80b7fc250dd53721c0d6f5ac9c79f86a1b3119d4fdcac1d3874"
+    ],
+    [
+     "swapExactETHForTokens 0x88b031588dcebd351a9d3b15b86c4c545505331f185787ec9979971cae391d68"
+    ],
+    [
+     "swapExactETHForTokens 0x7f64df3b41b83d0978d7e737688962ce7b9530b425b08b42f534fd39c9809a2c"
+    ]
+   ],
+   "records": 0
+  },
+  "56 native → usdt lower case auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x40a4de0629b5c7b9a630d8722037b58914f9fd65240dff88ed3117c71dab521e"
+    ],
+    [
+     "exactInputSingle 0xece5d6a7c0b2d154fd73b1114aa02edb64c4d86100a5145a42141e735d8d8a58"
+    ],
+    [
+     "exactInputSingle 0x8126c4becde6bb8903382c71aefd3a72facdf6ffc05debd5da6720b40f759a7e"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → token v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xcb631ac79e03b77809f72e59f858ec55177114b6829813dbcfdf2813b979a0a3"
+    ],
+    [
+     "swapExactETHForTokens 0x073268b641db3388a97a6a954f124c53e0d69b8c17ee3df4a5a3cd2e62371b5b"
+    ],
+    [
+     "swapExactETHForTokens 0x059025f5235ba1e51c8d27390e5a5d3ccc89775188dd00338d3cfeaf31f62f77"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → token v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x71bfc23931ba2421541f9e7cc8cea635288937059bfe13795edab4e234943792"
+    ],
+    [
+     "exactInputSingle 0x558dbde8b71f119f1a80427485382574bae6b07a705e4d83033ead3b1a13b4b0"
+    ],
+    [
+     "exactInputSingle 0xc915664f48ad30e9409ce6ea77e55a477923cf7c96d383d570d6f7de7644440f"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → token auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe09dea2560c8b52f060b150a63f10a5e32ae78acf772e57d25956d55a50d6697"
+    ],
+    [
+     "swapExactETHForTokens 0x2ecf71832ede06b6812c8e26d24dfb96f0e42e71f19eb018ae0caf4932adb291"
+    ],
+    [
+     "swapExactETHForTokens 0x581c3b66befa41a8e4f54830ab3c204899895756e262ab92781dc04a8876ba94"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → token auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x2b94dcca0b60c8ba57e601e03302bb1a0e4cab7f7a1a332ffb233a4f5c78f4f0"
+    ],
+    [
+     "exactInputSingle 0xa74a372daa2bd47099faa16baa37adecdce1d0f76978c8594413ada72cc8a677"
+    ],
+    [
+     "exactInputSingle 0x6f97cc7335f8ddb1006d922e3cfeff2c4a9d2c3d1c7bbebd2544274ab7695b10"
+    ]
+   ],
+   "records": 0
+  },
+  "1 usdt → token v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xcb631ac79e03b77809f72e59f858ec55177114b6829813dbcfdf2813b979a0a3"
+    ],
+    [
+     "swapExactETHForTokens 0x073268b641db3388a97a6a954f124c53e0d69b8c17ee3df4a5a3cd2e62371b5b"
+    ],
+    [
+     "swapExactETHForTokens 0x059025f5235ba1e51c8d27390e5a5d3ccc89775188dd00338d3cfeaf31f62f77"
+    ]
+   ],
+   "records": 0
+  },
+  "1 usdt → token v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x71bfc23931ba2421541f9e7cc8cea635288937059bfe13795edab4e234943792"
+    ],
+    [
+     "exactInputSingle 0x558dbde8b71f119f1a80427485382574bae6b07a705e4d83033ead3b1a13b4b0"
+    ],
+    [
+     "exactInputSingle 0xc915664f48ad30e9409ce6ea77e55a477923cf7c96d383d570d6f7de7644440f"
+    ]
+   ],
+   "records": 0
+  },
+  "1 usdt → token auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe09dea2560c8b52f060b150a63f10a5e32ae78acf772e57d25956d55a50d6697"
+    ],
+    [
+     "swapExactETHForTokens 0x2ecf71832ede06b6812c8e26d24dfb96f0e42e71f19eb018ae0caf4932adb291"
+    ],
+    [
+     "swapExactETHForTokens 0x581c3b66befa41a8e4f54830ab3c204899895756e262ab92781dc04a8876ba94"
+    ]
+   ],
+   "records": 0
+  },
+  "1 usdt → token auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x2b94dcca0b60c8ba57e601e03302bb1a0e4cab7f7a1a332ffb233a4f5c78f4f0"
+    ],
+    [
+     "exactInputSingle 0xa74a372daa2bd47099faa16baa37adecdce1d0f76978c8594413ada72cc8a677"
+    ],
+    [
+     "exactInputSingle 0x6f97cc7335f8ddb1006d922e3cfeff2c4a9d2c3d1c7bbebd2544274ab7695b10"
+    ]
+   ],
+   "records": 0
+  },
+  "1 token → usdt v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x81811db2d60ba0f34d507e5d58fcf4b4a3051366098ad43fe4b898bc0f858ba8"
+    ],
+    [
+     "swapExactETHForTokens 0xafe6bf5d971bccec7959720f4a52df122f28a8e7d94bcb7515c2f6bc6d6c9245"
+    ],
+    [
+     "swapExactETHForTokens 0x9ccc804b373baaa7cf4a3fb948f18f34529ae02fa41e399ab6cbbbc2b7fd8e7c"
+    ]
+   ],
+   "records": 0
+  },
+  "1 token → usdt v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x3ac07c87a4c006ec65e33729452270539d5fcf070a0c472aca1055b962b205d6"
+    ],
+    [
+     "exactInputSingle 0x9bf5cf3e702ec2daacb62c08d0f738bb6adbd27667c7b56a63103afbb9ffd734"
+    ],
+    [
+     "exactInputSingle 0xbe75e75a4603d19ecb601b5fe6f6c7764e10b5f414231dbf6f7e390f89e27ff8"
+    ]
+   ],
+   "records": 0
+  },
+  "1 token → usdt auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x4d8e46485aac58301dfa272b76b428b89cd2db443462ac06957c5e9ec96da482"
+    ],
+    [
+     "swapExactETHForTokens 0xbc4366eb5bef23581e2acd5816250b946150e39782943ca6f12ec97ab7c8955b"
+    ],
+    [
+     "swapExactETHForTokens 0x42bc00e1db07059b9cfeb8f48de9a3d66f760547bad80fa6b957fb47c570e3af"
+    ]
+   ],
+   "records": 0
+  },
+  "1 token → usdt auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xf8f42950d4c31bdf5f306e08cf00b1697b1584392007f631935eaf6c4e747dbf"
+    ],
+    [
+     "exactInputSingle 0x322f30b7b288b664b99c5eb857c0ad79c9951b342307836504beb658cfba6645"
+    ],
+    [
+     "exactInputSingle 0x6877a29e4d40206b2abba319ccf801c7b4ac3d91993cb3e72d1b793474f7d395"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → usdt lower case v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x81811db2d60ba0f34d507e5d58fcf4b4a3051366098ad43fe4b898bc0f858ba8"
+    ],
+    [
+     "swapExactETHForTokens 0xafe6bf5d971bccec7959720f4a52df122f28a8e7d94bcb7515c2f6bc6d6c9245"
+    ],
+    [
+     "swapExactETHForTokens 0x9ccc804b373baaa7cf4a3fb948f18f34529ae02fa41e399ab6cbbbc2b7fd8e7c"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → usdt lower case v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x3ac07c87a4c006ec65e33729452270539d5fcf070a0c472aca1055b962b205d6"
+    ],
+    [
+     "exactInputSingle 0x9bf5cf3e702ec2daacb62c08d0f738bb6adbd27667c7b56a63103afbb9ffd734"
+    ],
+    [
+     "exactInputSingle 0xbe75e75a4603d19ecb601b5fe6f6c7764e10b5f414231dbf6f7e390f89e27ff8"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → usdt lower case auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x4d8e46485aac58301dfa272b76b428b89cd2db443462ac06957c5e9ec96da482"
+    ],
+    [
+     "swapExactETHForTokens 0xbc4366eb5bef23581e2acd5816250b946150e39782943ca6f12ec97ab7c8955b"
+    ],
+    [
+     "swapExactETHForTokens 0x42bc00e1db07059b9cfeb8f48de9a3d66f760547bad80fa6b957fb47c570e3af"
+    ]
+   ],
+   "records": 0
+  },
+  "1 native → usdt lower case auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xf8f42950d4c31bdf5f306e08cf00b1697b1584392007f631935eaf6c4e747dbf"
+    ],
+    [
+     "exactInputSingle 0x322f30b7b288b664b99c5eb857c0ad79c9951b342307836504beb658cfba6645"
+    ],
+    [
+     "exactInputSingle 0x6877a29e4d40206b2abba319ccf801c7b4ac3d91993cb3e72d1b793474f7d395"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → token v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x6d1a61403bdadd07e923e91287c3fdca8876bfafab439094ecb6ec63b654a6e6"
+    ],
+    [
+     "swapExactETHForTokens 0x171f5398d9b93c9bdfbfadb8e4ee31b7692a18bb522060834ade8313160b8df3"
+    ],
+    [
+     "swapExactETHForTokens 0x82a8244210fd6df01db29b9b4d1e8916a3e33d10acd0916179131720565ddcc4"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → token v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xba3073469478ee870ec29e517a3ab9e2486e919251c0e035618c4105cf5fd655"
+    ],
+    [
+     "exactInputSingle 0xff0664f66f3708e19b8018c32893d5b01b020330600f4617996f1145352094ad"
+    ],
+    [
+     "exactInputSingle 0x45e240669778447181c017d6c200fa5c01d74b82f3b69c2443e7f9b07591b2e3"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → token auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x1d35e3a2591efe9e07e93306799f39f2c7fa60ed8367aff337b9a17188137e60"
+    ],
+    [
+     "swapExactETHForTokens 0x1097a12e02f2df83f66b30d1d4f77bb47894b023383ece09d0538cee71cf14be"
+    ],
+    [
+     "swapExactETHForTokens 0xcbb3bc68a8a06b80b1266eb8af54a1ffd60278850296bb56f1e550943fe33a8d"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → token auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x3f6217602593d603ca819e597ad1f23df2a74373a76633ae5545930b6c8f53dc"
+    ],
+    [
+     "exactInputSingle 0xb70fff0c54b8a7b24370acef361d969158157b4d12f7ab95224a9e8f8999daac"
+    ],
+    [
+     "exactInputSingle 0x860ba5012631d074f8f5fbeff4905303fd8ae19f52c2ae2822100430808c113c"
+    ]
+   ],
+   "records": 0
+  },
+  "97 usdt → token v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x6d1a61403bdadd07e923e91287c3fdca8876bfafab439094ecb6ec63b654a6e6"
+    ],
+    [
+     "swapExactETHForTokens 0x171f5398d9b93c9bdfbfadb8e4ee31b7692a18bb522060834ade8313160b8df3"
+    ],
+    [
+     "swapExactETHForTokens 0x82a8244210fd6df01db29b9b4d1e8916a3e33d10acd0916179131720565ddcc4"
+    ]
+   ],
+   "records": 0
+  },
+  "97 usdt → token v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xba3073469478ee870ec29e517a3ab9e2486e919251c0e035618c4105cf5fd655"
+    ],
+    [
+     "exactInputSingle 0xff0664f66f3708e19b8018c32893d5b01b020330600f4617996f1145352094ad"
+    ],
+    [
+     "exactInputSingle 0x45e240669778447181c017d6c200fa5c01d74b82f3b69c2443e7f9b07591b2e3"
+    ]
+   ],
+   "records": 0
+  },
+  "97 usdt → token auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x1d35e3a2591efe9e07e93306799f39f2c7fa60ed8367aff337b9a17188137e60"
+    ],
+    [
+     "swapExactETHForTokens 0x1097a12e02f2df83f66b30d1d4f77bb47894b023383ece09d0538cee71cf14be"
+    ],
+    [
+     "swapExactETHForTokens 0xcbb3bc68a8a06b80b1266eb8af54a1ffd60278850296bb56f1e550943fe33a8d"
+    ]
+   ],
+   "records": 0
+  },
+  "97 usdt → token auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x3f6217602593d603ca819e597ad1f23df2a74373a76633ae5545930b6c8f53dc"
+    ],
+    [
+     "exactInputSingle 0xb70fff0c54b8a7b24370acef361d969158157b4d12f7ab95224a9e8f8999daac"
+    ],
+    [
+     "exactInputSingle 0x860ba5012631d074f8f5fbeff4905303fd8ae19f52c2ae2822100430808c113c"
+    ]
+   ],
+   "records": 0
+  },
+  "97 token → usdt v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xc1c24c74e910a92228389ceaf522689eb7fe9068d20b4c5421883a85fcab039d"
+    ],
+    [
+     "swapExactETHForTokens 0x39484e6ad08bccb7c08e259e3358fb6871a1b6278857a19675b58204fef627ee"
+    ],
+    [
+     "swapExactETHForTokens 0x0d1509b68d9675a6ea8f981704f65915e76d1751654f2c545e4ce5f81b41b3ad"
+    ]
+   ],
+   "records": 0
+  },
+  "97 token → usdt v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xa92a923d9407f423be6771a7f8c954bb584cfb0ae388b646052d132a06edca69"
+    ],
+    [
+     "exactInputSingle 0xdf1228b017d261cfd2726cb37919273844c415a587480f242a83f9885e344add"
+    ],
+    [
+     "exactInputSingle 0xb481c699d4c1ca4600d35c9e5d9860f0b5c29f05729c43b48ba1c76da07a7f06"
+    ]
+   ],
+   "records": 0
+  },
+  "97 token → usdt auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xd12804ae288fc4e2d95ac5c7d5822090f6b385bdb663f3b524404d680ba7dfbd"
+    ],
+    [
+     "swapExactETHForTokens 0xeffb61cde7e70e34511942f23946419ee3f1d1de8a70f2a6c26a00e0fbf4dd11"
+    ],
+    [
+     "swapExactETHForTokens 0xca39fc0e218876fc56cec68e81e676d33adc85c0b7ff448b799d29ed4c8a3f2c"
+    ]
+   ],
+   "records": 0
+  },
+  "97 token → usdt auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x307b52fbe9164aa407e9997eedc6c30f50c967f1865dcc057c929941dde810cc"
+    ],
+    [
+     "exactInputSingle 0xadb576ca3e7960c02b2ddab603ccacb90bbd1f02064d467c10feca2f277683a3"
+    ],
+    [
+     "exactInputSingle 0x97c9f014ca82f752fbe35bd3eebeb0149228e61a63c6fe7a44e393af83a916f0"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → usdt lower case v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xc1c24c74e910a92228389ceaf522689eb7fe9068d20b4c5421883a85fcab039d"
+    ],
+    [
+     "swapExactETHForTokens 0x39484e6ad08bccb7c08e259e3358fb6871a1b6278857a19675b58204fef627ee"
+    ],
+    [
+     "swapExactETHForTokens 0x0d1509b68d9675a6ea8f981704f65915e76d1751654f2c545e4ce5f81b41b3ad"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → usdt lower case v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xa92a923d9407f423be6771a7f8c954bb584cfb0ae388b646052d132a06edca69"
+    ],
+    [
+     "exactInputSingle 0xdf1228b017d261cfd2726cb37919273844c415a587480f242a83f9885e344add"
+    ],
+    [
+     "exactInputSingle 0xb481c699d4c1ca4600d35c9e5d9860f0b5c29f05729c43b48ba1c76da07a7f06"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → usdt lower case auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xd12804ae288fc4e2d95ac5c7d5822090f6b385bdb663f3b524404d680ba7dfbd"
+    ],
+    [
+     "swapExactETHForTokens 0xeffb61cde7e70e34511942f23946419ee3f1d1de8a70f2a6c26a00e0fbf4dd11"
+    ],
+    [
+     "swapExactETHForTokens 0xca39fc0e218876fc56cec68e81e676d33adc85c0b7ff448b799d29ed4c8a3f2c"
+    ]
+   ],
+   "records": 0
+  },
+  "97 native → usdt lower case auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x307b52fbe9164aa407e9997eedc6c30f50c967f1865dcc057c929941dde810cc"
+    ],
+    [
+     "exactInputSingle 0xadb576ca3e7960c02b2ddab603ccacb90bbd1f02064d467c10feca2f277683a3"
+    ],
+    [
+     "exactInputSingle 0x97c9f014ca82f752fbe35bd3eebeb0149228e61a63c6fe7a44e393af83a916f0"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 0.1 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x118f32c0b05e8180ad609aa307f1efe8139913bd212ad31ab4786c31a4327b97"
+    ],
+    [
+     "swapExactETHForTokens 0x173f2604383bb798a7631bc6ef39674c1f37a4b9575bd3761e45ca9481ed4c33"
+    ],
+    [
+     "swapExactETHForTokens 0x604576c032f988dc083751f5e9be202bff46ca486644531efce0132db92fc8c8"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 0.1 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x91a931e4add0728fa162d2a9d52449d044a39ceff138f9f23e8d46fae9aa5868"
+    ],
+    [
+     "exactInputSingle 0x6f8c205bb5303d3b688909341a26f3d99c9c1c7b827b8ef29588dcbb4238e3a3"
+    ],
+    [
+     "exactInputSingle 0xd74402e2234c9586d921ef33c07702b858c82daa2207a03d43554299da704c81"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 0.3 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe1f4ca210acc15345ff5b7e1afe06235c56f56ffa46e3a21036da21dfc4f2ca1"
+    ],
+    [
+     "swapExactETHForTokens 0x6259b9e58ca8c9542687f777044a502427b57b8426c5dc05623eb5b77ee1a6f7"
+    ],
+    [
+     "swapExactETHForTokens 0x9083a426be8c244e1bf1bdd233a8ecf1337f7adcb75d87aae9a2a3cf2f4da471"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 0.3 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xfdb3f31cc50232f902d47d4b2ab47528a31e333c1b2ce61616f321f03dab294e"
+    ],
+    [
+     "exactInputSingle 0x724495453925ac2d0ac6dcdb5454b803a06610aaf4b928763bf922be0c434044"
+    ],
+    [
+     "exactInputSingle 0x27640dde153f602c0ded9819b14976e872a7fcef7073cc24c249376a87402125"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 1 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xaa6c3161261c3e215122b9dc44961069739c560aa108f85d0054c249a9f11d60"
+    ],
+    [
+     "swapExactETHForTokens 0x53e6576d4fd27c69dff2e40ab120ff454ff2b0868ba0621d98cef51d4455e275"
+    ],
+    [
+     "swapExactETHForTokens 0x2086331181e69fc0e9c55f51d9668279f9ddd18cd9e3ef11d22901ffdc52313f"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 1 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xc565c98e49e72a2eb3cf870b6fa5fc0dcbea61b886ef931a250d53ce7cf45ce6"
+    ],
+    [
+     "exactInputSingle 0x409c93ca3bad85b981aa0c99f66622715fde34380fdf9b6556d0c32226cb9068"
+    ],
+    [
+     "exactInputSingle 0xa7b36b6b9659fba7e3090c586f71bbcda09e619840062e75b729970435aef39a"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 2.9 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe985b9145ae4570b130556bc8a033502e2a899eab19ef485d42b4359b4590b87"
+    ],
+    [
+     "swapExactETHForTokens 0x5575eeafbb72716cd781ddcdc51d548f8f6801066925fd349c83e8ddcfc84dd5"
+    ],
+    [
+     "swapExactETHForTokens 0xbd7be81c05e3dbe7fbbdd8fdae99cf24d57b4a70c0e872090c21a32f75ac141a"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 2.9 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x5de370be1de6c532bcdb1f40c199b4d60b4a91dbec77b8e4a61d0cb7baca292e"
+    ],
+    [
+     "exactInputSingle 0x5b793ca426c8f6f41263e7adab4159ab6ddfdc9c137a281867552d39bde1c2cb"
+    ],
+    [
+     "exactInputSingle 0x7a589a73dbb4b44f558be8b68c9cb037daa8adddfc6dc50ffd3d578abce794cc"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 3 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 3 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x22f90a89ae3a489ed27d85abb3a179a42f828f010b2b57509a4d5f6bc9ccf9c1"
+    ],
+    [
+     "exactInputSingle 0xc602504aa14fabbd1e1fcc2abb97aef8f776a72c7079f759a7d0905b920929ea"
+    ],
+    [
+     "exactInputSingle 0xc95b439832bd32462d6bf604e53829208b2f1d9293e8be53381464bbe8898aff"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 5 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe595882e848dcc674eb09bdf395a50c9638355d348780296391e61dae29d457e"
+    ],
+    [
+     "swapExactETHForTokens 0xe46e8134d2523a6344131e5af379aa5a6e92fc2d6a0d52625a990b8514b21849"
+    ],
+    [
+     "swapExactETHForTokens 0x2421447e403d6e322155fef8feac8dbdaca7fdfd08debb4c73a7806f8152a648"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 5 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x46e2ce6c8df9e22bd4e421a4cc25399e1b5626be5cb252ae26c4e3791b3a149e"
+    ],
+    [
+     "exactInputSingle 0x92a398900efa24ed029863995c4dd84c20c2b70fee44aca98fb4295eed6c2716"
+    ],
+    [
+     "exactInputSingle 0x9c2fa0cb34d75075d9fde0f5aa927228b9d3a21831dc0e95bab93b730c596bbd"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 12.3 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x76ef62a4c9f9159102e6fda4f5182e33f7b60aa80b04edf4534b9701e828e268"
+    ],
+    [
+     "swapExactETHForTokens 0xd31947749f57aba6acb966e62c934b8be902f3f349426772b121a3f384d8384f"
+    ],
+    [
+     "swapExactETHForTokens 0x33fc62a8e8a6cc69cc81f37493abc4c72e2db4e7027885595a9077741f0218cd"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 12.3 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x8a5e5236ef36174562db98911f184363f4dc5ee7dc6d767708b3f17b53ac9322"
+    ],
+    [
+     "exactInputSingle 0x9b7c9c02d7a87a9a39a9d94ebdc5a7c835db7da323a47881828d96c79e7ff490"
+    ],
+    [
+     "exactInputSingle 0x2362b99a9d74756278da646943f092dc1b2c59b0fe7caae2d089fccf38838138"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 50 pancake_v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x10b409d59702ee1465fe178b5617ca742ea21f03c08c032460ee264f1421d528"
+    ],
+    [
+     "swapExactETHForTokens 0xe7774dd89590fa82cb923bd9f7d3278efbdc8e20da46a1b20e709926c6831692"
+    ],
+    [
+     "swapExactETHForTokens 0x09e9c9c7324173bd5cece79445ff18656bea90284171a93f6316a621664ff89d"
+    ]
+   ],
+   "records": 0
+  },
+  "slippage 50 pancake_v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xf56c4aa2a3e78122ec1448ebfecab2668b18e6bcdb41126786cdbf37ee7a3452"
+    ],
+    [
+     "exactInputSingle 0x85001b05c27cec3282887692023eabc5687a0cd99ad00147f1e41f1d3299b5ac"
+    ],
+    [
+     "exactInputSingle 0x791b1c081ed59335d8187675cc2c6e81c7d3177a665ae52df9f926e5e3b8b523"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto 0.1 / fixed 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto 0.1 / fixed 21000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xdf3ce9632d1334a413eae6818535fa43e51b726f5ece5747ae7d330da3b56291"
+    ],
+    [
+     "swapExactETHForTokens 0x784003c1f72447ee36fda02b9ab22f5f7e783fc759709b6f78f406d37414ec82"
+    ],
+    [
+     "swapExactETHForTokens 0x2bffa3a732e307062196c514ac3a11c790d8083285ce4213a93f6b939bc14998"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto 0.1 / auto 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xa2f4ce03eda9c3b6dbb74fb564fcdbca74189cb8048cd9d894aa3cd99bee7fe4"
+    ],
+    [
+     "swapExactETHForTokens 0x243504154f49eeca2cbed26fcd6c3f2c227785e8ceb85c7620c5aa95020aa18d"
+    ],
+    [
+     "swapExactETHForTokens 0xd6d06d8657646cdfd71d08d3ddb9ca278babd6dc820df9839d577c4bde9b8dac"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto 7 / fixed 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf04638a6db9d4159349a0bcff61efd71a72a8531db56b2a8aa1d712536fdd1cb"
+    ],
+    [
+     "swapExactETHForTokens 0x93df3d063775f6e54d7e26969f0eb30084fe679e47899249f1b535f9ce61461e"
+    ],
+    [
+     "swapExactETHForTokens 0xace9d963ff39aa976a36c6efb1583a30cfa7dc9afbed096b9fde5353e0d3b3fd"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto 7 / fixed 21000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xcc5943734d53c14d52fe75de71bdd132ec9af7bbe3b062285d41d0649d052252"
+    ],
+    [
+     "swapExactETHForTokens 0x4d13e16cd4cf8df2d73c20d9a31bf989ac9736f5257fe2355548976bc04f7a5f"
+    ],
+    [
+     "swapExactETHForTokens 0xf9b5133c433fc4e650c324d28b34dc943aadd4bac2b494e16d4af87df7d89707"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto 7 / auto 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x24604aa47fe93bf441496b1fa28371c78570126bb4ac4308a1048eb0356e4171"
+    ],
+    [
+     "swapExactETHForTokens 0x719ac2dcc01b0b3ffa8ee7b6aabbc6e16b1c1fe1f793055ceb3a59530b186147"
+    ],
+    [
+     "swapExactETHForTokens 0xaf1f8993ee4127433ef797b3f870430b23669332e7dc2610523ee084d7fa88b5"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto (empty) / fixed 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xd474ca6e3f42ee71865457add59e00f325cbf94e6dea452ae1e0876b14d984b6"
+    ],
+    [
+     "swapExactETHForTokens 0x899f427f431dd5093089cbec5ee41d46481ea1a7ba7de72916bafdf61c8d782a"
+    ],
+    [
+     "swapExactETHForTokens 0x56803823750a25c580c3658b87ba4eee2cd27be4da996d25f8d0a2ad4fc9cadd"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto (empty) / fixed 21000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x59ba4336fdd76ec1c7c95ad30c0aa4fc05e0d993970e38aefe8d9126d3306419"
+    ],
+    [
+     "swapExactETHForTokens 0x53e3b26a14524ed1186812a44b3665c9cdbdaa0b2da0949091e1944d8feac111"
+    ],
+    [
+     "swapExactETHForTokens 0x9188aceeb860e78f0b67d3649b98c84635e05b687f3b76f2bdea83008ce98719"
+    ]
+   ],
+   "records": 0
+  },
+  "gas auto (empty) / auto 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe535c142a81913061a7dd138493c45fd992ad5e84821d9d297473549366e7b05"
+    ],
+    [
+     "swapExactETHForTokens 0x753c854daf134d91634dd15333de5f81ae28d426af944197bbeccef9b825d828"
+    ],
+    [
+     "swapExactETHForTokens 0xa4e39cd2cfefa151c1c2206f00c2635028e85d2c556b8ae9403a3cb5589ca8c2"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 0.1 / fixed 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 0.1 / fixed 21000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xdf3ce9632d1334a413eae6818535fa43e51b726f5ece5747ae7d330da3b56291"
+    ],
+    [
+     "swapExactETHForTokens 0x784003c1f72447ee36fda02b9ab22f5f7e783fc759709b6f78f406d37414ec82"
+    ],
+    [
+     "swapExactETHForTokens 0x2bffa3a732e307062196c514ac3a11c790d8083285ce4213a93f6b939bc14998"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 0.1 / auto 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xa2f4ce03eda9c3b6dbb74fb564fcdbca74189cb8048cd9d894aa3cd99bee7fe4"
+    ],
+    [
+     "swapExactETHForTokens 0x243504154f49eeca2cbed26fcd6c3f2c227785e8ceb85c7620c5aa95020aa18d"
+    ],
+    [
+     "swapExactETHForTokens 0xd6d06d8657646cdfd71d08d3ddb9ca278babd6dc820df9839d577c4bde9b8dac"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 2.5 / fixed 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x96dde3be12402c7aa85f8dfe5f696f3deeb13edb168d299a08136a8b7ac681a7"
+    ],
+    [
+     "swapExactETHForTokens 0xf22a16850501afb36cd7330579b5778504e6fba05756440fc6e544a800d14884"
+    ],
+    [
+     "swapExactETHForTokens 0xe81cb02aad59877723026ed6d0a97b1c7fdb8f1089fb8e3a2b8323dc3ab1b714"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 2.5 / fixed 21000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x65853757ad52f044ec2ce844d71969b83e89afde933f226aa90d95f66335ddd7"
+    ],
+    [
+     "swapExactETHForTokens 0x24fb61b8675156f209ed40b2e27048e4457cc846ced7de0aece7f38e9bff2aa7"
+    ],
+    [
+     "swapExactETHForTokens 0x35c4c436c173d3f675baea7676ac704e63e9692088d965a33a28955d60b54a2b"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 2.5 / auto 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x98fecd80298ed1b5c8cab9c817fe007ca70a7b109fa3424ef2ed3f4b36202feb"
+    ],
+    [
+     "swapExactETHForTokens 0x898a0098db1b0d9bfe2b9a32c4fb37dffd47ef9957a78d6b8e5f514103142678"
+    ],
+    [
+     "swapExactETHForTokens 0x9c4e5477c1c55179b6ee659cd2f00fea6981e9213b9abd13164e9e2cc8d383e5"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 1000 / fixed 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x6aa104f61018b01021a3c517f2d0fa0ece9b12a5415be764a95fd2577f3e4953"
+    ],
+    [
+     "swapExactETHForTokens 0xe07083fc520d26cd9f79fabe51c1244fa055126b9e1f9563d5f653383f445156"
+    ],
+    [
+     "swapExactETHForTokens 0x70bbfeade257a70fddca645a063097436f6c319c787a59ba098b972100c2fd48"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 1000 / fixed 21000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x4aac725294599ac9be6debeab4b2de28d41e96c290439e5a1eb64cef2aed8c46"
+    ],
+    [
+     "swapExactETHForTokens 0x385b4eb52edda506c00ef01839dd0670b55e335cb1e22b602ea973f597b98422"
+    ],
+    [
+     "swapExactETHForTokens 0x4401a2f1dbec3e1a27a1ca006b6cfd05cda7aa70607c92ce11eb1abe06e93260"
+    ]
+   ],
+   "records": 0
+  },
+  "gas fixed 1000 / auto 300000": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xd18f6262d4c7680fb5ce77122bdde700f49a9eef82e93e8d01a35b115b0d65fa"
+    ],
+    [
+     "swapExactETHForTokens 0x836f6c696bdc204897d2bbfaca478742f45708a5d956fdbcc4df04aba144ae9c"
+    ],
+    [
+     "swapExactETHForTokens 0x4bbe1d7a2c4c866828e39f95aaf47ba6096c305c9a3c617326dce951ded9fa3c"
+    ]
+   ],
+   "records": 0
+  },
+  "fixed 1": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x33936e66acbc0031ce7b475cabe93cd7da0af0e9c604c6c853804dfd2f72a7d3"
+    ],
+    [
+     "swapExactETHForTokens 0xc5effcfe45f82db4dc42eca2d89ea0259d84db2fe5247b9cbd4ce1fcdcef04ff"
+    ],
+    [
+     "swapExactETHForTokens 0xd5fc326777eb1064e8ef07edb30b9ecfe4862d82f28edec919886725fa1414bd"
+    ]
+   ],
+   "records": 0
+  },
+  "fixed 0.1": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xa9ea0500ab1056af9511d91907b6f4aae2fc8e9390c3fa97415dfb3dc710dd28"
+    ],
+    [
+     "swapExactETHForTokens 0x4f0a82288028e53f6424053e5e21330b70d6365f76df543b11ee448f25f171d5"
+    ],
+    [
+     "swapExactETHForTokens 0xe88a1e94158f0da5099eacba63d20fc0ea38ec9d67670ac745412e16f8d7d47e"
+    ]
+   ],
+   "records": 0
+  },
+  "fixed 0.000001": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x796214e6d471f61da90199fc7c97db8d7d175511c5ed7c1c904eda95273d18e0"
+    ],
+    [
+     "swapExactETHForTokens 0x1cef7fb887a15daf7e16767a0942b0524f2dcbe53a7fb44af0d0797a4f464854"
+    ],
+    [
+     "swapExactETHForTokens 0xa066ce86e50b5c9dbd3cf1a6d42da26bbe93fd2b5e1106fc53f7bc1e4d90533c"
+    ]
+   ],
+   "records": 0
+  },
+  "fixed 123456.789": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x76be82857752c0ddffb51aa623c63c4eecd3e5ee9740e3ebbf79f922b2b79f8d"
+    ],
+    [
+     "swapExactETHForTokens 0x784430c6b50fe372e34ef4edfa1e336f071cf5e3965ab501db054b264a171f3e"
+    ],
+    [
+     "swapExactETHForTokens 0x9e849205531aa86a60f4a03f6b12459b1a041297645b5228a674d6da815d1409"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0.005–0.02 v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xfa0f2f3f0fe6723aa6aee68197cf70d68016beac1563033474a2fdb5545e2492"
+    ],
+    [
+     "swapExactETHForTokens 0x75e38da5a53d9f54f5876f1729ca55adc9f81f90ae42f4fc05dd8232d1fb9da2"
+    ],
+    [
+     "swapExactETHForTokens 0x6554d1ac4332d7eb152cefd71c0d7aa9e767de5bf8f429622fe3bf33a810850e"
+    ],
+    [
+     "swapExactETHForTokens 0xa980873ed7edb77d62d81778a9c2f99c0c40d8225721b63e48d0435db1803b3e"
+    ],
+    [
+     "swapExactETHForTokens 0x9cc3b3105713768edc00f5af4450793934f8ff2584073a455fc5ff9b222bb801"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0.005–0.02 v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xa85d6fce77433f09da6c3bf945a2bace36563ec06b8ec16e51bdae68dc824b9d"
+    ],
+    [
+     "exactInputSingle 0x53ea28cac44092caae118b416081e2af51da227427b5e9d2086f55eb89c9f39e"
+    ],
+    [
+     "exactInputSingle 0xc253321ecd61d321c1bbb9ce8fa7d39e46cf220c1353a0cc0963a2aa6e0133f0"
+    ],
+    [
+     "exactInputSingle 0x9193606ae3a87b7ee018f38d3e131e2f5574b2d4c5f11102da9d2b3ea3a04615"
+    ],
+    [
+     "exactInputSingle 0x1a6b8a2b21911584ad5823e65b3620da411446d8ad81baece0efd57ac417cee9"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0.005–0.02 auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x942e65c67d527a5079d43c4ad6e578f8c0f848292ac9e02d069abf101c4a1c64"
+    ],
+    [
+     "swapExactETHForTokens 0x3efa8652f0a0ae776082552b1dfb1464603a757f15d5e487f0f4a3d2e94d22d9"
+    ],
+    [
+     "swapExactETHForTokens 0x991647ccb8822b58bb3898cdbc81f7038042ae18a322d94969fab9d5aa6276a5"
+    ],
+    [
+     "swapExactETHForTokens 0xedac69934fb40609df3a9d74e287f5ea66946e6ca8b6633314240d373f01ea3e"
+    ],
+    [
+     "swapExactETHForTokens 0xb9bcb67f84231449fdfd868331929ee4feaae7737be7eee089431757775240a9"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0.005–0.02 auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x6758573da88a9e9d2c5846bcca5e0bddbaa4129738c1cd3033d3a6b63e8c7d70"
+    ],
+    [
+     "exactInputSingle 0x163350c38316e7c5df59ad7e69d56522eb7535a93fe55b43dec79edd6b0ee941"
+    ],
+    [
+     "exactInputSingle 0x0f03c4211b0c04f2d5ad73a9bf3844ae80baddc49793cb9363b79debd4ba3b70"
+    ],
+    [
+     "exactInputSingle 0x1b14cff11f3273df899cc80a0570dfde834aa457294425cdf5265c002c755f41"
+    ],
+    [
+     "exactInputSingle 0xd37e2f6832a682f5684f28a91a3907117d711cbde7a3476bc49278222c95f3e8"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0–1 v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x7c914a8fce07faf206e42f4812977b671c539c475dac95e330267d7ab385a43e"
+    ],
+    [
+     "swapExactETHForTokens 0x32f7ea34794707891bfba4e36d9823bc798a59f69fd02eec6517bde43762bc1f"
+    ],
+    [
+     "swapExactETHForTokens 0x1db99108b17b9e4e6cc5392d33dd047bb7cfdb30b901896a3d3d6181a2862153"
+    ],
+    [
+     "swapExactETHForTokens 0x67011792a250b659f81f3df6a167b6327cd7b8ed425525400089a25fba558c13"
+    ],
+    [
+     "swapExactETHForTokens 0xf66030030baa5d34f46c3dbd75ca9cb5667055bd06d60c7231bb59ac14b72062"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0–1 v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x59c3381255358a8c9bc7769dbcc61c78a965912f1c3d65ab68e7a44f39d284f6"
+    ],
+    [
+     "exactInputSingle 0xb93e28b7b67fbc66ac71058ec37885af17cd6c2aabc30b481ca7ec8aecd475d4"
+    ],
+    [
+     "exactInputSingle 0xb9974e21b9f8506fd26836acf1a99461c435c309344a923e5991051527ecb188"
+    ],
+    [
+     "exactInputSingle 0x8dcc24e01da1a68c54d31bdfdc89b16179d66e9e383620be23bf9ce1829c7a11"
+    ],
+    [
+     "exactInputSingle 0x83cddfdee3901b50df89c84675d82f780587ad3f3cc5404afc3546e2930ab64f"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0–1 auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xe0a9049eb4c1ece899eff4e64cfd6762488fb4b4c1aa4bced5632c3941496912"
+    ],
+    [
+     "swapExactETHForTokens 0xf0e3b238d5ff3b0a034c4a0df8c3b98db4509ad848ee37681364cebd792a0800"
+    ],
+    [
+     "swapExactETHForTokens 0x95e5af75d30f3286fd96296d696a76fc6b09b70071dcf307e5037e057750ddac"
+    ],
+    [
+     "swapExactETHForTokens 0x89ee8ce98b59e7ea73b63e087bccdefcd2538c763b3828adb207f270f64c9127"
+    ],
+    [
+     "swapExactETHForTokens 0xf67e7ae22356718b500c4e19c2ba23806d4f857da5cf87d9c27fb31f0e8fb421"
+    ]
+   ],
+   "records": 0
+  },
+  "random 0–1 auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x122994e64022fa89b842c67b4ee8a5c81ca20dc8b70905107e3365bcece63be7"
+    ],
+    [
+     "exactInputSingle 0x4edfb3c6a1d018c47531a805899c55e70b8dbbbc7a1e208a250be2bfbc6a7883"
+    ],
+    [
+     "exactInputSingle 0xb7bac561801d9f430ca222274126f810e453d618e8f6745f637d6e2b7edb2ebe"
+    ],
+    [
+     "exactInputSingle 0xde3a92802897a9d7b9f9333131095db49dcb43d5501b8a60cf1ef0b2aec8338e"
+    ],
+    [
+     "exactInputSingle 0x37b7e5aff0cf80c9ec6a2dc178e2a07adb0468eab0a78d75684b2d27038d25d9"
+    ]
+   ],
+   "records": 0
+  },
+  "random 2–2 v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x442403459a11c0c45ae11619a1a56ef1bb9225b0b15448715c9a0c801f2a6023"
+    ],
+    [
+     "swapExactETHForTokens 0xb3438c7c02e130688ef56f82921b90c19c6110e76174c648336eb6a6f31ddf6d"
+    ],
+    [
+     "swapExactETHForTokens 0x655ef5f3d1a351f3b102545da9f0e7a1c6ef91bdc50d3d6c7ab5be1e658775f9"
+    ],
+    [
+     "swapExactETHForTokens 0x5d2fb113d54cb9a15358c9ced5f58b5b34548369cf42a25515ddbd8fac6545c8"
+    ],
+    [
+     "swapExactETHForTokens 0x68ac31310d8bc8b1b96c870cc0477bc96c76a58abffaf0640a51e578486e3d18"
+    ]
+   ],
+   "records": 0
+  },
+  "random 2–2 v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x1e75b6af7cd53bc73914e1fa571fb3ee80300650dce9ec6f00c0392345550ca2"
+    ],
+    [
+     "exactInputSingle 0x49e420bbe9c420cdb61db7f3cbee0f18e9382d30aacf55705d7b343258ccb3e4"
+    ],
+    [
+     "exactInputSingle 0x0ff915993c29cfd8ea3993ba43dfe9f30317df23efed5a683ed2c77390d6bfe4"
+    ],
+    [
+     "exactInputSingle 0xd74c805f47c47a61036157da4abdb08450d5cb44253d6c2901604c3eac1438a4"
+    ],
+    [
+     "exactInputSingle 0xfc888276a7310039855b2d1cfbe9fc336a6b22487aaa38a570241bcf7733fbc0"
+    ]
+   ],
+   "records": 0
+  },
+  "random 2–2 auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x3b1f22a26f50228ad6986a594a4961a36fc1c8618df4d2c2f590601a9f010ad0"
+    ],
+    [
+     "swapExactETHForTokens 0x92c7c62abb332cf0679c548b1c6dcffabbf1864e06f61fa3e063d8ed9a676717"
+    ],
+    [
+     "swapExactETHForTokens 0x356a60e855973d4750ac9ce580ebcb5723217999752e1dded352ff8a3cb6f1ff"
+    ],
+    [
+     "swapExactETHForTokens 0xa83ad05d0d84bdbf8abc2c222a40b6c5b35d9f634b346462c942dcf30cea8f90"
+    ],
+    [
+     "swapExactETHForTokens 0x55112dadcc8c8602662cc3d48280ccfbb5c7d02fe5cb6880411696a8cde9a674"
+    ]
+   ],
+   "records": 0
+  },
+  "random 2–2 auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x2c44adc46aa46a43c6e11cfaaffcea8956da4f206d0a28787cb15b2ea092091b"
+    ],
+    [
+     "exactInputSingle 0xf4c2039bcbbb36f4631514bf152bbbf0d619715eadaa58742fcd77d073d0a2cf"
+    ],
+    [
+     "exactInputSingle 0x850da394e415cdaeba677108961d915de5c2694bbec9b7b5f6da94f3118e5ad3"
+    ],
+    [
+     "exactInputSingle 0x15183adc6d3b59adaa5a63a567ca938b36385ab3d521df89a75304e269f04206"
+    ],
+    [
+     "exactInputSingle 0x76181d21e2440c353f71d048256bdcc8529929afa448c5f2755bce11bdef0731"
+    ]
+   ],
+   "records": 0
+  },
+  "random 1–250.5 v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x54878cf5cfd3e8369c59a32cfc1ef741800fa57f1b5182fc9149896f27617479"
+    ],
+    [
+     "swapExactETHForTokens 0x77a72674b9683857e52c6a59161a645e4e044cd68f7f6e7b3e783da5966ef6dd"
+    ],
+    [
+     "swapExactETHForTokens 0xe298b3fa32d16d314bc25dd8db5e3f38b3c872dfd750e475e17ffe6653f2ac25"
+    ],
+    [
+     "swapExactETHForTokens 0x9adbea2b9856aa93ba22d6bdfb0675c6abe17fed1d68aab607460d0abcbed25f"
+    ],
+    [
+     "swapExactETHForTokens 0x77b4657556d9e4ca70c0ab63326a66b95f4ab8c4882be91721af37092954c007"
+    ]
+   ],
+   "records": 0
+  },
+  "random 1–250.5 v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0x689d0d7cfd412e44012822e478e1d2146640cd5ed236cc57e3db128cb3ef28b0"
+    ],
+    [
+     "exactInputSingle 0xf3fbc948868238e5bb2a0f2329051c3d5c31a6464308273b667974c2a30dd955"
+    ],
+    [
+     "exactInputSingle 0x0c8dda6a48a672e5005e04562441dcef8d2aaf7838a2390296f6746b27873d8c"
+    ],
+    [
+     "exactInputSingle 0x94032f87cdd19c6b7b56b63bef17483264b9a26dd4813a9bbfe408bf432458a2"
+    ],
+    [
+     "exactInputSingle 0xd5d023b920ac97f60f3d332d63afa75c3590bc34ada32cbb94562abfe200e3f6"
+    ]
+   ],
+   "records": 0
+  },
+  "random 1–250.5 auto→v2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x1d0a33b95ce677ccdab10c94016acf5202bf2b7f47c6f3443ffec6e52b8ecc72"
+    ],
+    [
+     "swapExactETHForTokens 0x0a669d9290c3c866ada0380ec45d931e533e70e4866f472d4cc7e5203dcff97b"
+    ],
+    [
+     "swapExactETHForTokens 0xbbe504af50e9739b73c5b0aae7c4625c515efeef184624c95c2165b426f03256"
+    ],
+    [
+     "swapExactETHForTokens 0x9f1ee8fbf51f862ccc78d27ff69a225d77f3a2a52f6ff36812717b244d614b3d"
+    ],
+    [
+     "swapExactETHForTokens 0x7de187e267b0b704db0695b2dab628f8de51ca07ba836e9ae6ddb94cec1731f5"
+    ]
+   ],
+   "records": 0
+  },
+  "random 1–250.5 auto→v3": {
+   "started": true,
+   "tx": [
+    [
+     "exactInputSingle 0xc779f44d669e6b142cadee389095f6f76b66b35e2353432c740d9a1382764366"
+    ],
+    [
+     "exactInputSingle 0x37d23800936de9da39d9a737001ecdcaa23e558e52d304cbe8410f077111d9ec"
+    ],
+    [
+     "exactInputSingle 0x985a2cf3b63021f5361885d649fbd9f46a651d963d283c41ceb7f5569ad75d13"
+    ],
+    [
+     "exactInputSingle 0x295f2e08e3dfad520aa212c9eee458cbc77ba4ff7eab1c8dd743546350ec494d"
+    ],
+    [
+     "exactInputSingle 0x4ec36a8d5c0ff146bcfd227486e431b7cf7a7e1393a555a70d8fd8927dc667b8"
+    ]
+   ],
+   "records": 0
+  },
+  "wallets per batch 2 (batch trade settings)": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x814a068255c826402a4c2e89a8c05b6e0a375c2e7f9632a1a4cc3de1d38cca5a"
+    ],
+    [
+     "swapExactETHForTokens 0xe1eb872732830d2d9762e64d1486b40cec73bc32f3809f105e8a3961a4fb5d26"
+    ],
+    [
+     "swapExactETHForTokens 0x8314d0170bf26383138b7281bb3313581562e5a7694b2c574f4a197de8d40c6a"
+    ],
+    [
+     "swapExactETHForTokens 0xe4489051a81184244ca352c303a4b2f4407409b36eca4a6f522b5f9be73727ad"
+    ],
+    [
+     "swapExactETHForTokens 0x4febd332d2d45fc23e490eadc37ee52a14b1d0436e776d050716e1074247ceb8"
+    ]
+   ],
+   "records": 0
+  },
+  "loop count, threads, delay, order: ignored by Pancake": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "no pool at all (auto)": {
+   "started": true,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "auto: V3 send fails → V2": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "auto: insufficient funds → no fallback": {
+   "started": true,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "swap reverts on chain": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "swap not confirmed in time": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0xf4c6c795811db8b7453637a59a4d802028a592144db0d52453a947535d9a854f"
+    ],
+    [
+     "swapExactETHForTokens 0xd1543995d4e80b207be9e62e57e7e140f33f8f4302b2422831d5a4dc99363376"
+    ],
+    [
+     "swapExactETHForTokens 0x6cfb148a347ca84f645ef8d784add36652d384fc82b473b6b0c1ff7cb9731f29"
+    ]
+   ],
+   "records": 0
+  },
+  "refused: amount mode all": {
+   "started": false,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "refused: amount mode randomPercent": {
+   "started": false,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "refused: amount mode keepFixed": {
+   "started": false,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "refused: fixed amount missing": {
+   "started": false,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "refused: no target token": {
+   "started": false,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "refused: no source token": {
+   "started": false,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "nox refuses: 0 – 0": {
+   "started": true,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  },
+  "nox refuses: target is the native coin": {
+   "started": true,
+   "tx": [
+    [
+     "swapExactETHForTokens 0x98a6b85985d029715baaeffa77d5799ededb99756d87c9f3abcc884f880c5a6f"
+    ],
+    [
+     "swapExactETHForTokens 0xae0ce2eb22759916baa22ddd22bc341175df1c1b1527728437065e342bde804f"
+    ],
+    [
+     "swapExactETHForTokens 0x984555345fa55ebffda90eb96e99dc0189488d5ee7e601cd45855d696cf4db69"
+    ]
+   ],
+   "records": 0
+  },
+  "nox refuses: target is the wrapped native coin": {
+   "started": true,
+   "tx": [
+    [],
+    [],
+    []
+   ],
+   "records": 0
+  }
+ }
+}

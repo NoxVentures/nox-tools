@@ -8,6 +8,11 @@ export function tradeTransport(chainId: number): Transport {
   return http(defaultRpcUrl(chainById(chainId)))
 }
 
+/** Read client for a user-supplied RPC (CT Swap); without one, the shared client of the network. */
+export function readClient(chainId: number, rpcUrl?: string): PublicClient {
+  return rpcUrl ? (createPublicClient({ chain: chainById(chainId), transport: http(rpcUrl), batch: { multicall: true } }) as PublicClient) : tradeClient(chainId)
+}
+
 export function tradeClient(chainId: number): PublicClient {
   let client = clients.get(chainId)
   if (!client) {
