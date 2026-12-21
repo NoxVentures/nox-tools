@@ -1,0 +1,53 @@
+/* Shared by the Sui tools: 批量分发 (NV-250) and 一键发币 (NV-251). Additions to ui.module.css / tool.module.css. */
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Locked while sending (NV-080 D3). Buttons get the same style from ui.module.css. */
+.group:disabled :is(input, select, textarea) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.keyField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.keyRow {
+  display: flex;
+  gap: 8px;
+}
+
+.keyRow input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+}
+
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: var(--fs-12, 12px);
+  overflow-wrap: anywhere;
+}

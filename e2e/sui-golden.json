@@ -1,0 +1,1785 @@
+{
+ "units": {
+  "0|0": {
+   "error": "金额必须大于 0: 0"
+  },
+  "1|0": {
+   "ok": "1n"
+  },
+  "01|0": {
+   "error": "金额格式无效: \"01\""
+  },
+  "1.|0": {
+   "error": "金额格式无效: \"1.\""
+  },
+  ".5|0": {
+   "error": "金额格式无效: \".5\""
+  },
+  "1.5|0": {
+   "error": "金额 1.5 的小数位超过代币精度 0"
+  },
+  " 2 |0": {
+   "ok": "2n"
+  },
+  "-1|0": {
+   "error": "金额格式无效: \"-1\""
+  },
+  "+1|0": {
+   "error": "金额格式无效: \"+1\""
+  },
+  "1e3|0": {
+   "error": "金额格式无效: \"1e3\""
+  },
+  "1,5|0": {
+   "error": "金额格式无效: \"1,5\""
+  },
+  "|0": {
+   "error": "金额格式无效: \"\""
+  },
+  " |0": {
+   "error": "金额格式无效: \" \""
+  },
+  "abc|0": {
+   "error": "金额格式无效: \"abc\""
+  },
+  "0.0|0": {
+   "error": "金额 0.0 的小数位超过代币精度 0"
+  },
+  "0.000000001|0": {
+   "error": "金额 0.000000001 的小数位超过代币精度 0"
+  },
+  "0.0000000001|0": {
+   "error": "金额 0.0000000001 的小数位超过代币精度 0"
+  },
+  "1.100|0": {
+   "error": "金额 1.100 的小数位超过代币精度 0"
+  },
+  "18446744073709551615|0": {
+   "ok": "18446744073709551615n"
+  },
+  "18446744073709551616|0": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551616"
+  },
+  "18446744073.709551615|0": {
+   "error": "金额 18446744073.709551615 的小数位超过代币精度 0"
+  },
+  "18446744073.709551616|0": {
+   "error": "金额 18446744073.709551616 的小数位超过代币精度 0"
+  },
+  "１|0": {
+   "error": "金额格式无效: \"１\""
+  },
+  "0x10|0": {
+   "error": "金额格式无效: \"0x10\""
+  },
+  "1_000|0": {
+   "error": "金额格式无效: \"1_000\""
+  },
+  "NaN|0": {
+   "error": "金额格式无效: \"NaN\""
+  },
+  "0|1": {
+   "error": "金额必须大于 0: 0"
+  },
+  "1|1": {
+   "ok": "10n"
+  },
+  "01|1": {
+   "error": "金额格式无效: \"01\""
+  },
+  "1.|1": {
+   "error": "金额格式无效: \"1.\""
+  },
+  ".5|1": {
+   "error": "金额格式无效: \".5\""
+  },
+  "1.5|1": {
+   "ok": "15n"
+  },
+  " 2 |1": {
+   "ok": "20n"
+  },
+  "-1|1": {
+   "error": "金额格式无效: \"-1\""
+  },
+  "+1|1": {
+   "error": "金额格式无效: \"+1\""
+  },
+  "1e3|1": {
+   "error": "金额格式无效: \"1e3\""
+  },
+  "1,5|1": {
+   "error": "金额格式无效: \"1,5\""
+  },
+  "|1": {
+   "error": "金额格式无效: \"\""
+  },
+  " |1": {
+   "error": "金额格式无效: \" \""
+  },
+  "abc|1": {
+   "error": "金额格式无效: \"abc\""
+  },
+  "0.0|1": {
+   "error": "金额必须大于 0: 0.0"
+  },
+  "0.000000001|1": {
+   "error": "金额 0.000000001 的小数位超过代币精度 1"
+  },
+  "0.0000000001|1": {
+   "error": "金额 0.0000000001 的小数位超过代币精度 1"
+  },
+  "1.100|1": {
+   "error": "金额 1.100 的小数位超过代币精度 1"
+  },
+  "18446744073709551615|1": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551615"
+  },
+  "18446744073709551616|1": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551616"
+  },
+  "18446744073.709551615|1": {
+   "error": "金额 18446744073.709551615 的小数位超过代币精度 1"
+  },
+  "18446744073.709551616|1": {
+   "error": "金额 18446744073.709551616 的小数位超过代币精度 1"
+  },
+  "１|1": {
+   "error": "金额格式无效: \"１\""
+  },
+  "0x10|1": {
+   "error": "金额格式无效: \"0x10\""
+  },
+  "1_000|1": {
+   "error": "金额格式无效: \"1_000\""
+  },
+  "NaN|1": {
+   "error": "金额格式无效: \"NaN\""
+  },
+  "0|6": {
+   "error": "金额必须大于 0: 0"
+  },
+  "1|6": {
+   "ok": "1000000n"
+  },
+  "01|6": {
+   "error": "金额格式无效: \"01\""
+  },
+  "1.|6": {
+   "error": "金额格式无效: \"1.\""
+  },
+  ".5|6": {
+   "error": "金额格式无效: \".5\""
+  },
+  "1.5|6": {
+   "ok": "1500000n"
+  },
+  " 2 |6": {
+   "ok": "2000000n"
+  },
+  "-1|6": {
+   "error": "金额格式无效: \"-1\""
+  },
+  "+1|6": {
+   "error": "金额格式无效: \"+1\""
+  },
+  "1e3|6": {
+   "error": "金额格式无效: \"1e3\""
+  },
+  "1,5|6": {
+   "error": "金额格式无效: \"1,5\""
+  },
+  "|6": {
+   "error": "金额格式无效: \"\""
+  },
+  " |6": {
+   "error": "金额格式无效: \" \""
+  },
+  "abc|6": {
+   "error": "金额格式无效: \"abc\""
+  },
+  "0.0|6": {
+   "error": "金额必须大于 0: 0.0"
+  },
+  "0.000000001|6": {
+   "error": "金额 0.000000001 的小数位超过代币精度 6"
+  },
+  "0.0000000001|6": {
+   "error": "金额 0.0000000001 的小数位超过代币精度 6"
+  },
+  "1.100|6": {
+   "ok": "1100000n"
+  },
+  "18446744073709551615|6": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551615"
+  },
+  "18446744073709551616|6": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551616"
+  },
+  "18446744073.709551615|6": {
+   "error": "金额 18446744073.709551615 的小数位超过代币精度 6"
+  },
+  "18446744073.709551616|6": {
+   "error": "金额 18446744073.709551616 的小数位超过代币精度 6"
+  },
+  "１|6": {
+   "error": "金额格式无效: \"１\""
+  },
+  "0x10|6": {
+   "error": "金额格式无效: \"0x10\""
+  },
+  "1_000|6": {
+   "error": "金额格式无效: \"1_000\""
+  },
+  "NaN|6": {
+   "error": "金额格式无效: \"NaN\""
+  },
+  "0|9": {
+   "error": "金额必须大于 0: 0"
+  },
+  "1|9": {
+   "ok": "1000000000n"
+  },
+  "01|9": {
+   "error": "金额格式无效: \"01\""
+  },
+  "1.|9": {
+   "error": "金额格式无效: \"1.\""
+  },
+  ".5|9": {
+   "error": "金额格式无效: \".5\""
+  },
+  "1.5|9": {
+   "ok": "1500000000n"
+  },
+  " 2 |9": {
+   "ok": "2000000000n"
+  },
+  "-1|9": {
+   "error": "金额格式无效: \"-1\""
+  },
+  "+1|9": {
+   "error": "金额格式无效: \"+1\""
+  },
+  "1e3|9": {
+   "error": "金额格式无效: \"1e3\""
+  },
+  "1,5|9": {
+   "error": "金额格式无效: \"1,5\""
+  },
+  "|9": {
+   "error": "金额格式无效: \"\""
+  },
+  " |9": {
+   "error": "金额格式无效: \" \""
+  },
+  "abc|9": {
+   "error": "金额格式无效: \"abc\""
+  },
+  "0.0|9": {
+   "error": "金额必须大于 0: 0.0"
+  },
+  "0.000000001|9": {
+   "ok": "1n"
+  },
+  "0.0000000001|9": {
+   "error": "金额 0.0000000001 的小数位超过代币精度 9"
+  },
+  "1.100|9": {
+   "ok": "1100000000n"
+  },
+  "18446744073709551615|9": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551615"
+  },
+  "18446744073709551616|9": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551616"
+  },
+  "18446744073.709551615|9": {
+   "ok": "18446744073709551615n"
+  },
+  "18446744073.709551616|9": {
+   "error": "金额超过 Sui u64 上限: 18446744073.709551616"
+  },
+  "１|9": {
+   "error": "金额格式无效: \"１\""
+  },
+  "0x10|9": {
+   "error": "金额格式无效: \"0x10\""
+  },
+  "1_000|9": {
+   "error": "金额格式无效: \"1_000\""
+  },
+  "NaN|9": {
+   "error": "金额格式无效: \"NaN\""
+  },
+  "0|18": {
+   "error": "金额必须大于 0: 0"
+  },
+  "1|18": {
+   "ok": "1000000000000000000n"
+  },
+  "01|18": {
+   "error": "金额格式无效: \"01\""
+  },
+  "1.|18": {
+   "error": "金额格式无效: \"1.\""
+  },
+  ".5|18": {
+   "error": "金额格式无效: \".5\""
+  },
+  "1.5|18": {
+   "ok": "1500000000000000000n"
+  },
+  " 2 |18": {
+   "ok": "2000000000000000000n"
+  },
+  "-1|18": {
+   "error": "金额格式无效: \"-1\""
+  },
+  "+1|18": {
+   "error": "金额格式无效: \"+1\""
+  },
+  "1e3|18": {
+   "error": "金额格式无效: \"1e3\""
+  },
+  "1,5|18": {
+   "error": "金额格式无效: \"1,5\""
+  },
+  "|18": {
+   "error": "金额格式无效: \"\""
+  },
+  " |18": {
+   "error": "金额格式无效: \" \""
+  },
+  "abc|18": {
+   "error": "金额格式无效: \"abc\""
+  },
+  "0.0|18": {
+   "error": "金额必须大于 0: 0.0"
+  },
+  "0.000000001|18": {
+   "ok": "1000000000n"
+  },
+  "0.0000000001|18": {
+   "ok": "100000000n"
+  },
+  "1.100|18": {
+   "ok": "1100000000000000000n"
+  },
+  "18446744073709551615|18": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551615"
+  },
+  "18446744073709551616|18": {
+   "error": "金额超过 Sui u64 上限: 18446744073709551616"
+  },
+  "18446744073.709551615|18": {
+   "error": "金额超过 Sui u64 上限: 18446744073.709551615"
+  },
+  "18446744073.709551616|18": {
+   "error": "金额超过 Sui u64 上限: 18446744073.709551616"
+  },
+  "１|18": {
+   "error": "金额格式无效: \"１\""
+  },
+  "0x10|18": {
+   "error": "金额格式无效: \"0x10\""
+  },
+  "1_000|18": {
+   "error": "金额格式无效: \"1_000\""
+  },
+  "NaN|18": {
+   "error": "金额格式无效: \"NaN\""
+  },
+  "0|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "01|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1.|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  ".5|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1.5|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  " 2 |19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "-1|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "+1|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1e3|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1,5|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  " |19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "abc|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "0.0|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "0.000000001|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "0.0000000001|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1.100|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "18446744073709551615|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "18446744073709551616|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "18446744073.709551615|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "18446744073.709551616|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "１|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "0x10|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "1_000|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "NaN|19": {
+   "error": "decimals 必须是 0-18 的整数，当前为 19"
+  },
+  "0|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "01|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1.|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  ".5|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1.5|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  " 2 |-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "-1|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "+1|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1e3|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1,5|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  " |-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "abc|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "0.0|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "0.000000001|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "0.0000000001|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1.100|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "18446744073709551615|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "18446744073709551616|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "18446744073.709551615|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "18446744073.709551616|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "１|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "0x10|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "1_000|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "NaN|-1": {
+   "error": "decimals 必须是 0-18 的整数，当前为 -1"
+  },
+  "0|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "01|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1.|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  ".5|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1.5|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  " 2 |1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "-1|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "+1|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1e3|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1,5|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  " |1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "abc|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "0.0|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "0.000000001|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "0.0000000001|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1.100|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "18446744073709551615|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "18446744073709551616|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "18446744073.709551615|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "18446744073.709551616|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "１|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "0x10|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "1_000|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  },
+  "NaN|1.5": {
+   "error": "decimals 必须是 0-18 的整数，当前为 1.5"
+  }
+ },
+ "format": {
+  "0|0": "0",
+  "1|0": "1",
+  "10|0": "10",
+  "123456789|0": "123456789",
+  "18446744073709551615|0": "18446744073709551615",
+  "0|1": "0",
+  "1|1": "0.1",
+  "10|1": "1",
+  "123456789|1": "12345678.9",
+  "18446744073709551615|1": "1844674407370955161.5",
+  "0|6": "0",
+  "1|6": "0.000001",
+  "10|6": "0.00001",
+  "123456789|6": "123.456789",
+  "18446744073709551615|6": "18446744073709.551615",
+  "0|9": "0",
+  "1|9": "0.000000001",
+  "10|9": "0.00000001",
+  "123456789|9": "0.123456789",
+  "18446744073709551615|9": "18446744073.709551615",
+  "0|18": "0",
+  "1|18": "0.000000000000000001",
+  "10|18": "0.00000000000000001",
+  "123456789|18": "0.000000000123456789",
+  "18446744073709551615|18": "18.446744073709551615"
+ },
+ "csv": {
+  "basic|0": {
+   "error": "第 3 行: 金额 2.5 的小数位超过代币精度 0"
+  },
+  "basic|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1000000000n"
+    },
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "amount": "2500000000n"
+    }
+   ]
+  },
+  "BOM and CRLF|0": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1n"
+    },
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "amount": "2n"
+    }
+   ]
+  },
+  "BOM and CRLF|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1000000000n"
+    },
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "amount": "2000000000n"
+    }
+   ]
+  },
+  "header case, spaces and order|0": {
+   "error": "第 2 行: 金额 1.25 的小数位超过代币精度 0"
+  },
+  "header case, spaces and order|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1250000000n"
+    }
+   ]
+  },
+  "extra columns|0": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1n"
+    }
+   ]
+  },
+  "extra columns|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1000000000n"
+    }
+   ]
+  },
+  "merge: full addresses, any case|0": {
+   "error": "第 4 行: 金额 0.5 的小数位超过代币精度 0"
+  },
+  "merge: full addresses, any case|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000abc",
+     "amount": "1500000000n"
+    },
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000005",
+     "amount": "5000000000n"
+    }
+   ]
+  },
+  "short addresses|0": {
+   "error": "第 3 行 SUI 地址无效: 0xA"
+  },
+  "short addresses|9": {
+   "error": "第 3 行 SUI 地址无效: 0xA"
+  },
+  "blank lines|0": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1n"
+    },
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "amount": "1n"
+    }
+   ]
+  },
+  "blank lines|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1000000000n"
+    },
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000002",
+     "amount": "1000000000n"
+    }
+   ]
+  },
+  "quoted|0": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1n"
+    }
+   ]
+  },
+  "quoted|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "1000000000n"
+    }
+   ]
+  },
+  "wrong header|0": {
+   "error": "CSV 表头必须包含 address,amount"
+  },
+  "wrong header|9": {
+   "error": "CSV 表头必须包含 address,amount"
+  },
+  "no header|0": {
+   "error": "CSV 表头必须包含 address,amount"
+  },
+  "no header|9": {
+   "error": "CSV 表头必须包含 address,amount"
+  },
+  "header only|0": {
+   "error": "CSV 没有数据"
+  },
+  "header only|9": {
+   "error": "CSV 没有数据"
+  },
+  "empty|0": {
+   "error": "CSV 没有数据"
+  },
+  "empty|9": {
+   "error": "CSV 没有数据"
+  },
+  "bad address|0": {
+   "error": "第 3 行 SUI 地址无效: 0xzz"
+  },
+  "bad address|9": {
+   "error": "第 3 行 SUI 地址无效: 0xzz"
+  },
+  "EVM address|0": {
+   "error": "第 2 行 SUI 地址无效: 0x1111111111111111111111111111111111111111"
+  },
+  "EVM address|9": {
+   "error": "第 2 行 SUI 地址无效: 0x1111111111111111111111111111111111111111"
+  },
+  "address too long|0": {
+   "error": "第 2 行 SUI 地址无效: 0x11111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "address too long|9": {
+   "error": "第 2 行 SUI 地址无效: 0x11111111111111111111111111111111111111111111111111111111111111111"
+  },
+  "no 0x|0": {
+   "ok": [
+    {
+     "address": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "amount": "1n"
+    }
+   ]
+  },
+  "no 0x|9": {
+   "ok": [
+    {
+     "address": "0x1111111111111111111111111111111111111111111111111111111111111111",
+     "amount": "1000000000n"
+    }
+   ]
+  },
+  "empty address|0": {
+   "error": "第 2 行 SUI 地址无效: (空)"
+  },
+  "empty address|9": {
+   "error": "第 2 行 SUI 地址无效: (空)"
+  },
+  "empty amount|0": {
+   "error": "第 2 行: 金额格式无效: \"\""
+  },
+  "empty amount|9": {
+   "error": "第 2 行: 金额格式无效: \"\""
+  },
+  "missing column in a row|0": {
+   "error": "Invalid Record Length: columns length is 2, got 1 on line 2"
+  },
+  "missing column in a row|9": {
+   "error": "Invalid Record Length: columns length is 2, got 1 on line 2"
+  },
+  "too many columns in a row|0": {
+   "error": "Invalid Record Length: columns length is 2, got 3 on line 2"
+  },
+  "too many columns in a row|9": {
+   "error": "Invalid Record Length: columns length is 2, got 3 on line 2"
+  },
+  "zero amount|0": {
+   "error": "第 2 行: 金额必须大于 0: 0"
+  },
+  "zero amount|9": {
+   "error": "第 2 行: 金额必须大于 0: 0"
+  },
+  "negative amount|0": {
+   "error": "第 2 行: 金额格式无效: \"-1\""
+  },
+  "negative amount|9": {
+   "error": "第 2 行: 金额格式无效: \"-1\""
+  },
+  "too many decimals|0": {
+   "error": "第 2 行: 金额 0.0000000001 的小数位超过代币精度 0"
+  },
+  "too many decimals|9": {
+   "error": "第 2 行: 金额 0.0000000001 的小数位超过代币精度 9"
+  },
+  "thousands separator|0": {
+   "error": "第 2 行: 金额格式无效: \"1,000\""
+  },
+  "thousands separator|9": {
+   "error": "第 2 行: 金额格式无效: \"1,000\""
+  },
+  "u64 limit|0": {
+   "error": "第 2 行: 金额 18446744073.709551615 的小数位超过代币精度 0"
+  },
+  "u64 limit|9": {
+   "ok": [
+    {
+     "address": "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "amount": "18446744073709551615n"
+    }
+   ]
+  },
+  "over u64|0": {
+   "error": "第 2 行: 金额 18446744073.709551616 的小数位超过代币精度 0"
+  },
+  "over u64|9": {
+   "error": "第 2 行: 金额超过 Sui u64 上限: 18446744073.709551616"
+  },
+  "merged over u64|0": {
+   "error": "第 2 行: 金额 18446744073.709551615 的小数位超过代币精度 0"
+  },
+  "merged over u64|9": {
+   "error": "地址 0x0000000000000000000000000000000000000000000000000000000000000001 合并后的金额超过 Sui u64 上限"
+  },
+  "unclosed quote|0": {
+   "error": "Quote Not Closed: the parsing is finished with an opening quote at line 2"
+  },
+  "unclosed quote|9": {
+   "error": "Quote Not Closed: the parsing is finished with an opening quote at line 2"
+  },
+  "tab separated|0": {
+   "error": "CSV 表头必须包含 address,amount"
+  },
+  "tab separated|9": {
+   "error": "CSV 表头必须包含 address,amount"
+  },
+  "zero address|0": {
+   "error": "第 2 行 SUI 地址无效: 0x0"
+  },
+  "zero address|9": {
+   "error": "第 2 行 SUI 地址无效: 0x0"
+  }
+ },
+ "chunks": {
+  "0/1": {
+   "ok": []
+  },
+  "1/100": {
+   "ok": [
+    1
+   ]
+  },
+  "100/100": {
+   "ok": [
+    100
+   ]
+  },
+  "101/100": {
+   "ok": [
+    100,
+    1
+   ]
+  },
+  "201/100": {
+   "ok": [
+    100,
+    100,
+    1
+   ]
+  },
+  "7/3": {
+   "ok": [
+    3,
+    3,
+    1
+   ]
+  },
+  "3/0": {
+   "error": "batch-size 必须是正整数"
+  },
+  "3/1.5": {
+   "error": "batch-size 必须是正整数"
+  }
+ },
+ "plans": {
+  "basic": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "three batches": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "3fddd191a3bae91a3868c919ea5be2d01d854d450794c4784c2e998168f2b895",
+    "total": "201",
+    "batches": "cb2947142f9f7da6edb90b19dc5eb600708beedb3691cecd01a6985de9aa8894",
+    "status": "preview",
+    "sizes": [
+     201,
+     3
+    ]
+   }
+  },
+  "batch size 1": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 1,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "4415d320f259628a7cd3e4b429627149dae87aa7864ddfee839d420b7ce13cd4",
+    "status": "preview",
+    "sizes": [
+     3,
+     3
+    ]
+   }
+  },
+  "batch size 100": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "5cf33e9dfb692e9ac48b343677d2c64c1871c163b3c59f2685fdc8d756dc29d3",
+    "total": "100",
+    "batches": "ad5ee2caece4d640dd8e0074ca0d0ce50e1c2d0f253d56ecb8ee96639668acac",
+    "status": "preview",
+    "sizes": [
+     100,
+     1
+    ]
+   }
+  },
+  "batch size 0": {
+   "error": "每批数量必须是 1–100 的整数"
+  },
+  "batch size 101": {
+   "error": "每批数量必须是 1–100 的整数"
+  },
+  "batch size 1.5": {
+   "error": "每批数量必须是 1–100 的整数"
+  },
+  "interval 3600": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 3600
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "interval 0": {
+   "error": "批次间隔必须是 1–3600 的整数"
+  },
+  "interval 3601": {
+   "error": "批次间隔必须是 1–3600 的整数"
+  },
+  "decimals 18": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 18,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "decimals 19": {
+   "error": "精度必须是 0–18 的整数"
+  },
+  "decimals -1": {
+   "error": "精度必须是 0–18 的整数"
+  },
+  "decimals text": {
+   "error": "精度必须是 0–18 的整数"
+  },
+  "20000 recipients": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "593365713cd6048d9f82cb8e6d263ef5ea99a74ad9db6b431cc759d2029002f9",
+    "total": "20000",
+    "batches": "7ceeed6d5d59e2977f32891d99d5453985ba92e0f54189ad3992ac3a120670fd",
+    "status": "preview",
+    "sizes": [
+     20000,
+     200
+    ]
+   }
+  },
+  "20001 recipients": {
+   "error": "最多 20,000 个地址"
+  },
+  "batch over u64": {
+   "error": "批次总额超出 u64"
+  },
+  "over u64 in total, one per batch": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 1,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "2289464b724fe1d953eb074b23d95a20d7737eeab3a93f8e98c079b93005ff30",
+    "total": "36893488146",
+    "batches": "5ff32cdc54ef5e613d50267c3d172de481e3f25bd6141acc3b8303502b9b096b",
+    "status": "preview",
+    "sizes": [
+     2,
+     2
+    ]
+   }
+  },
+  "network unknown": {
+   "error": "请选择有效网络"
+  },
+  "network inherited name": {
+   "error": "请选择有效网络"
+  },
+  "rpc http": {
+   "error": "RPC 必须是 HTTPS URL，不能包含账号、查询参数或片段"
+  },
+  "rpc not a URL": {
+   "error": "请输入有效 RPC URL"
+  },
+  "rpc with credentials": {
+   "error": "RPC 必须是 HTTPS URL，不能包含账号、查询参数或片段"
+  },
+  "rpc with query": {
+   "error": "RPC 必须是 HTTPS URL，不能包含账号、查询参数或片段"
+  },
+  "rpc with fragment": {
+   "error": "RPC 必须是 HTTPS URL，不能包含账号、查询参数或片段"
+  },
+  "rpc normalised": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "package empty": {
+   "error": "Package ID 无效"
+  },
+  "package short": {
+   "error": "Package ID 无效"
+  },
+  "package text": {
+   "error": "Package ID 无效"
+  },
+  "coin type token": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb::test_coin::TEST_COIN",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "coin type generic": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa::lp::LP<0x2::sui::SUI, 0xbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb::test_coin::TEST_COIN>",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "coin type empty": {
+   "error": "Coin Type 无效"
+  },
+  "coin type two parts": {
+   "error": "Coin Type 无效"
+  },
+  "coin type spaces": {
+   "error": "Coin Type 无效"
+  },
+  "key empty": {
+   "error": "请输入发送钱包私钥"
+  },
+  "key invalid": {
+   "error": "私钥格式无效，请输入完整的 suiprivkey1… 格式私钥"
+  },
+  "key hex": {
+   "error": "私钥格式无效，请输入完整的 suiprivkey1… 格式私钥"
+  },
+  "key with spaces around": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x62af9003391ffdb39efefc22bf8301c3c7e8c2a1c83cfb9a64b20a8bf5e3e75b",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "secp256k1": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x26d7227eabb38e6f19b0e598b677d7755da3a28b53d689bdf66147e6196de6ba",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  },
+  "secp256r1": {
+   "ok": {
+    "kind": "airdrop",
+    "id": "",
+    "sender": "0x4269d6f2dfdcccbc21e724259fb81d8ffdd905d8ad4365cb7105b82bbe14d683",
+    "config": {
+     "network": "testnet",
+     "rpcUrl": "https://rpc.fixture.invalid/path",
+     "packageId": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+     "coinType": "0x2::sui::SUI",
+     "decimals": 9,
+     "batchSize": 100,
+     "batchIntervalSeconds": 1
+    },
+    "entries": "7b49d1367585eb635c81943912469621a46c6e17504e26e5be5832369cc015af",
+    "total": "3",
+    "batches": "e5a90523a9ef41bb3b78069c468f1fa86c4bf7e9204ad1e798e6186632a76314",
+    "status": "preview",
+    "sizes": [
+     3,
+     1
+    ]
+   }
+  }
+ },
+ "runs": {
+  "SUI, 201 recipients": {
+   "sent": [
+    {
+     "tx": "5abcd6ddffb30194bed4fcb89b4273bf062d5f77e5a90cb484bd310f30be3f72",
+     "signature": "6502fb8194dd30210ff81ef47012be220c7397631e56b90b2128ca679bd88e80",
+     "digest": "H1Tbh212eu5qR7orth7o7HRnp1TAZC4ghQDrQbaUwXvL",
+     "url": "https://rpc.fixture.invalid/path"
+    },
+    {
+     "tx": "9e3cee614b785b83f41643905dcd5964babda2bb0cc3776eb042043971452f98",
+     "signature": "c910e3b6bd7906c7ca5e9fd6b78d86cde936070ff6d006a079b2a3848cc081ad",
+     "digest": "3nsVR2KxgJXnUUhSnVr3wi4aeJzGnZH8ySJwi88Azhn2",
+     "url": "https://rpc.fixture.invalid/path"
+    },
+    {
+     "tx": "f9a23138f269aee6f216331187d0df3d524973b3e162429087fec8246953166d",
+     "signature": "7c1453428fd7c87334b8eb32a2c5cb64b3833c01971f933b3e934f413217e75e",
+     "digest": "84Q6KXusxY4kQkbjxiYvZagMYMwffj29UVZ3S7yj546U",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction ExecuteTransaction ExecuteTransaction GetBalance GetBalance GetBalance SimulateTransaction SimulateTransaction SimulateTransaction",
+   "waits": [
+    1000,
+    1000
+   ],
+   "writes": [
+    "running|pending pending pending||",
+    "running|preparing pending pending||",
+    "running|preparing* pending pending||",
+    "running|sending* pending pending||",
+    "running|success* pending pending||",
+    "running|success* waiting pending|timer|",
+    "running|success* preparing pending||",
+    "running|success* preparing* pending||",
+    "running|success* sending* pending||",
+    "running|success* success* pending||",
+    "running|success* success* waiting|timer|",
+    "running|success* success* preparing||",
+    "running|success* success* preparing*||",
+    "running|success* success* sending*||",
+    "running|success* success* success*||",
+    "success|success* success* success*||"
+   ],
+   "final": "0912592c6120d9cd86d3ad9e71a9cc950717f3270df8465f0d03dbeb291f9c60",
+   "status": "success",
+   "batches": [
+    "success",
+    "success",
+    "success"
+   ]
+  },
+  "SUI from address balance": {
+   "sent": [
+    {
+     "tx": "eae5b772b9671bad3b4253a17cf608dbd83e6e6b09c767b48ecac34bac2154e8",
+     "signature": "bbdf4aa1a9134d1d3aee3085ab6698197285d22dd78c48c50c16d1a6befd62f8",
+     "digest": "3BZy1GFHY4kEKXpRif8s9kgyjQAopmJkPDjKQiyHhTV7",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction GetBalance SimulateTransaction",
+   "waits": [],
+   "writes": [
+    "running|pending||",
+    "running|preparing||",
+    "running|preparing*||",
+    "running|sending*||",
+    "running|success*||",
+    "success|success*||"
+   ],
+   "final": "718fc1d2d8c65210ab4e64c6b6dc411a0dcb0a5d2e1c2293ec5b6adac441e29d",
+   "status": "success",
+   "batches": [
+    "success"
+   ]
+  },
+  "token, 2 coins merged": {
+   "sent": [
+    {
+     "tx": "c9ec22c1b708636d8ec0807bb06cad814a6613d0acc1a4bcece0021de41402a0",
+     "signature": "5150a3743f6553e6e91b6342baba86e8eece88faf495d045a288f51a9d492b0d",
+     "digest": "EBqGfRqdDt3aXRQZKcZp1q31gJvZM5pJQyfrw6w552EG",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction GetBalance ListOwnedObjects SimulateTransaction",
+   "waits": [],
+   "writes": [
+    "running|pending||",
+    "running|preparing||",
+    "running|preparing*||",
+    "running|sending*||",
+    "running|success*||",
+    "success|success*||"
+   ],
+   "final": "bfb1843fc8aaa4ef34c765307c37902a04756c15dab12d6194a084c1e1739c69",
+   "status": "success",
+   "batches": [
+    "success"
+   ]
+  },
+  "token, exact balance": {
+   "sent": [
+    {
+     "tx": "dbcd4e26c12d1154fdfac4382284b86a565d297c1bdc78beb8b66dde8c523656",
+     "signature": "67fae622ddaa4d5a3b16a62c03fb7e99132e9e539cd96c3c6d2cbbf6340f5675",
+     "digest": "FgMuhBUmX9BmAcLoJTcR79wZxYEhhrG2sfxJtwFdmsrH",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction GetBalance ListOwnedObjects SimulateTransaction",
+   "waits": [],
+   "writes": [
+    "running|pending||",
+    "running|preparing||",
+    "running|preparing*||",
+    "running|sending*||",
+    "running|success*||",
+    "success|success*||"
+   ],
+   "final": "9ca91fd25ddd9879dd7477439750e7ba4286d80d6a9eefd27609aee28c395227",
+   "status": "success",
+   "batches": [
+    "success"
+   ]
+  },
+  "secp256k1 sender": {
+   "sent": [
+    {
+     "tx": "9cf9d9080fd495af053b66aeb5da097e6a8566e8668351b2e68e228f9231eecf",
+     "signature": "73c8031ac9bd1ace49484ecbfb55543cd608e659a14eb8cd75beec9479ce982d",
+     "digest": "2Kn2JQEFf9xevKC97xpbq1YXTzaEgFmrvLyceGkKdJfQ",
+     "url": "https://rpc.fixture.invalid/path"
+    },
+    {
+     "tx": "b4082c4b731d805ca90a82c1ecc229a22e24c9f31950c5487ddeac05b4106368",
+     "signature": "e6a3ab4679f1a831972a77ed634bd798469ece42f6676bc460c0738182a5d60f",
+     "digest": "5QvzgCnueiowH6nL6WaT9sZN3EFFhmVFeCESSAhfRxhr",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction ExecuteTransaction GetBalance GetBalance SimulateTransaction SimulateTransaction",
+   "waits": [
+    1000
+   ],
+   "writes": [
+    "running|pending pending||",
+    "running|preparing pending||",
+    "running|preparing* pending||",
+    "running|sending* pending||",
+    "running|success* pending||",
+    "running|success* waiting|timer|",
+    "running|success* preparing||",
+    "running|success* preparing*||",
+    "running|success* sending*||",
+    "running|success* success*||",
+    "success|success* success*||"
+   ],
+   "final": "d475dd42fc54514bd8220cebb0416de9fc685ef8a28c27deb70bdc116ee8c61b",
+   "status": "success",
+   "batches": [
+    "success",
+    "success"
+   ]
+  },
+  "secp256r1 sender": {
+   "sent": [
+    {
+     "tx": "09c9cff0d530b6b522d265662d82bd031be778c99f08e0d275a5213b7f24bea4",
+     "signature": "bf2fb43270a2c8c3fe8e5d41c94368fd5d065d997f60b3d4b60efcd6e39754b4",
+     "digest": "6jLHwmhRVw4B23EdRW8H66V4b4rGeRB4ZwCKYJjCgSqx",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction GetBalance SimulateTransaction",
+   "waits": [],
+   "writes": [
+    "running|pending||",
+    "running|preparing||",
+    "running|preparing*||",
+    "running|sending*||",
+    "running|success*||",
+    "success|success*||"
+   ],
+   "final": "1a76a1b07f643224a5b2e82e805a6f2fb1a5823509dc61764b008780fcb5495a",
+   "status": "success",
+   "batches": [
+    "success"
+   ]
+  },
+  "second batch fails on chain": {
+   "sent": [
+    {
+     "tx": "d8854ef741bd4aa8b6a243cbbe25a108d55919ee100b9d278fb9339424cceab9",
+     "signature": "6fc1dc6a9ffac48f69e9455c90d678e7882ed81335dbb59dc27d971a56017066",
+     "digest": "5F1rPJmdihq9e4Ej29puhhZSRFtM7qRXN2jkK2WwfPZz",
+     "url": "https://rpc.fixture.invalid/path"
+    },
+    {
+     "tx": "3cbc04290ecf63a3a9d37c5209dab3ae0f2b467bfe939fb95188fd2bfcf15dba",
+     "signature": "ee875dd8b3ac5a178da8d7d9bec3f49813ebedc0f9e05a3c915f0e8e0bcdef9e",
+     "digest": "FxX1qQ9qque2b41Lc9kDe697EUpxZAt6anHDfTfFPJ7m",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction ExecuteTransaction GetBalance GetBalance SimulateTransaction SimulateTransaction",
+   "waits": [
+    1000
+   ],
+   "writes": [
+    "running|pending pending pending||",
+    "running|preparing pending pending||",
+    "running|preparing* pending pending||",
+    "running|sending* pending pending||",
+    "running|success* pending pending||",
+    "running|success* waiting pending|timer|",
+    "running|success* preparing pending||",
+    "running|success* preparing* pending||",
+    "running|success* sending* pending||",
+    "stopped|success* failed* pending||分发已停止。请核对已完成批次和交易摘要，勿重发完整名单"
+   ],
+   "final": "ca36be0f92fc9ed88550bbc3f88b0b8ccaf06510096c0006e73bc5a720922bd7",
+   "status": "stopped",
+   "batches": [
+    "success",
+    "failed",
+    "pending"
+   ]
+  },
+  "second batch times out": {
+   "sent": [
+    {
+     "tx": "d8854ef741bd4aa8b6a243cbbe25a108d55919ee100b9d278fb9339424cceab9",
+     "signature": "6fc1dc6a9ffac48f69e9455c90d678e7882ed81335dbb59dc27d971a56017066",
+     "digest": "5F1rPJmdihq9e4Ej29puhhZSRFtM7qRXN2jkK2WwfPZz",
+     "url": "https://rpc.fixture.invalid/path"
+    },
+    {
+     "tx": "3cbc04290ecf63a3a9d37c5209dab3ae0f2b467bfe939fb95188fd2bfcf15dba",
+     "signature": "ee875dd8b3ac5a178da8d7d9bec3f49813ebedc0f9e05a3c915f0e8e0bcdef9e",
+     "digest": "FxX1qQ9qque2b41Lc9kDe697EUpxZAt6anHDfTfFPJ7m",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction ExecuteTransaction GetBalance GetBalance SimulateTransaction SimulateTransaction",
+   "waits": [
+    1000
+   ],
+   "writes": [
+    "running|pending pending pending||",
+    "running|preparing pending pending||",
+    "running|preparing* pending pending||",
+    "running|sending* pending pending||",
+    "running|success* pending pending||",
+    "running|success* waiting pending|timer|",
+    "running|success* preparing pending||",
+    "running|success* preparing* pending||",
+    "running|success* sending* pending||",
+    "stopped|success* unknown* pending||分发已停止。请核对已完成批次和交易摘要，勿重发完整名单"
+   ],
+   "final": "4332caffe6c99072ddd5087e27a2c24cfa055325031f3c2d210c2ba11d1874c3",
+   "status": "stopped",
+   "batches": [
+    "success",
+    "unknown",
+    "pending"
+   ]
+  },
+  "connection lost on the first batch": {
+   "sent": [
+    {
+     "tx": "d8854ef741bd4aa8b6a243cbbe25a108d55919ee100b9d278fb9339424cceab9",
+     "signature": "6fc1dc6a9ffac48f69e9455c90d678e7882ed81335dbb59dc27d971a56017066",
+     "digest": "5F1rPJmdihq9e4Ej29puhhZSRFtM7qRXN2jkK2WwfPZz",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction GetBalance SimulateTransaction",
+   "waits": [],
+   "writes": [
+    "running|pending pending pending||",
+    "running|preparing pending pending||",
+    "running|preparing* pending pending||",
+    "running|sending* pending pending||",
+    "stopped|unknown* pending pending||分发已停止。请核对已完成批次和交易摘要，勿重发完整名单"
+   ],
+   "final": "976d599bdfa599f40e376c390ccd6553f958404ddb96a830e6b048d7672972d3",
+   "status": "stopped",
+   "batches": [
+    "unknown",
+    "pending",
+    "pending"
+   ]
+  },
+  "second batch cannot be built": {
+   "sent": [
+    {
+     "tx": "d8854ef741bd4aa8b6a243cbbe25a108d55919ee100b9d278fb9339424cceab9",
+     "signature": "6fc1dc6a9ffac48f69e9455c90d678e7882ed81335dbb59dc27d971a56017066",
+     "digest": "5F1rPJmdihq9e4Ej29puhhZSRFtM7qRXN2jkK2WwfPZz",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction GetBalance GetBalance SimulateTransaction SimulateTransaction",
+   "waits": [
+    1000
+   ],
+   "writes": [
+    "running|pending pending pending||",
+    "running|preparing pending pending||",
+    "running|preparing* pending pending||",
+    "running|sending* pending pending||",
+    "running|success* pending pending||",
+    "running|success* waiting pending|timer|",
+    "running|success* preparing pending||",
+    "stopped|success* preparing pending||分发已停止。请核对已完成批次和交易摘要，勿重发完整名单"
+   ],
+   "final": "505d8b8ec542cd8373712a1ba8c19e69778aa1961f426427b8ba199f06a4c8ed",
+   "status": "stopped",
+   "batches": [
+    "success",
+    "preparing",
+    "pending"
+   ]
+  },
+  "node unreachable while building": {
+   "sent": [],
+   "calls": "GetBalance SimulateTransaction",
+   "waits": [],
+   "writes": [
+    "running|pending||",
+    "running|preparing||",
+    "stopped|preparing||分发已停止。请核对已完成批次和交易摘要，勿重发完整名单"
+   ],
+   "final": "a6d0a384ef9958c8d613909abe55385f9546901197e9601b723753fd067a3993",
+   "status": "stopped",
+   "batches": [
+    "preparing"
+   ]
+  },
+  "not enough token balance": {
+   "sent": [],
+   "calls": "GetBalance ListOwnedObjects",
+   "waits": [],
+   "writes": [
+    "running|pending||",
+    "running|preparing||",
+    "stopped|preparing||分发已停止。请核对已完成批次和交易摘要，勿重发完整名单"
+   ],
+   "final": "56dda3a282d451d511992b39c635a35941739916724dc246298fb0b6e504f5bd",
+   "status": "stopped",
+   "batches": [
+    "preparing"
+   ]
+  },
+  "interval 3600": {
+   "sent": [
+    {
+     "tx": "e36ee8a21fc54f53787e3feacd85472ff32080ce6b53a759b1a6ddfc9685f36c",
+     "signature": "e6183b222f4405ecdc4c522f195aaafeeeeb0c82aa8dbbf731b727c5c9c8f3bc",
+     "digest": "GRuSeRLYU4P6QPrQgX4jT36Epfig7QuBDTgffSeYeVPj",
+     "url": "https://rpc.fixture.invalid/path"
+    },
+    {
+     "tx": "3282d67bc7aa909b2601c61b6f45d550536890eed143700d554961defdedc6a5",
+     "signature": "9286ec45378657500bb2985d769182fc723eb6ddf63d5474719fa563dc4c0e89",
+     "digest": "4uwezQTamwZof5x6huuUaC5sYqYhvwsu8KBPTDguvCjL",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction ExecuteTransaction GetBalance GetBalance SimulateTransaction SimulateTransaction",
+   "waits": [
+    3600000
+   ],
+   "writes": [
+    "running|pending pending||",
+    "running|preparing pending||",
+    "running|preparing* pending||",
+    "running|sending* pending||",
+    "running|success* pending||",
+    "running|success* waiting|timer|",
+    "running|success* preparing||",
+    "running|success* preparing*||",
+    "running|success* sending*||",
+    "running|success* success*||",
+    "success|success* success*||"
+   ],
+   "final": "08b7d51c210d998dd747363e65bab8ef7b1af6d2912b7359b46653466e3ece17",
+   "status": "success",
+   "batches": [
+    "success",
+    "success"
+   ]
+  }
+ }
+}

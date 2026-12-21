@@ -473,11 +473,15 @@ async function files(dir) {
 }
 {
   const FORBIDDEN = /OK-ACCESS|okx\.com|okxDexAPI|crypto-js|HmacSHA256|passphrase|secretKey|aggregator\/swap/i
+  const FORBIDDEN_IN_SUI = new RegExp(FORBIDDEN.source.replace('|passphrase|secretKey', ''), 'i')
   for (const [name, dir] of [['build', DIST], ['src', join(process.cwd(), 'src')]]) {
     const list = await files(dir)
     const bad = []
     for (const f of list) {
-      const m = FORBIDDEN.exec(await readFile(f, 'utf8'))
+      const code = await readFile(f, 'utf8')
+      // `secretKey` and `passphrase` (BIP-39) are also words of the Sui SDK (NV-250). Only the files that handle
+      // suiprivkey keys are excused from those two words; the OKX hosts, headers and signing terms still apply.
+      const m = (code.includes('suiprivkey') ? FORBIDDEN_IN_SUI : FORBIDDEN).exec(code)
       if (m) bad.push(`${f.slice(dir.length)}: ${m[0]}`)
     }
     record(`T1 ${name}: no OKX credential, signing or client code (${list.length} files)`, list.length > 5 && bad.length === 0, bad)
