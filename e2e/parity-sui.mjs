@@ -63,12 +63,13 @@ const skipWaits = (fn, ms, ...a) => {
 }
 
 // ---- modules --------------------------------------------------------------------------------------
-const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
+// watch: null — on Linux Vite's file watcher sets its own 1 s timers, which would be recorded as batch intervals.
+const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
 const [csv, units, planMod, run, wallet] = await Promise.all(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts'].map((p) => vite.ssrLoadModule(`/src/lib/sui/${p}`)))
 
 let source = null
 if (SRC) {
-  const vs = await createServer({ configFile: false, root: SRC, server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
+  const vs = await createServer({ configFile: false, root: SRC, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
   const [c, engine] = await Promise.all(['/src/csv.ts', '/src/engine.ts'].map((p) => vs.ssrLoadModule(p)))
   source = { parse: c.parseAirdropCsv, chunk: c.chunkEntries, parseUnits: c.parseUnits, formatUnits: c.formatUnits, api: engine.api, close: () => vs.close() }
 }
