@@ -32,6 +32,11 @@ export default function Home() {
           <span className={styles.toolDesc}>选择一对代币，用一组钱包批量兑换。可走 PancakeSwap；OKX 聚合器尚未接通。</span>
           <span className={styles.toolGo}>打开 →</span>
         </Link>
+        <Link to="/sui/disperse" className={styles.toolCard} data-testid="tool-sui-disperse">
+          <span className={styles.toolName}>Sui 批量分发</span>
+          <span className={styles.toolDesc}>导入 CSV 名单，按批次把 SUI 或任意 Sui 代币发给多个地址。上一批成功后才发下一批。</span>
+          <span className={styles.toolGo}>打开 →</span>
+        </Link>
       </div>
     </section>
   )

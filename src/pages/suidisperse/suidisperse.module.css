@@ -1,0 +1,143 @@
+/* Sui 批量分发 (NV-250): additions to components/tool.module.css. */
+
+.quad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 16px;
+}
+
+.drop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius, 6px);
+  background: var(--surface-2);
+  font-size: var(--fs-13, 13px);
+  cursor: pointer;
+}
+
+.drop[data-over] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.drop:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.drop input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+fieldset:disabled .drop {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+fieldset:disabled .drop input {
+  opacity: 0;
+}
+
+.fileName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.total {
+  font-family: var(--num);
+  font-size: var(--fs-24, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+.recordHead {
+  flex-wrap: wrap;
+}
+
+.bar {
+  height: 6px;
+  margin: 10px 0;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0;
+  font-size: var(--fs-13, 13px);
+  color: var(--text-2);
+}
+
+.gap {
+  margin: 12px 0;
+}
+
+.details {
+  margin-top: 12px;
+  font-size: var(--fs-13, 13px);
+}
+
+.details summary {
+  margin-bottom: 8px;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.table th {
+  white-space: nowrap;
+}
+
+.digest {
+  display: inline-block;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.link {
+  color: var(--accent);
+}
+
+.confirm dd {
+  max-width: 340px;
+}
+
+.warn {
+  margin-top: 12px;
+}
+
+/* Keeps the record clear of the sticky top bar when it is scrolled into view. */
+.record {
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+
+.wide {
+  grid-column: span 2;
+}

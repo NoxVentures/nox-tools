@@ -13,6 +13,8 @@ const DispersePage = lazy(() => import('./pages/disperse/DispersePage'))
 // viem signing + DEX logic live only in the batch trade chunk.
 const BatchTradePage = lazy(() => import('./pages/batchtrade/BatchTradePage'))
 const CtSwapPage = lazy(() => import('./pages/ctswap/CtSwapPage'))
+// The Sui SDK lives only in the Sui chunks.
+const SuiDispersePage = lazy(() => import('./pages/suidisperse/SuiDispersePage'))
 
 function Desktop() {
   return (
@@ -49,6 +51,14 @@ function Desktop() {
             element={
               <Suspense fallback={<p role="status">加载中…</p>}>
                 <CtSwapPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/sui/disperse"
+            element={
+              <Suspense fallback={<p role="status">加载中…</p>}>
+                <SuiDispersePage />
               </Suspense>
             }
           />
