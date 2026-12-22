@@ -14,6 +14,9 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.108.6
         version: 5.108.6(@types/react@19.3.3)(react@18.3.1)
+      '@zktx.io/sui-move-builder':
+        specifier: 0.5.1
+        version: 0.5.1
       csv-parse:
         specifier: 6.1.0
         version: 6.1.0
@@ -1522,6 +1525,9 @@ packages:
 
   '@walletconnect/window-metadata@1.0.1':
     resolution: {integrity: sha512-9koTqyGrM2cqFRW517BPY/iEtUDx2r1+Pwwu5m7sJ7ka79wi3EyqhqcICk/yDmv6jAS1rjKgTKXlEhanYjijcA==}
+
+  '@zktx.io/sui-move-builder@0.5.1':
+    resolution: {integrity: sha512-GUaeAREsa2YOVO9oK8xv3CNtaODBWgpjl4Xc8/YNc4KK1HC8kwl1jwT8ZqJ8Er9iWKojIvSYWwEFTyGMpI8SNQ==}
 
   abitype@1.0.8:
     resolution: {integrity: sha512-ZeiI6h3GnW06uYDLx0etQtX/p8E24UaHHBj57RSjK7YBFe7iuVn07EDpOeP451D06sF27VOz9JJPlIKJmXgkEg==}
@@ -5509,6 +5515,8 @@ snapshots:
     dependencies:
       '@walletconnect/window-getters': 1.0.1
       tslib: 1.14.1
+
+  '@zktx.io/sui-move-builder@0.5.1': {}
 
   abitype@1.0.8(typescript@5.8.3)(zod@4.6.7):
     optionalDependencies:

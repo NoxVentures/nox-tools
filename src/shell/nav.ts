@@ -6,4 +6,5 @@ export const NAV_ITEMS = [
   { to: '/batchtrade', label: '批量交易' },
   { to: '/ctswap', label: 'CT Swap' },
   { to: '/sui/disperse', label: 'Sui 分发' },
+  { to: '/sui/coin', label: 'Sui 发币' },
 ] as const

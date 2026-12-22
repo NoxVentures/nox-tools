@@ -13,9 +13,6 @@ export const MAX_CSV_BYTES = 2_000_000
 
 export const SAMPLE_CSV = `address,amount\n0x${'1'.repeat(64)},0.01\n0x${'2'.repeat(64)},0.02\n`
 
-/** The source reads the list through FormData, which turns every line ending into CRLF. */
-export const formText = (text: string) => text.replace(/\r\n?|\n/g, '\r\n')
-
 export function parseDisperseCsv(content: string, decimals: number): DisperseEntry[] {
   const rows = parse(content.replace(/^\uFEFF/, ''), {
     columns: (headers: string[]) => headers.map((header) => header.trim().toLowerCase()),

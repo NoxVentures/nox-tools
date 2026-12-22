@@ -22,12 +22,12 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: Lint
         run: pnpm run lint
-      - name: Parity with Robots wallet + disperse + batch trade + CT Swap and with the source Sui disperse logic
+      - name: Parity with Robots wallet + disperse + batch trade + CT Swap and with the source Sui disperse and coin logic
         if: ${{ !cancelled() && success() }}
         run: pnpm run test:parity
       - name: Build
         if: ${{ !cancelled() && success() }}
         run: pnpm run build
-      - name: E2E smoke + wallet + disperse + batch trade + CT Swap + Sui disperse regression
+      - name: E2E smoke + wallet + disperse + batch trade + CT Swap + Sui disperse + Sui coin regression
         if: ${{ !cancelled() && success() }}
         run: pnpm exec playwright install --with-deps chromium && pnpm run test:e2e

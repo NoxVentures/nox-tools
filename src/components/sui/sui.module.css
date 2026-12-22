@@ -51,3 +51,29 @@
   font-size: var(--fs-12, 12px);
   overflow-wrap: anywhere;
 }
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+.link {
+  color: var(--accent);
+}
+
+.confirm dd {
+  max-width: 340px;
+}
+
+.warn {
+  margin-top: 12px;
+}
+
+/* Keeps the record clear of the sticky top bar when it is scrolled into view. */
+.record {
+  scroll-margin-top: calc(var(--topbar-h) + 12px);
+}
+
+.wide {
+  grid-column: span 2;
+}
