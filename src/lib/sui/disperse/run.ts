@@ -16,6 +16,7 @@ function isDisperseRecord(value: unknown): value is DisperseRecord {
 
 export const disperseRecords = createRecordStore<DisperseRecord>({
   key: DISPERSE_RECORD_KEY,
+  tool: 'disperse',
   isRecord: isDisperseRecord,
   isRunning: (r) => r.status === 'running',
   interrupted: (r) => ({
@@ -110,7 +111,7 @@ export function startDisperse(plan: PreparedPlan, privateKey: string): Promise<v
     if (plan.record.status !== 'preview') throw new Error('计划已执行或失效')
     const signer = resolveSigner(privateKey)
     assertSender(signer, plan.record.sender)
-    withSendLock(async () => {
+    withSendLock('disperse', async () => {
       await assertNodeNetwork(plan.record.config)
       plan.record.status = 'running'
       try {

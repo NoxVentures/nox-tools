@@ -37,6 +37,11 @@ export default function Home() {
           <span className={styles.toolDesc}>导入 CSV 名单，按批次把 SUI 或任意 Sui 代币发给多个地址。上一批成功后才发下一批。</span>
           <span className={styles.toolGo}>打开 →</span>
         </Link>
+        <Link to="/sui/coin" className={styles.toolCard} data-testid="tool-sui-coin">
+          <span className={styles.toolName}>Sui 一键发币</span>
+          <span className={styles.toolDesc}>填写代币信息，在浏览器内编译合约并发布到 Sui，初始供应量和管理权限归发行账户。</span>
+          <span className={styles.toolGo}>打开 →</span>
+        </Link>
       </div>
     </section>
   )

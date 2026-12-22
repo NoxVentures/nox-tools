@@ -12,3 +12,6 @@ export function integer(value: unknown, min: number, max: number, field: string,
   if (!Number.isInteger(n) || n < min || n > max) throw new InputError(field, `${label}必须是 ${min}–${max} 的整数`)
   return n
 }
+
+/** The source tool reads text areas through FormData, which turns every line ending into CRLF. */
+export const formText = (text: string) => text.replace(/\r\n?|\n/g, '\r\n')

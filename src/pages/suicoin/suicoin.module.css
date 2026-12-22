@@ -1,0 +1,89 @@
+/* Sui 一键发币 (NV-251): additions to components/tool.module.css and components/sui/sui.module.css. */
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius, 6px);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.choice:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.choice input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  cursor: inherit;
+}
+
+.choice input:focus-visible {
+  outline: none;
+}
+
+fieldset:disabled .choice {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The card is faded as a whole. */
+fieldset:disabled .choice input {
+  opacity: 1;
+}
+
+.choiceTitle {
+  display: block;
+  font-size: var(--fs-13, 13px);
+  font-weight: 600;
+}
+
+.description {
+  min-height: 84px;
+}
+
+.type {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-2);
+}
+
+.supply {
+  font-family: var(--num);
+  font-size: var(--fs-24, 24px);
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.text {
+  white-space: pre-wrap;
+}
+
+.next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+
+.next a {
+  text-decoration: none;
+}

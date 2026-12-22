@@ -48,9 +48,33 @@ const reply = (Type, message) => ({
 })
 const refuse = (code, message) => ({ status: 200, headers: { 'content-type': 'application/grpc-web+proto', 'grpc-status': String(code), 'grpc-message': encodeURIComponent(message) }, body: Buffer.alloc(0) })
 
+export const PUBLISHED = { package: addr(0x9ac), treasury: addr(0x72ea), metadata: addr(0x3e7a), upgrade: addr(0x0b6), coins: addr(0xc01) }
+/** Objects a coin publication creates; [] for any other transaction. */
+function published(bytes, outcome) {
+  const { commands } = Transaction.from(bytes).getData()
+  const publish = commands.find((c) => c.Publish)
+  if (!publish || outcome === 'no-package') return []
+  const type = `${PUBLISHED.package}::${moduleName(publish.Publish.modules[0])}`
+  const state = G.ChangedObject_OutputObjectState
+  const created = (objectId, objectType, outputState = state.OBJECT_WRITE) => ({ objectId, objectType, outputState, idOperation: G.ChangedObject_IdOperation.CREATED, outputVersion: 8n, outputDigest: digestOf(5) })
+  return [
+    created(PUBLISHED.coins, `${long('0x2::coin::Coin')}<${type}>`),
+    created(PUBLISHED.treasury, `${long('0x2::coin::TreasuryCap')}<${type}>`),
+    created(PUBLISHED.metadata, `${long('0x2::coin::CoinMetadata')}<${type}>`),
+    created(PUBLISHED.upgrade, long('0x2::package::UpgradeCap')),
+    created(PUBLISHED.package, 'package', state.PACKAGE_WRITE),
+  ]
+}
+/** module::TYPE of a compiled coin: the type is an upper-case identifier in the module's identifier table. */
+function moduleName(module) {
+  const text = Buffer.from(module, 'base64').toString('latin1')
+  const upper = [...text.matchAll(/[A-Z][A-Z0-9_]*/g)].map((m) => m[0]).find((u) => text.includes(u.toLowerCase()))
+  return `${upper?.toLowerCase()}::${upper}`
+}
+
 /**
  * options.execute(i): outcome of the i-th executed transaction (0-based):
- *   'ok' | 'failed' (on-chain failure) | 'timeout' (DEADLINE_EXCEEDED) | 'drop' (connection lost) | 'hang' (never answers)
+ *   'ok' | 'failed' (on-chain failure) | 'no-package' (published, but the node lists no objects) | 'timeout' (DEADLINE_EXCEEDED) | 'drop' (connection lost) | 'hang' (never answers)
  * options.simulate(i): 'ok' | 'failed' | 'drop'
  * options.chain: the network the node belongs to (key of CHAIN), or 'none' (no identifier) | 'drop' | 'refused' | 'hang'
  * options.addressBalance: SUI held as address balance; options.coins: number of token coin objects
@@ -114,7 +138,7 @@ export function createNode({ execute = () => 'ok', simulate = () => 'ok', chain 
         return reply(G.ExecuteTransactionResponse, {
           transaction: {
             digest,
-            effects: { epoch: 100n, transactionDigest: digest, status: outcome === 'failed' ? { success: false, error: { description: 'MoveAbort' } } : { success: true }, gasUsed: { computationCost: 1n, storageCost: 1n, storageRebate: 0n, nonRefundableStorageFee: 0n } },
+            effects: { changedObjects: outcome === 'failed' ? [] : published(bytes, outcome), epoch: 100n, transactionDigest: digest, status: outcome === 'failed' ? { success: false, error: { description: 'MoveAbort' } } : { success: true }, gasUsed: { computationCost: 1n, storageCost: 1n, storageRebate: 0n, nonRefundableStorageFee: 0n } },
           },
         })
       }
@@ -149,5 +173,22 @@ export async function describe({ bytes, signature }) {
     recipients: bcs.vector(bcs.Address).parse(pure(call.arguments[1])),
     amounts: bcs.vector(bcs.u64()).parse(pure(call.arguments[2])),
     split: split ? bcs.u64().parse(pure(split.amounts[0])) : null,
+  }
+}
+
+/** What an executed publication does, read back from its bytes. */
+export async function describePublish({ bytes, signature }) {
+  const data = Transaction.from(bytes).getData()
+  const signer = await verifyTransactionSignature(bytes, signature)
+  const { modules, dependencies } = data.commands[0].Publish
+  const transfer = data.commands[1].TransferObjects
+  const to = data.inputs[transfer.address.Input].Pure.bytes
+  return {
+    sender: data.sender,
+    signedBySender: signer.toSuiAddress() === data.sender,
+    commands: data.commands.map((c) => c.$kind).join(),
+    modules,
+    dependencies,
+    upgradeCapTo: bcs.Address.parse(Buffer.from(to, 'base64')),
   }
 }

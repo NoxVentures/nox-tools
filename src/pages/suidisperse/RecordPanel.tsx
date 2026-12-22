@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import ui from '../../components/ui.module.css'
 import tool from '../../components/tool.module.css'
+import sui from '../../components/sui/sui.module.css'
 import styles from './suidisperse.module.css'
 import { suiTxUrl } from '../../lib/sui/network'
 import type { RecordView } from '../../lib/sui/recordStore'
@@ -71,11 +72,11 @@ export default function RecordPanel({ record, place }: { record: DisperseRecord;
       </p>
 
       <dl className={`${tool.facts} ${styles.gap}`}>
-        <div className={styles.wide}>
+        <div className={sui.wide}>
           <dt>发送账户</dt>
           <dd className={tool.mono}>{record.sender}</dd>
         </div>
-        <div className={styles.wide}>
+        <div className={sui.wide}>
           <dt>代币</dt>
           <dd className={tool.mono}>{record.config.coinType}</dd>
         </div>
@@ -111,7 +112,7 @@ export default function RecordPanel({ record, place }: { record: DisperseRecord;
                 <td className={TONE[b.status]}>{batchLabel(b, record.status)}</td>
                 <td>
                   {b.digest ? (
-                    <a className={styles.link} href={suiTxUrl(record.config.network, b.digest)} target="_blank" rel="noopener noreferrer" title={b.digest}>
+                    <a className={sui.link} href={suiTxUrl(record.config.network, b.digest)} target="_blank" rel="noopener noreferrer" title={b.digest}>
                       <span className={`${tool.mono} ${styles.digest}`}>{b.digest}</span> ↗
                     </a>
                   ) : (

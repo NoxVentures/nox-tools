@@ -9,12 +9,13 @@
     "build": "tsc -b && vite build",
     "lint": "eslint . --ignore-pattern \"src/vendor/**\"",
     "preview": "vite preview",
-    "test:e2e": "node e2e/smoke.mjs && node e2e/wallets.mjs && node e2e/disperse.mjs && node e2e/batchtrade.mjs && node e2e/ctswap.mjs && node e2e/sui-disperse.mjs",
-    "test:parity": "node e2e/parity.mjs && node e2e/parity-disperse.mjs && node e2e/parity-batchtrade.mjs && node e2e/parity-ctswap.mjs && node e2e/parity-sui.mjs"
+    "test:e2e": "node e2e/smoke.mjs && node e2e/wallets.mjs && node e2e/disperse.mjs && node e2e/batchtrade.mjs && node e2e/ctswap.mjs && node e2e/sui-disperse.mjs && node e2e/sui-coin.mjs",
+    "test:parity": "node e2e/parity.mjs && node e2e/parity-disperse.mjs && node e2e/parity-batchtrade.mjs && node e2e/parity-ctswap.mjs && node e2e/parity-sui.mjs && node e2e/parity-sui-coin.mjs"
   },
   "dependencies": {
     "@mysten/sui": "2.26.1",
     "@tanstack/react-query": "^5.108.6",
+    "@zktx.io/sui-move-builder": "0.5.1",
     "csv-parse": "6.1.0",
     "ethers": "^6.17.0",
     "react": "18.3.1",

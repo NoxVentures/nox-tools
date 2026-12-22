@@ -1,4 +1,4 @@
-import { isSending, sendLockHeld } from './sendLock'
+import { isSending, sendLockHeld, type SuiTool } from './sendLock'
 
 export const INTERRUPTED_TEXT = '页面曾关闭或刷新，请先根据交易摘要核对链上状态，不要重复提交'
 
@@ -12,6 +12,7 @@ export interface RecordView<T> {
 interface Options<T> {
   /** nox-tools.* storage key; one latest record per tool. */
   key: string
+  tool: SuiTool
   isRecord: (value: unknown) => value is T
   isRunning: (record: T) => boolean
   /** Turns a record whose page is gone into its "needs verification" form. */
@@ -22,7 +23,7 @@ interface Options<T> {
  * The latest public record of a Sui tool: what was planned, the batch / transaction states and digests.
  * Records never contain a private key; callers build them from the sender address only.
  */
-export function createRecordStore<T>({ key, isRecord, isRunning, interrupted }: Options<T>) {
+export function createRecordStore<T>({ key, tool, isRecord, isRunning, interrupted }: Options<T>) {
   let view: RecordView<T> = { record: null, place: 'saved' }
   const listeners = new Set<() => void>()
   let poll = 0
@@ -43,11 +44,11 @@ export function createRecordStore<T>({ key, isRecord, isRunning, interrupted }: 
 
   const refresh = async () => {
     window.clearTimeout(poll)
-    if (isSending()) return
+    if (isSending(tool)) return
     const saved = read()
     const running = !!saved && isRunning(saved)
-    const held = running && (await sendLockHeld())
-    if (isSending()) return
+    const held = running && (await sendLockHeld(tool))
+    if (isSending(tool)) return
     set(saved && running && !held ? interrupted(saved) : saved, held ? 'elsewhere' : 'saved')
     // The other tab may close without writing again; its lock is then released.
     if (held && listeners.size > 0) poll = window.setTimeout(() => void refresh(), 2000)

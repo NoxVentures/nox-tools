@@ -1,4 +1,4 @@
-/* global clearTimeout, setInterval, clearInterval */
+/* global setInterval, clearInterval */
 // NV-250 T1: the Sui disperse modules give the same results as the source tool
 // (CartelAI/adapt-sui-service source/sui-drop-static @ 0b2f673): CSV, amounts, batches, plans, signed transaction bytes,
 // stop rules and stored records. Then the source's own scenarios (test/static.test.mjs) and the task lock rules.
@@ -8,10 +8,9 @@
 // With SUI_SRC but without WRITE_GOLDEN the source runs live and the golden file is checked against it too.
 // Every transaction goes to the in-memory node in sui-node.mjs. Keys are derived there and never funded.
 import { readFile, writeFile } from 'node:fs/promises'
-import { createHash } from 'node:crypto'
 import { resolve } from 'node:path'
-import { createServer } from 'vite'
 import { recorder } from './lib.mjs'
+import { attempt, env, hash, inNode, loader, reset, sleep, until } from './sui-env.mjs'
 import { PACKAGE_ID, SUI, TOKEN, addr, createNode, describe, listCsv, testKey } from './sui-node.mjs'
 
 const GOLDEN = new URL('./sui-golden.json', import.meta.url)
@@ -19,71 +18,20 @@ const SRC = process.env.SUI_SRC ? resolve(process.env.SUI_SRC) : ''
 const { record, finish } = recorder()
 const KEY = 'nox-tools.sui_disperse_record'
 
-// ---- browser stand-ins ----------------------------------------------------------------------------
-const real = { setTimeout: globalThis.setTimeout, fetch: globalThis.fetch }
-const env = { storage: new Map(), writes: [], waits: [], failSave: null, lockHeld: false, listeners: new Map() }
-const localStorage = {
-  getItem: (k) => env.storage.get(k) ?? null,
-  setItem: (k, v) => {
-    env.writes.push([k, v])
-    if (env.failSave?.(v)) throw new Error('QuotaExceededError')
-    env.storage.set(k, v)
-  },
-}
-globalThis.window = {
-  localStorage,
-  addEventListener: (t, f) => env.listeners.set(t, f),
-  removeEventListener: (t) => env.listeners.delete(t),
-  setTimeout: (...a) => globalThis.setTimeout(...a),
-  clearTimeout: (t) => clearTimeout(t),
-}
-Object.defineProperty(globalThis, 'localStorage', { value: localStorage, configurable: true })
-let mine = false
-const locks = {
-  request: async (_name, _options, fn) => {
-    if (env.lockHeld || mine) return fn(null)
-    mine = true
-    try {
-      return await fn({})
-    } finally {
-      mine = false
-    }
-  },
-  query: async () => ({ held: env.lockHeld ? [{ name: 'nox-tools.sui-send' }] : [] }),
-}
-Object.defineProperty(globalThis, 'navigator', { value: { locks }, configurable: true })
-const reset = () => Object.assign(env, { storage: new Map(), writes: [], waits: [], failSave: null, lockHeld: false })
-// Batch intervals (whole seconds) are recorded and skipped, only while a plan runs.
-const skipWaits = (fn, ms, ...a) => {
-  if (ms >= 1000 && ms % 1000 === 0 && ms <= 3600_000) {
-    env.waits.push(ms)
-    return real.setTimeout(fn, 0, ...a)
-  }
-  return real.setTimeout(fn, ms, ...a)
-}
-
 // ---- modules --------------------------------------------------------------------------------------
-// watch: null — on Linux Vite's file watcher sets its own 1 s timers, which would be recorded as batch intervals.
-const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
-const [csv, units, planMod, run, wallet, chain] = await Promise.all(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts', 'chain.ts'].map((p) => vite.ssrLoadModule(`/src/lib/sui/${p}`)))
+const app = await loader()
+const [csv, units, planMod, run, wallet, chain, input] = await app.load(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts', 'chain.ts', 'input.ts'].map((p) => `/src/lib/sui/${p}`))
 
 let source = null
 if (SRC) {
-  const vs = await createServer({ configFile: false, root: SRC, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
-  const [c, engine] = await Promise.all(['/src/csv.ts', '/src/engine.ts'].map((p) => vs.ssrLoadModule(p)))
-  source = { parse: c.parseAirdropCsv, chunk: c.chunkEntries, parseUnits: c.parseUnits, formatUnits: c.formatUnits, api: engine.api, close: () => vs.close() }
+  const vs = await loader(SRC)
+  const [c, engine] = await vs.load(['/src/csv.ts', '/src/engine.ts'])
+  source = { parse: c.parseAirdropCsv, chunk: c.chunkEntries, parseUnits: c.parseUnits, formatUnits: c.formatUnits, api: engine.api, close: vs.close }
 }
 
 // ---- cases ----------------------------------------------------------------------------------------
 const K = { ed: testKey(7), k1: testKey(8, 'Secp256k1'), r1: testKey(9, 'Secp256r1') }
 const U64 = '18446744073709551615'
-const attempt = (fn) => {
-  try {
-    return { ok: JSON.parse(JSON.stringify(fn(), (_, v) => (typeof v === 'bigint' ? `${v}n` : v))) }
-  } catch (e) {
-    return { error: e.message }
-  }
-}
 const amounts = ['0', '1', '01', '1.', '.5', '1.5', ' 2 ', '-1', '+1', '1e3', '1,5', '', ' ', 'abc', '0.0', '0.000000001', '0.0000000001', '1.100', U64, '18446744073709551616', '18446744073.709551615', '18446744073.709551616', '１', '0x10', '1_000', 'NaN']
 const decimalsList = [0, 1, 6, 9, 18, 19, -1, 1.5]
 const csvCases = {
@@ -180,7 +128,6 @@ const runCases = {
 }
 
 // ---- runners --------------------------------------------------------------------------------------
-const hash = (x) => createHash('sha256').update(typeof x === 'string' ? x : JSON.stringify(x)).digest('hex')
 const strip = (p) => p && { ...p, id: '' }
 /** Stored writes in order, without ids and clock values; long lists are hashed. */
 const trail = (raw) =>
@@ -188,19 +135,6 @@ const trail = (raw) =>
     const r = JSON.parse(v)
     return [r.status, r.batches.map((b) => `${b.status}${b.digest ? '*' : ''}`).join(' '), r.nextBatchAt ? 'timer' : '', r.error ?? ''].join('|')
   })
-const inNode = async (node, fn) => {
-  globalThis.fetch = node.fetch
-  globalThis.setTimeout = skipWaits
-  try {
-    return await fn()
-  } finally {
-    globalThis.fetch = real.fetch
-    globalThis.setTimeout = real.setTimeout
-  }
-}
-const until = async (ok) => {
-  for (let i = 0; i < 3000 && !(await ok()); i++) await new Promise((r) => real.setTimeout(r, 2))
-}
 const outcome = (node, final) => ({
   sent: node.executed.map((e) => ({ tx: hash(Buffer.from(e.bytes).toString('hex')), signature: hash(e.signature), digest: e.digest, url: e.baseUrl })),
   calls: node.calls.slice().sort().join(' '),
@@ -232,7 +166,7 @@ async function runSource({ form, node: options }) {
   await inNode(node, async () => {
     await source.api('/api/execute', { id: p.id, privateKey: d.privateKey })
     await until(async () => (await source.api('/api/plans/' + p.id)).status !== 'running')
-    await new Promise((r) => real.setTimeout(r, 5))
+    await sleep(5)
   })
   return outcome(node, JSON.parse(env.storage.get('sui-drop-public-records-v1')))
 }
@@ -312,7 +246,7 @@ const EXPECT = {
     txs.map((t) => t.recipients.length).join() === '100,100,1' && all.every((a, i) => a === addr(i + 1)) && txs.every((t) => t.target === `${PACKAGE_ID}::batch_airdrop::disperse_token` && t.signedBySender && t.sender === K.ed.address && t.amounts.every((a) => a === '1500000000') && t.split === String(1500000000n * BigInt(t.amounts.length))) && result.status === 'success')
 }
 record('T1 merge case: 2 entries in first-seen order, sums exact', JSON.stringify(nox.csv['merge: full addresses, any case|9'].ok) === JSON.stringify([{ address: addr(0xabc), amount: '1500000000n' }, { address: addr(5), amount: '5000000000n' }]), nox.csv['merge: full addresses, any case|9'])
-record('formText: any line ending → CRLF, as FormData does', csv.formText('a\nb\r\nc\rd') === 'a\r\nb\r\nc\r\nd')
+record('formText: any line ending → CRLF, as FormData does', input.formText('a\nb\r\nc\rd') === 'a\r\nb\r\nc\r\nd')
 
 // ---- source scenarios (test/static.test.mjs) ------------------------------------------------------
 {
@@ -340,7 +274,7 @@ record('formText: any line ending → CRLF, as FormData does', csv.formText('a\n
 // ---- lock and storage -----------------------------------------------------------------------------
 {
   reset()
-  env.lockHeld = true
+  env.lockHeld = 'disperse'
   env.storage.set(KEY, '{"other":"tab"}')
   const node = createNode()
   const plan = planMod.preparePlan(base)
@@ -423,5 +357,5 @@ record('formText: any line ending → CRLF, as FormData does', csv.formText('a\n
   })
   record('NV-254 after a refusal the same plan can be sent once', !!refused && flaky.executed.length === 0 && back.executed.length === 1 && plan.record.status === 'success')
 }
-await vite.close()
+await app.close()
 finish()

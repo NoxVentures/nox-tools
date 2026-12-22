@@ -1,0 +1,1229 @@
+{
+ "metadata": {
+  "basic": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "spaces around": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "text\r\n more",
+    "iconUrl": "",
+    "initialSupply": "1",
+    "freezeMetadata": true
+   }
+  },
+  "no optional fields": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "keep metadata": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": false
+   }
+  },
+  "freeze not chosen": {
+   "error": "请选择 metadata 是否冻结"
+  },
+  "name empty": {
+   "error": "名称不能为空或超过 128 字节"
+  },
+  "name 128 bytes": {
+   "ok": {
+    "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "name 129 bytes": {
+   "error": "名称不能为空或超过 128 字节"
+  },
+  "name 43 Chinese characters": {
+   "error": "名称不能为空或超过 128 字节"
+  },
+  "name with quotes, emoji and Move code": {
+   "ok": {
+    "name": "\"; } fun x() { // 🚀 \\",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "name not text": {
+   "error": "名称格式无效"
+  },
+  "symbol empty": {
+   "error": "符号不能为空或超过 16 字节"
+  },
+  "symbol lower case": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "myt",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "symbol digit first": {
+   "error": "符号使用英文字母开头，最多 16 位字母、数字或下划线"
+  },
+  "symbol 16": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "AAAAAAAAAAAAAAAA",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "symbol 17": {
+   "error": "符号不能为空或超过 16 字节"
+  },
+  "symbol hyphen": {
+   "error": "符号使用英文字母开头，最多 16 位字母、数字或下划线"
+  },
+  "symbol Chinese": {
+   "error": "符号使用英文字母开头，最多 16 位字母、数字或下划线"
+  },
+  "module custom": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "my_coin2",
+    "typeName": "MY_COIN2",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "module 64": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "typeName": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "module 65": {
+   "error": "模块名不能为空或超过 64 字节"
+  },
+  "module upper case": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module digit first": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module underscore first": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module empty": {
+   "error": "模块名不能为空或超过 64 字节"
+  },
+  "type differs": {
+   "error": "类型名必须是模块名的大写形式，例如 adapt::ADAPT"
+  },
+  "type lower case": {
+   "error": "类型名必须是模块名的大写形式，例如 adapt::ADAPT"
+  },
+  "module name module": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name script": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name fun": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name struct": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name enum": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name use": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name public": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name native": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name friend": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name const": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name let": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name mut": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name if": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name else": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name loop": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name while": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name return": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name abort": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name break": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name continue": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name move": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name copy": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name true": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name false": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name as": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name has": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name acquires": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name entry": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name macro": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name match": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name type": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name for": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name spec": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name invariant": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name Self": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name self": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name vector": {
+   "error": "模块名须为小写字母开头的字母、数字或下划线，且不能是 Move 关键字"
+  },
+  "module name coin": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "coin",
+    "typeName": "COIN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "module name sui": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "sui",
+    "typeName": "SUI",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "module name init": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "init",
+    "typeName": "INIT",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "module name package": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "package",
+    "typeName": "PACKAGE",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "decimals \"0\"": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 0,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1",
+    "freezeMetadata": true
+   }
+  },
+  "decimals \"18\"": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 18,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1",
+    "freezeMetadata": true
+   }
+  },
+  "decimals \"19\"": {
+   "error": "精度必须为 0–18 的整数"
+  },
+  "decimals \"-1\"": {
+   "error": "精度必须为 0–18 的整数"
+  },
+  "decimals \"1.5\"": {
+   "error": "精度必须为 0–18 的整数"
+  },
+  "decimals \"\"": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 0,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1",
+    "freezeMetadata": true
+   }
+  },
+  "decimals \"x\"": {
+   "error": "精度必须为 0–18 的整数"
+  },
+  "decimals 6": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 6,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1",
+    "freezeMetadata": true
+   }
+  },
+  "decimals null": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 0,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1",
+    "freezeMetadata": true
+   }
+  },
+  "supply 0": {
+   "error": "金额必须大于 0: 0"
+  },
+  "supply -1": {
+   "error": "金额格式无效: \"-1\""
+  },
+  "supply 1.5": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "1.5",
+    "freezeMetadata": true
+   }
+  },
+  "supply 0.000000001": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "0.000000001",
+    "freezeMetadata": true
+   }
+  },
+  "supply 0.0000000001": {
+   "error": "金额 0.0000000001 的小数位超过代币精度 9"
+  },
+  "supply 18446744073.709551615": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "",
+    "initialSupply": "18446744073.709551615",
+    "freezeMetadata": true
+   }
+  },
+  "supply 18446744073.709551616": {
+   "error": "金额超过 Sui u64 上限: 18446744073.709551616"
+  },
+  "supply 1,000": {
+   "error": "金额格式无效: \"1,000\""
+  },
+  "supply 1e3": {
+   "error": "金额格式无效: \"1e3\""
+  },
+  "supply 01": {
+   "error": "金额格式无效: \"01\""
+  },
+  "supply ": {
+   "error": "初始供应量不能为空或超过 80 字节"
+  },
+  "supply 111111111111111111111111": {
+   "error": "初始供应量不能为空或超过 80 字节"
+  },
+  "description 2048 bytes": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "description 2049 bytes": {
+   "error": "描述不能为空或超过 2048 字节"
+  },
+  "description Chinese, CRLF": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "第一行\r\n第二行",
+    "iconUrl": "",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "icon https://example.com/a.png": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "https://example.com/a.png",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "icon ipfs://bafy/a.png": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "ipfs://bafy/a.png",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "icon http://example.com/a.png": {
+   "error": "图标必须是 HTTPS 或 ipfs:// 链接"
+  },
+  "icon data:image/png;base64,AA": {
+   "error": "图标必须是 HTTPS 或 ipfs:// 链接"
+  },
+  "icon javascript:alert(1)": {
+   "error": "图标必须是 HTTPS 或 ipfs:// 链接"
+  },
+  "icon example.com/a.png": {
+   "error": "图标必须是 HTTPS 或 ipfs:// 链接"
+  },
+  "icon https://例子.测试/图.png": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "https://例子.测试/图.png",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "icon  https://example.com/a.png ": {
+   "ok": {
+    "name": "My Token",
+    "symbol": "MYT",
+    "moduleName": "token",
+    "typeName": "TOKEN",
+    "decimals": 9,
+    "description": "",
+    "iconUrl": "https://example.com/a.png",
+    "initialSupply": "1000000",
+    "freezeMetadata": true
+   }
+  },
+  "icon https://example.com/aaaaaaaaaaaa": {
+   "error": "图标链接不能为空或超过 2048 字节"
+  }
+ },
+ "sources": {
+  "basic": "564aa3776014bd4a7e323e8b3dbf85e003e600d792d511d732ad39dd8825ccbb",
+  "spaces around": "7f5bed7062e28d1e2cb049e8bd57b814f14caf404674c2010675ff4a1bc69c6e",
+  "no optional fields": "564aa3776014bd4a7e323e8b3dbf85e003e600d792d511d732ad39dd8825ccbb",
+  "keep metadata": "7420250d48cad0741d7ede04053ae6ca8e985272cfa45959e1ae000f9b292690",
+  "name 128 bytes": "c1a3fc36fc516d642070b45a00b82ebfe96436485dafd54cf38bf0a4bc25456e",
+  "name with quotes, emoji and Move code": "d9c6b2d66b1c10f9c9e2e3f5b0175b946ce6a303abc7b57439d615ac6b783c72",
+  "symbol lower case": "f1021c07f4eded178d0b561e95f6237334af717a93f4d74849c0da2456df53e1",
+  "symbol 16": "047cf3c43b3e5a678c86e6921cc929a15b6814a956a40704c74522b438be7585",
+  "module custom": "255ccf28cc1748b1ed35cc17398014c7c499f3699dc76e16adf482a13990a277",
+  "module 64": "a3c6a2a03003d3ff20a1b59590afdf4d6c41ed6004bc253aa3dd71dad07766ed",
+  "module name coin": "64bba69c0ca004684f61fd4eb22d321e9ecf39d500f739890a7bd38ce4419dff",
+  "module name sui": "8858ab041e05b5c437511297f14a2e78615e7ef98968083f541870bd5ee52ed9",
+  "module name init": "89a50151d3748ce8fdb33e1f098db03704d95fcd0c1e181beddd0f4504f70c1c",
+  "module name package": "34e51aba21796bbb73e683a00bd0f8165b2ea0f3d40589eef69d7b2e7278dd70",
+  "decimals \"0\"": "0a001ca5ea4f3c2c02e89fb2861f660e48584ccccdd3d78e2a2a7c1eb5253f71",
+  "decimals \"18\"": "14faf048d89018f91a195918037216238e2011f590ed06f8e5e8d5c3170b76e3",
+  "decimals \"\"": "0a001ca5ea4f3c2c02e89fb2861f660e48584ccccdd3d78e2a2a7c1eb5253f71",
+  "decimals 6": "8f889834cdd2b77a3e644116e81dcab4ed000f10467bc44ecdcccf9e9ebe99ba",
+  "decimals null": "0a001ca5ea4f3c2c02e89fb2861f660e48584ccccdd3d78e2a2a7c1eb5253f71",
+  "supply 1.5": "fe80a6f340d048e2789d06e1b0b973656b5976de325c207b426e6a5037329448",
+  "supply 0.000000001": "d20a88c09d4cb04647c51dda573805b37c97e421f415d0b0a85bd2c231b869b3",
+  "supply 18446744073.709551615": "87018f72d947d02c5d99121b65945e42fc00f660f894085348100cc908ca37b4",
+  "description 2048 bytes": "1e7e7ba2d552ff69e39fd325d65f79ef12ea49db05bb8e983520846f86b03100",
+  "description Chinese, CRLF": "dc01cf7f0bd7db9cd1d233201312097b89ab38e1333a0c6e68b3aa56d8e13812",
+  "icon https://example.com/a.png": "5cb6d0a44aa2a99fbcb2c3f86b47a5e202a55ff9ce3eb08b362ec12b5fb5d2ec",
+  "icon ipfs://bafy/a.png": "7a2de983ed2cd6b8b053b3abf213f728a207347d4b7d748628beff0ad0edeb7b",
+  "icon https://例子.测试/图.png": "f2eacb2843ee0390b9afaaccce47a96005ccb7300f50c640aca7be13eef3580d",
+  "icon  https://example.com/a.png ": "5cb6d0a44aa2a99fbcb2c3f86b47a5e202a55ff9ce3eb08b362ec12b5fb5d2ec"
+ },
+ "prepare": {
+  "basic": {
+   "ok": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "ready",
+    "createdAt": ""
+   }
+  },
+  "network unknown": {
+   "error": "请选择有效网络"
+  },
+  "rpc http": {
+   "error": "RPC 必须是 HTTPS URL，不能包含账号、查询参数或片段"
+  },
+  "rpc with query": {
+   "error": "RPC 必须是 HTTPS URL，不能包含账号、查询参数或片段"
+  },
+  "key empty": {
+   "error": "请输入发送钱包私钥"
+  },
+  "key invalid": {
+   "error": "私钥格式无效，请输入完整的 suiprivkey1… 格式私钥"
+  },
+  "network before key before name": {
+   "error": "请选择有效网络"
+  },
+  "key before name": {
+   "error": "请输入发送钱包私钥"
+  },
+  "secp256k1": {
+   "ok": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0x03531d872275b51c0c463cf9e91d75d9de7868c4a53e2d78491a257efe1ca87d",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "ready",
+    "createdAt": ""
+   }
+  },
+  "mainnet": {
+   "ok": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "mainnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "ready",
+    "createdAt": ""
+   }
+  }
+ },
+ "runs": {
+  "success": {
+   "sent": [
+    {
+     "tx": "e8ac5b2ee9775d10a49be9b36c33beb7c844c705bca02c9453dd94187d12d2a8",
+     "signature": "9267c3a17af3b314618f0c665592f554d4e6b479ed64601809a395b0186553e5",
+     "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "success|digest|0x00000000000000000000000000000000000000000000000000000000000009ac::token::TOKEN|"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "success",
+    "createdAt": "",
+    "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+    "packageId": "0x00000000000000000000000000000000000000000000000000000000000009ac",
+    "coinType": "0x00000000000000000000000000000000000000000000000000000000000009ac::token::TOKEN",
+    "treasuryCap": "0x00000000000000000000000000000000000000000000000000000000000072ea",
+    "metadataId": "0x0000000000000000000000000000000000000000000000000000000000003e7a",
+    "upgradeCap": "0x00000000000000000000000000000000000000000000000000000000000000b6"
+   }
+  },
+  "metadata kept, custom module, icon": {
+   "sent": [
+    {
+     "tx": "ba0a7bc5d0c288840f724720099135c0d4d025a0fcaca358cd7053e6bc22c37c",
+     "signature": "0b680f3c3c6d4b56bafa962871bb8350ba81fe025a7b10fee98b43f4b971d0ba",
+     "digest": "4yxfLpcpw4bq5wSHptT77Xoa1ik1zvbEjvh3Lxtjia7h",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "success|digest|0x00000000000000000000000000000000000000000000000000000000000009ac::my_coin2::MY_COIN2|"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "my_coin2",
+     "typeName": "MY_COIN2",
+     "decimals": 6,
+     "description": "",
+     "iconUrl": "ipfs://bafy/a.png",
+     "initialSupply": "12.5",
+     "freezeMetadata": false
+    },
+    "status": "success",
+    "createdAt": "",
+    "digest": "4yxfLpcpw4bq5wSHptT77Xoa1ik1zvbEjvh3Lxtjia7h",
+    "packageId": "0x00000000000000000000000000000000000000000000000000000000000009ac",
+    "coinType": "0x00000000000000000000000000000000000000000000000000000000000009ac::my_coin2::MY_COIN2",
+    "treasuryCap": "0x00000000000000000000000000000000000000000000000000000000000072ea",
+    "metadataId": "0x0000000000000000000000000000000000000000000000000000000000003e7a",
+    "upgradeCap": "0x00000000000000000000000000000000000000000000000000000000000000b6"
+   }
+  },
+  "secp256k1 account": {
+   "sent": [
+    {
+     "tx": "089069fde7667ca20788bcd56303d62ed01a5dbed4b1d4f94a8eb8c9a923e3e1",
+     "signature": "d219cab2995dac5413309ee9f61225b330a0fbddb2e01266767366718daadefd",
+     "digest": "ngazu2mvq8HzhNdcMHezYZgwkvi6MXH4yA1uFXumswD",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "success|digest|0x00000000000000000000000000000000000000000000000000000000000009ac::token::TOKEN|"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0x03531d872275b51c0c463cf9e91d75d9de7868c4a53e2d78491a257efe1ca87d",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "success",
+    "createdAt": "",
+    "digest": "ngazu2mvq8HzhNdcMHezYZgwkvi6MXH4yA1uFXumswD",
+    "packageId": "0x00000000000000000000000000000000000000000000000000000000000009ac",
+    "coinType": "0x00000000000000000000000000000000000000000000000000000000000009ac::token::TOKEN",
+    "treasuryCap": "0x00000000000000000000000000000000000000000000000000000000000072ea",
+    "metadataId": "0x0000000000000000000000000000000000000000000000000000000000003e7a",
+    "upgradeCap": "0x00000000000000000000000000000000000000000000000000000000000000b6"
+   }
+  },
+  "fails on chain": {
+   "sent": [
+    {
+     "tx": "e8ac5b2ee9775d10a49be9b36c33beb7c844c705bca02c9453dd94187d12d2a8",
+     "signature": "9267c3a17af3b314618f0c665592f554d4e6b479ed64601809a395b0186553e5",
+     "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "failed|digest||链上发布失败，请查看交易"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "failed",
+    "createdAt": "",
+    "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+    "error": "链上发布失败，请查看交易"
+   }
+  },
+  "times out": {
+   "sent": [
+    {
+     "tx": "e8ac5b2ee9775d10a49be9b36c33beb7c844c705bca02c9453dd94187d12d2a8",
+     "signature": "9267c3a17af3b314618f0c665592f554d4e6b479ed64601809a395b0186553e5",
+     "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "unknown|digest||交易结果待核实，请根据摘要查链，勿重复发布"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "unknown",
+    "createdAt": "",
+    "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+    "error": "交易结果待核实，请根据摘要查链，勿重复发布"
+   }
+  },
+  "connection lost": {
+   "sent": [
+    {
+     "tx": "e8ac5b2ee9775d10a49be9b36c33beb7c844c705bca02c9453dd94187d12d2a8",
+     "signature": "9267c3a17af3b314618f0c665592f554d4e6b479ed64601809a395b0186553e5",
+     "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "unknown|digest||交易结果待核实，请根据摘要查链，勿重复发布"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "unknown",
+    "createdAt": "",
+    "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+    "error": "交易结果待核实，请根据摘要查链，勿重复发布"
+   }
+  },
+  "cannot be built": {
+   "sent": [],
+   "calls": "SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "failed|||发布准备失败，请检查 RPC、SUI Gas 和网络"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "failed",
+    "createdAt": "",
+    "error": "发布准备失败，请检查 RPC、SUI Gas 和网络"
+   }
+  },
+  "node unreachable while building": {
+   "sent": [],
+   "calls": "SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "failed|||发布准备失败，请检查 RPC、SUI Gas 和网络"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "failed",
+    "createdAt": "",
+    "error": "发布准备失败，请检查 RPC、SUI Gas 和网络"
+   }
+  },
+  "no objects in the answer": {
+   "sent": [
+    {
+     "tx": "e8ac5b2ee9775d10a49be9b36c33beb7c844c705bca02c9453dd94187d12d2a8",
+     "signature": "9267c3a17af3b314618f0c665592f554d4e6b479ed64601809a395b0186553e5",
+     "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT",
+     "url": "https://rpc.fixture.invalid/path"
+    }
+   ],
+   "calls": "ExecuteTransaction SimulateTransaction",
+   "writes": [
+    "publishing|||",
+    "publishing|digest||",
+    "publishing|digest||",
+    "success|digest||"
+   ],
+   "final": {
+    "kind": "coin",
+    "id": "",
+    "sender": "0xc858c6006bfd983beef4d2c243a665072f7138e32ae9d71f929eb89ecb092909",
+    "walletMode": "custom",
+    "network": "testnet",
+    "rpcUrl": "https://rpc.fixture.invalid/path",
+    "metadata": {
+     "name": "My Token",
+     "symbol": "MYT",
+     "moduleName": "token",
+     "typeName": "TOKEN",
+     "decimals": 9,
+     "description": "",
+     "iconUrl": "",
+     "initialSupply": "1000000",
+     "freezeMetadata": true
+    },
+    "status": "success",
+    "createdAt": "",
+    "digest": "DJpHP7YD9JUcaZwXajQBN6UPgwcQMKVHwRUVNqeNuuwT"
+   }
+  }
+ },
+ "bytecode": {
+  "basic": {
+   "ok": {
+    "modules": [
+     "15a8d3972853c7ca948984eeac120478b7a07db302492e5a2f9aeeb45f91ce26"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "keep metadata": {
+   "ok": {
+    "modules": [
+     "0bb603d0e9bd3788d1b1b24a79c2f97c9079a83ff6058768a0c8af3a784f800d"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "name with quotes, emoji and Move code": {
+   "ok": {
+    "modules": [
+     "f210dd1f33405759d1851afec6a407c31c853ee2cd701e3eca1f003269e3bd80"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "module custom": {
+   "ok": {
+    "modules": [
+     "3b553b1f06bbecb98772927aa07ad9abcc92de9d8022872aed29354da51b8f86"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "module 64": {
+   "ok": {
+    "modules": [
+     "6172989c1a5f38876c7cb1c5fdeb4d1ab9983012593c899570f2efa952db4af9"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "supply 18446744073.709551615": {
+   "ok": {
+    "modules": [
+     "3afe6d8c4927e0555f1b1a3b369cd6429551cf6be62ae5f1e6a52f67481c12bf"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "description Chinese, CRLF": {
+   "ok": {
+    "modules": [
+     "b730e9b2a0bb17f5060e4c91a084c86389f6adfe80d94bd609da8c91be3abb71"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "icon ipfs://bafy/a.png": {
+   "ok": {
+    "modules": [
+     "1b8006886566f95fcc4e78dbe9e463316e4ef28d0fcb72e282088602048609f9"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "decimals \"0\"": {
+   "ok": {
+    "modules": [
+     "ab911a1be947b59ccafb950e9eadba47e23dcdb4983db6b86b7fddd400693ec6"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "decimals \"18\"": {
+   "ok": {
+    "modules": [
+     "b2f96a22b0d26bcf1764b77087150534f85cdc6dd3c022db1db549bb24e23874"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "description 2048 bytes": {
+   "ok": {
+    "modules": [
+     "f24bb42a934f1e650363f2c11f3b69d933691d57e708bf7f33ff0d75d2297d76"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "module name coin": {
+   "ok": {
+    "modules": [
+     "222e6e81bd93d29e6e415913a96ed580883b778d874a70d8dc95ed143fdc4eb2"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "module name sui": {
+   "ok": {
+    "modules": [
+     "489bf6d8c509fc019bad8b453eab75993deec054fe252ac2e6771654f2666c12"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "module name init": {
+   "ok": {
+    "modules": [
+     "a7d047ab1f4d07f397ee0b54cb84acd579298fc43609f4331f07ef9abd72aaa2"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  },
+  "module name package": {
+   "ok": {
+    "modules": [
+     "da73dc1a90722306ef7d810e04ad83a620c4fbde6be17eed27329a12547876ab"
+    ],
+    "dependencies": [
+     "0x0000000000000000000000000000000000000000000000000000000000000001",
+     "0x0000000000000000000000000000000000000000000000000000000000000002"
+    ]
+   }
+  }
+ }
+}

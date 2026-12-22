@@ -1,4 +1,4 @@
-/* global Storage, URLSearchParams, sessionStorage */
+/* global URLSearchParams */
 // NV-250 Sui disperse regression (T2, T3). Serves dist/ on 127.0.0.1 and drives /sui/disperse in Chromium.
 //
 // - Keys are throwaway keys derived in sui-node.mjs. Every request to the RPC host is answered by an in-memory node;
@@ -8,100 +8,17 @@
 //
 // Run: pnpm run build && node e2e/sui-disperse.mjs [part …]   parts: dark light rules gate (default: all, in parallel)
 //      (CHROME_PATH optional; SHOT_DIR=… saves screenshots)
-import { mkdir, readFile, readdir } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { chromium } from 'playwright'
-import { DIST, recorder, startServer } from './lib.mjs'
-import { PACKAGE_ID, SUI, TOKEN, addr, createNode, describe, listCsv, testKey } from './sui-node.mjs'
+import { DIST } from './lib.mjs'
+import { ACCENT, KEYS, RPC, haystack, id, isOff, open as openAt, openContext, openPage as openPath, origin, overflow, record, runParts, scanPage, shot, stored as storedAt, style, text, unexpected } from './sui-browser.mjs'
+import { PACKAGE_ID, SUI, TOKEN, addr, describe, listCsv } from './sui-node.mjs'
 
-const PARTS = process.argv.slice(2)
-const SHOT_DIR = process.env.SHOT_DIR || ''
-const RPC = 'https://rpc.fixture.invalid/sui'
 const STORE = 'nox-tools.sui_disperse_record'
-const ACCENT = { dark: 'rgb(47, 212, 124)', light: 'rgb(8, 119, 71)' }
-const { record, finish } = recorder()
-const KEYS = [testKey(1), testKey(2, 'Secp256k1')]
 const [KEY, OTHER] = KEYS
-const haystack = []
-const unexpected = []
-let requests = 0
-let storageWrites = 0
-
-if (SHOT_DIR) await mkdir(SHOT_DIR, { recursive: true })
-const { server, origin } = await startServer()
-const shot = async (page, name) => {
-  if (!SHOT_DIR) return
-  const size = page.viewportSize()
-  if (await page.locator('dialog[open]').count()) return page.screenshot({ path: join(SHOT_DIR, `after-${name}.png`) })
-  const height = await page.evaluate(() => document.documentElement.scrollHeight)
-  await page.setViewportSize({ width: size.width, height: Math.max(size.height, height) })
-  await page.screenshot({ path: join(SHOT_DIR, `after-${name}.png`) })
-  await page.setViewportSize(size)
-}
-
-async function openContext(browser, { theme = 'dark', width = 1440, height = 900, node = {}, seed = null } = {}) {
-  const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block', acceptDownloads: true })
-  const n = createNode(node)
-  await context.exposeBinding('__stored', (_s, k, v) => {
-    storageWrites++
-    haystack.push(k, v)
-  })
-  await context.addInitScript(
-    ({ theme, seed, key }) => {
-      const set = Storage.prototype.setItem
-      Storage.prototype.setItem = function (k, v) {
-        window.__stored(k, String(v))
-        return set.call(this, k, v)
-      }
-      if (window.localStorage.getItem('nox-tools.theme')) return
-      set.call(window.localStorage, 'nox-tools.theme', theme)
-      if (seed) set.call(window.localStorage, key, typeof seed === 'string' ? seed : JSON.stringify(seed))
-    },
-    { theme, seed, key: STORE },
-  )
-  await context.route('**/*', async (route) => {
-    const r = route.request()
-    const url = r.url()
-    if (new URL(url).origin === origin) return route.continue()
-    requests++
-    const body = r.postDataBuffer() ?? Buffer.alloc(0)
-    const decoded = Buffer.from(body.toString('latin1'), 'base64')
-    haystack.push(url, JSON.stringify(r.headers()), body.toString('latin1'), decoded.toString('latin1'), decoded.toString('hex'))
-    if (!url.startsWith(RPC)) {
-      unexpected.push(url)
-      return route.abort()
-    }
-    const res = await n.handle(url, body)
-    if (!res) return route.abort('connectionreset').catch(() => {})
-    return route.fulfill({ ...res, headers: { ...res.headers, 'access-control-allow-origin': '*', 'access-control-expose-headers': '*' } }).catch(() => {}) // page may be gone
-  })
-  return { context, node: n }
-}
-async function openPage(context, path = '/sui/disperse') {
-  const page = await context.newPage()
-  page.setDefaultTimeout(10000)
-  page.on('console', (m) => haystack.push(m.text()))
-  page.on('pageerror', (e) => {
-    haystack.push(String(e))
-    record('no page error', false, String(e))
-  })
-  page.dialogs = 0
-  page.on('dialog', (d) => {
-    page.dialogs++
-    void d.accept()
-  })
-  await page.goto(origin + path)
-  return page
-}
-const open = async (browser, options = {}) => {
-  const c = await openContext(browser, options)
-  return { ...c, page: await openPage(c.context, options.path) }
-}
-
-const id = (page, t) => page.getByTestId(t)
-const text = (page, t) => id(page, t).innerText()
-const style = (loc) => loc.evaluate((el) => ({ disabled: el.matches(':disabled'), opacity: getComputedStyle(el).opacity, cursor: getComputedStyle(el).cursor }))
-const isOff = (s) => s.disabled && s.opacity === '0.5' && s.cursor === 'not-allowed'
+const openPage = (context, path = '/sui/disperse') => openPath(context, path)
+const open = (browser, options = {}) => openAt(browser, { path: '/sui/disperse', store: STORE, ...options })
+const stored = (page) => storedAt(page, STORE)
 const fill = async (page, { key = KEY.privateKey, rpc = RPC, packageId = PACKAGE_ID, csv = listCsv(5), ...rest } = {}) => {
   await id(page, 'sui-rpc').fill(rpc)
   await id(page, 'sui-key').fill(key)
@@ -117,28 +34,6 @@ const send = async (page) => {
 const settled = (page, status, timeout = 15000) => page.locator(`[data-testid="record"][data-status="${status}"]`).waitFor({ timeout })
 const states = (page) => page.locator('[data-testid="batch"]').evaluateAll((rows) => rows.map((r) => r.dataset.status).join())
 const labels = (page) => page.locator('[data-testid="batch"] td:nth-child(4)').allInnerTexts()
-const stored = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), STORE)
-const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-async function scanPage(page) {
-  haystack.push(
-    await page.evaluate(() => document.documentElement.outerHTML + '\n' + [...document.querySelectorAll('textarea,input:not([type=password]):not([type=file])')].map((e) => e.value).join('\n') + '\n' + JSON.stringify(localStorage) + JSON.stringify(sessionStorage)),
-  )
-}
-
-// ---- key pieces -----------------------------------------------------------------------------------
-const PIECE = 16
-const forms = KEYS.flatMap((k) => {
-  const seed = Buffer.from(k.hex, 'hex')
-  // base64 depends on the position of the bytes: cover the three alignments.
-  const b64 = [0, 1, 2].map((n) => Buffer.concat([Buffer.alloc(n), seed]).toString('base64').slice(n ? 4 : 0, -4))
-  return [k.privateKey.slice('suiprivkey1'.length), k.hex, seed.toString('latin1'), ...b64]
-})
-const pieces = [...new Set(forms.flatMap((f) => Array.from({ length: f.length - PIECE + 1 }, (_, i) => f.slice(i, i + PIECE))))]
-const leaks = (parts) => {
-  const hay = parts.join('\n')
-  const low = hay.toLowerCase()
-  return pieces.filter((p) => hay.includes(p) || low.includes(p.toLowerCase())).length
-}
 
 // ================================================================================================
 async function mainFlow(browser, theme) {
@@ -471,19 +366,4 @@ async function gate(browser) {
   await context.close()
 }
 
-const all = { dark: (b) => mainFlow(b, 'dark'), light: (b) => mainFlow(b, 'light'), rules, gate }
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined })
-try {
-  const names = PARTS.length ? PARTS : Object.keys(all)
-  const done = await Promise.allSettled(names.map((n) => all[n](browser)))
-  done.forEach((r, i) => r.status === 'rejected' && record(`${names[i]} finished`, false, String(r.reason?.stack ?? r.reason).slice(0, 1500)))
-} finally {
-  await browser.close()
-  server.close()
-}
-record('T2 no request except to the simulated node', unexpected.length === 0, unexpected.slice(0, 5))
-if (requests) {
-  record(`T2 key-leak scan: no piece of any key in ${requests} requests, ${storageWrites} storage writes, console, DOM, exports`, leaks(haystack) === 0 && storageWrites > 0, leaks(haystack))
-  record('key-leak scan finds a planted key (control)', KEYS.every((k) => leaks([k.privateKey]) > 0 && leaks([k.hex.toUpperCase()]) > 0 && leaks([Buffer.from('ab' + k.hex, 'hex').toString('base64')]) > 0))
-}
-finish()
+await runParts({ dark: (b) => mainFlow(b, 'dark'), light: (b) => mainFlow(b, 'light'), rules, gate })

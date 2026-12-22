@@ -15,6 +15,8 @@ const BatchTradePage = lazy(() => import('./pages/batchtrade/BatchTradePage'))
 const CtSwapPage = lazy(() => import('./pages/ctswap/CtSwapPage'))
 // The Sui SDK lives only in the Sui chunks.
 const SuiDispersePage = lazy(() => import('./pages/suidisperse/SuiDispersePage'))
+// The Move compiler is fetched only when a coin is compiled.
+const SuiCoinPage = lazy(() => import('./pages/suicoin/SuiCoinPage'))
 
 function Desktop() {
   return (
@@ -59,6 +61,14 @@ function Desktop() {
             element={
               <Suspense fallback={<p role="status">加载中…</p>}>
                 <SuiDispersePage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/sui/coin"
+            element={
+              <Suspense fallback={<p role="status">加载中…</p>}>
+                <SuiCoinPage />
               </Suspense>
             }
           />

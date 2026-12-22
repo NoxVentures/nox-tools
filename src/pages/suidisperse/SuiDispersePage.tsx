@@ -6,15 +6,16 @@ import sui from '../../components/sui/sui.module.css'
 import styles from './suidisperse.module.css'
 import Dialog from '../../components/Dialog'
 import AccountFields from '../../components/sui/AccountFields'
-import { InputError } from '../../lib/sui/input'
+import { InputError, formText } from '../../lib/sui/input'
 import { DEFAULT_NETWORK, NETWORK_LABEL, defaultRpc, isSuiNetwork } from '../../lib/sui/network'
 import { resolveSigner } from '../../lib/sui/wallet'
-import { MAX_CSV_BYTES, SAMPLE_CSV, formText } from '../../lib/sui/disperse/csv'
+import { MAX_CSV_BYTES, SAMPLE_CSV } from '../../lib/sui/disperse/csv'
 import { MAX_BATCH_SIZE, MAX_INTERVAL_SECONDS, preparePlan, type PreparedPlan } from '../../lib/sui/disperse/plan'
 import { disperseRecords, startDisperse } from '../../lib/sui/disperse/run'
 import EntriesTable from './EntriesTable'
 import RecordPanel from './RecordPanel'
-import { downloadText, duration, isUnresolved } from './status'
+import { downloadText } from '../../components/sui/download'
+import { duration, isUnresolved } from './status'
 
 /*
  * Sui 批量分发（NV-250）: the disperse page of CartelAI/adapt-sui-service source/sui-drop-static @ 0b2f673, migrated
@@ -365,7 +366,7 @@ export default function SuiDispersePage() {
               <span className={sui.mono}>{error.text}</span>
             </div>
           ) : null}
-          <div className={styles.actions}>
+          <div className={sui.actions}>
             <button type="submit" className={`${ui.btn} ${preview ? '' : ui.btnPrimary}`} disabled={locked} data-testid="preview">
               {preview ? '重新校验' : '校验并预览'}
             </button>
@@ -397,7 +398,7 @@ export default function SuiDispersePage() {
         </section>
       ) : null}
 
-      <div ref={recordRef} className={styles.record}>
+      <div ref={recordRef} className={sui.record}>
         {record ? (
           <RecordPanel record={record} place={place} />
         ) : (
@@ -428,7 +429,7 @@ export default function SuiDispersePage() {
       >
         {preview ? (
           <>
-            <dl className={`${tool.sumList} ${styles.confirm}`} data-testid="confirm-facts">
+            <dl className={`${tool.sumList} ${sui.confirm}`} data-testid="confirm-facts">
               {[
                 ['网络', NETWORK_LABEL[preview.config.network]],
                 ['RPC 节点', preview.config.rpcUrl],
@@ -447,7 +448,7 @@ export default function SuiDispersePage() {
               ))}
             </dl>
             {isUnresolved(record) ? (
-              <div className={`${ui.notice} ${ui.noticeWarn} ${styles.warn}`} data-testid="confirm-unresolved">
+              <div className={`${ui.notice} ${ui.noticeWarn} ${sui.warn}`} data-testid="confirm-unresolved">
                 上一次分发还有结果待核实的批次。开始后旧记录会被替换，请先核实并导出，避免重复发送。
               </div>
             ) : null}

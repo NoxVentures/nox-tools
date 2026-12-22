@@ -1,3 +1,4 @@
+import { downloadText } from '../../components/sui/download'
 import type { BatchRecord, DisperseRecord } from '../../lib/sui/disperse/plan'
 
 export const PLAN_LABEL: Record<DisperseRecord['status'], string> = {
@@ -39,15 +40,6 @@ export function duration(seconds: number): string {
   const m = Math.floor((seconds % 3600) / 60)
   const s = seconds % 60
   return [h && `${h} 小时`, m && `${m} 分`, s && `${s} 秒`].filter(Boolean).join(' ')
-}
-
-export function downloadText(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }))
-  const a = document.createElement('a')
-  a.href = url
-  a.download = name
-  a.click()
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 export const exportRecord = (r: DisperseRecord) => downloadText(`airdrop-${r.id}.json`, JSON.stringify(r, null, 2), 'application/json')
