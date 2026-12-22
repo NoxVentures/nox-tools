@@ -24,6 +24,13 @@ export const TOKEN = '0x' + 'b'.repeat(64) + '::test_coin::TEST_COIN'
 export const addr = (n) => '0x' + n.toString(16).padStart(64, '0')
 export const listCsv = (n, amount = '1', from = 1) => 'address,amount\n' + Array.from({ length: n }, (_, i) => `${addr(from + i)},${amount}`).join('\n')
 
+/** Genesis checkpoint digests of the public networks (MystenLabs/sui, crates/sui-types/src/digests.rs). Devnet has no fixed one. */
+export const CHAIN = {
+  mainnet: '4btiuiMPvEENsttpZC7CZ53DruC3MAgfznDbASZ7DR6S',
+  testnet: '69WiPg3DAQiwdxfncX6wYQ2siKwAe6L9BZthQea3JNMD',
+  other: toBase58(new Uint8Array(32).fill(9)),
+}
+
 const digestOf = (n) => toBase58(new Uint8Array(32).fill(n))
 const long = (type) => type.replace(/0x([0-9a-f]+)(?=::)/gi, (_, h) => '0x' + h.toLowerCase().padStart(64, '0'))
 
@@ -45,9 +52,10 @@ const refuse = (code, message) => ({ status: 200, headers: { 'content-type': 'ap
  * options.execute(i): outcome of the i-th executed transaction (0-based):
  *   'ok' | 'failed' (on-chain failure) | 'timeout' (DEADLINE_EXCEEDED) | 'drop' (connection lost) | 'hang' (never answers)
  * options.simulate(i): 'ok' | 'failed' | 'drop'
+ * options.chain: the network the node belongs to (key of CHAIN), or 'none' (no identifier) | 'drop' | 'refused' | 'hang'
  * options.addressBalance: SUI held as address balance; options.coins: number of token coin objects
  */
-export function createNode({ execute = () => 'ok', simulate = () => 'ok', addressBalance = 0n, coins = 2, coinBalance = 1n << 62n } = {}) {
+export function createNode({ execute = () => 'ok', simulate = () => 'ok', chain = 'testnet', addressBalance = 0n, coins = 2, coinBalance = 1n << 62n } = {}) {
   const node = { calls: [], executed: [], simulated: 0 }
 
   async function handle(url, body) {
@@ -71,7 +79,10 @@ export function createNode({ execute = () => 'ok', simulate = () => 'ok', addres
         })
       }
       case 'GetServiceInfo':
-        return reply(G.GetServiceInfoResponse, { chainId: digestOf(9), chain: 'testnet', epoch: 100n })
+        if (chain === 'hang') return new Promise(() => {})
+        if (chain === 'drop') return null
+        if (chain === 'refused') return refuse(14, 'unavailable')
+        return reply(G.GetServiceInfoResponse, { chainId: CHAIN[chain], epoch: 100n })
       case 'GetEpoch':
         return reply(G.GetEpochResponse, { epoch: { epoch: 100n, referenceGasPrice: 1000n } })
       case 'SimulateTransaction': {

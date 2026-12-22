@@ -296,6 +296,40 @@ async function rules(browser) {
     record('T2 one task per browser: the second tab is refused, sends nothing, leaves the record alone', (await text(b, 'error')).includes('另一个标签页正在发送交易') && node.executed.length === 1 && JSON.stringify(await stored(b)) === saved)
     await context.close()
   }
+  // ---- network of the node (NV-254) ----
+  {
+    const { context, page, node } = await open(browser, { node: { chain: 'mainnet' } })
+    await fill(page)
+    await check(page)
+    await send(page)
+    await id(page, 'error').waitFor()
+    record('NV-254 testnet selected, node on mainnet: refused, says which network, RPC field marked', (await text(page, 'error')).includes('没有开始发送：RPC 节点属于 Mainnet · 主网，与所选的 Testnet · 测试网 不一致') && (await id(page, 'sui-rpc').getAttribute('aria-invalid')) === 'true', await text(page, 'error'))
+    record('NV-254 refused: only the read-only node request, nothing sent or stored, form open again, key kept', node.calls.join() === 'GetServiceInfo' && node.executed.length === 0 && (await stored(page)) === null && (await id(page, 'record-empty').isVisible()) && (await id(page, 'sui-key').inputValue()) !== '' && !(await style(id(page, 'execute'))).disabled, node.calls)
+    await shot(page, 'dark-1440-14-wrong-network')
+    // choosing the node's network makes the same list sendable
+    await id(page, 'sui-network').selectOption('mainnet')
+    await id(page, 'sui-rpc').fill(RPC)
+    record('NV-254 changing the network voids the preview', isOff(await style(id(page, 'execute'))))
+    await check(page)
+    await send(page)
+    await settled(page, 'success')
+    record('NV-254 matching network: sent as before', node.executed.length === 3 && (await stored(page)).config.network === 'mainnet')
+    await scanPage(page)
+    await context.close()
+  }
+  {
+    const { context, page, node } = await open(browser, { theme: 'light', node: { chain: 'hang' } })
+    await fill(page)
+    await check(page)
+    await send(page)
+    await page.getByText('正在核对节点网络').waitFor()
+    record('NV-254 while checking: said so, form locked, nothing stored', (await Promise.all(['sui-key', 'sui-rpc', 'csv', 'preview', 'execute'].map((t) => style(id(page, t))))).every(isOff) && (await stored(page)) === null)
+    await shot(page, 'light-1440-15-checking')
+    await id(page, 'error').waitFor({ timeout: 20000 })
+    record('NV-254 silent node: refused at the time limit, can be retried', (await text(page, 'error')).includes('无法确认 RPC 节点属于哪个网络') && node.executed.length === 0 && (await stored(page)) === null && !(await style(id(page, 'execute'))).disabled)
+    await shot(page, 'light-1440-16-no-answer')
+    await context.close()
+  }
   // ---- another key at the time of sending ----
   {
     const { context, page, node } = await open(browser)

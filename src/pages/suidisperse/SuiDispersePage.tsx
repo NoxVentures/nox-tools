@@ -159,7 +159,7 @@ export default function SuiDispersePage() {
 
   const showRecord = () => recordRef.current?.scrollIntoView({ block: 'start' })
 
-  const status = running ? '分发中' : preview ? '已校验，待确认' : dirty ? '配置已变更，请重新预览' : '等待预览'
+  const status = running ? '分发中' : starting ? '正在核对节点网络' : preview ? '已校验，待确认' : dirty ? '配置已变更，请重新预览' : '等待预览'
 
   return (
     <div className={tool.page}>
@@ -376,7 +376,9 @@ export default function SuiDispersePage() {
           <p className={tool.help}>
             {running
               ? '分发进行中，配置已锁定。进度见下方。'
-              : '预览只检查填写内容，不查询余额。发送需要账户有足够代币和 SUI 作为 Gas。'}
+              : starting
+                ? '正在向 RPC 节点核对网络，通过后才会签名和发送。'
+                : '预览只检查填写内容，不查询余额。发送需要账户有足够代币和 SUI 作为 Gas。'}
           </p>
         </aside>
       </form>

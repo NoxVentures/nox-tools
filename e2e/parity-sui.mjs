@@ -1,4 +1,4 @@
-/* global clearTimeout */
+/* global clearTimeout, setInterval, clearInterval */
 // NV-250 T1: the Sui disperse modules give the same results as the source tool
 // (CartelAI/adapt-sui-service source/sui-drop-static @ 0b2f673): CSV, amounts, batches, plans, signed transaction bytes,
 // stop rules and stored records. Then the source's own scenarios (test/static.test.mjs) and the task lock rules.
@@ -65,7 +65,7 @@ const skipWaits = (fn, ms, ...a) => {
 // ---- modules --------------------------------------------------------------------------------------
 // watch: null — on Linux Vite's file watcher sets its own 1 s timers, which would be recorded as batch intervals.
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } })
-const [csv, units, planMod, run, wallet] = await Promise.all(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts'].map((p) => vite.ssrLoadModule(`/src/lib/sui/${p}`)))
+const [csv, units, planMod, run, wallet, chain] = await Promise.all(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts', 'chain.ts'].map((p) => vite.ssrLoadModule(`/src/lib/sui/${p}`)))
 
 let source = null
 if (SRC) {
@@ -219,7 +219,10 @@ async function runNox({ form, node: options }) {
     await run.startDisperse(plan, { ...base, ...form }.privateKey)
     await until(() => plan.record.status !== 'running' && !env.listeners.has('beforeunload'))
   })
-  return { result: outcome(node, JSON.parse(env.storage.get(KEY))), node, plan }
+  // The network check (NV-254) is the only difference from the source: one GetServiceInfo before everything else.
+  const [first, ...calls] = node.calls
+  if (first !== 'GetServiceInfo') throw new Error(`the first request must be the network check, got ${first}`)
+  return { result: outcome({ ...node, calls }, JSON.parse(env.storage.get(KEY))), node, plan }
 }
 async function runSource({ form, node: options }) {
   reset()
@@ -361,7 +364,7 @@ record('formText: any line ending → CRLF, as FormData does', csv.formText('a\n
   const node = createNode()
   const plan = planMod.preparePlan(base)
   const refused = await inNode(node, () => run.startDisperse(plan, base.privateKey).then(() => '', (e) => e.message))
-  record('storage refused before the start: nothing is sent', /无法保存/.test(refused) && node.calls.length === 0 && plan.record.status === 'preview')
+  record('storage refused before the start: nothing is sent', /无法保存/.test(refused) && node.calls.join() === 'GetServiceInfo' && node.executed.length === 0 && plan.record.status === 'preview')
 }
 {
   reset()
@@ -373,6 +376,52 @@ record('formText: any line ending → CRLF, as FormData does', csv.formText('a\n
     await until(() => plan.record.status !== 'running')
   })
   record('storage refused right before the send: not sent, stopped', node.executed.length === 0 && plan.record.status === 'stopped')
+}
+
+// ---- network check before sending (NV-254) --------------------------------------------------------
+{
+  const start = async (network, chain) => {
+    reset()
+    env.storage.set(KEY, '{"earlier":"record"}')
+    const node = createNode({ chain })
+    const plan = planMod.preparePlan({ ...base, network })
+    const error = await inNode(node, async () => {
+      const e = await run.startDisperse(plan, base.privateKey).then(() => null, (e) => e)
+      if (!e) await until(() => plan.record.status !== 'running' && !env.listeners.has('beforeunload'))
+      return e
+    })
+    return { error, node, plan }
+  }
+  const ALLOWED = ['testnet/testnet', 'mainnet/mainnet', 'devnet/other']
+  const WHY = { mainnet: /属于 Mainnet/, testnet: /属于 Testnet/, other: /不属于所选的/ }
+  for (const network of ['testnet', 'mainnet', 'devnet']) {
+    for (const chain of ['testnet', 'mainnet', 'other', 'none', 'drop', 'refused']) {
+      const { error, node, plan } = await start(network, chain)
+      if (ALLOWED.includes(`${network}/${chain}`)) {
+        record(`NV-254 ${network} selected, node on ${chain}: sent`, !error && node.executed.length === 1 && plan.record.status === 'success', error?.message)
+        continue
+      }
+      const untouched = env.writes.length === 0 && env.storage.get(KEY) === '{"earlier":"record"}' && plan.record.status === 'preview'
+      record(`NV-254 ${network} selected, node ${chain}: refused after 1 read-only request; nothing signed, sent or stored`, !!error && error.field === 'rpcUrl' && (WHY[chain] ?? /无法确认/).test(error.message) && node.calls.join() === 'GetServiceInfo' && node.executed.length === 0 && untouched && !env.listeners.has('beforeunload'), [error?.message, node.calls])
+    }
+  }
+  const node = createNode({ chain: 'hang' })
+  const t = Date.now()
+  const alive = setInterval(() => {}, 1000) // Node does not wait for AbortSignal.timeout on its own
+  const error = await inNode(node, () => chain.assertNodeNetwork({ network: 'testnet', rpcUrl: base.rpcUrl }, 100).then(() => null, (e) => e))
+  clearInterval(alive)
+  record('NV-254 silent node: refused at the time limit', /无法确认/.test(error?.message) && Date.now() - t < 2000, error?.message)
+  // The same plan can be sent once the node answers.
+  reset()
+  const flaky = createNode({ chain: 'drop' })
+  const plan = planMod.preparePlan(base)
+  const refused = await inNode(flaky, () => run.startDisperse(plan, base.privateKey).then(() => null, (e) => e))
+  const back = createNode()
+  await inNode(back, async () => {
+    await run.startDisperse(plan, base.privateKey)
+    await until(() => plan.record.status !== 'running')
+  })
+  record('NV-254 after a refusal the same plan can be sent once', !!refused && flaky.executed.length === 0 && back.executed.length === 1 && plan.record.status === 'success')
 }
 await vite.close()
 finish()
