@@ -1,4 +1,5 @@
 import { Transaction } from '@mysten/sui/transactions'
+import { assertNodeNetwork } from '../chain'
 import { INTERRUPTED_TEXT, createRecordStore } from '../recordStore'
 import { withSendLock } from '../sendLock'
 import { submitTransaction } from '../submit'
@@ -101,8 +102,8 @@ async function runBatches(plan: PreparedPlan, signer: SuiSigner) {
 }
 
 /**
- * Starts a confirmed plan. Resolves once the task lock is held and the record is stored, then keeps sending in
- * this page (also while another tool is open). Rejects without sending or touching the stored record otherwise.
+ * Starts a confirmed plan. Resolves once the task lock is held, the node is confirmed to be on the selected network
+ * and the record is stored, then keeps sending in this page (also while another tool is open). Rejects without sending or touching the stored record otherwise.
  */
 export function startDisperse(plan: PreparedPlan, privateKey: string): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -110,6 +111,7 @@ export function startDisperse(plan: PreparedPlan, privateKey: string): Promise<v
     const signer = resolveSigner(privateKey)
     assertSender(signer, plan.record.sender)
     withSendLock(async () => {
+      await assertNodeNetwork(plan.record.config)
       plan.record.status = 'running'
       try {
         disperseRecords.save({ ...plan.record })

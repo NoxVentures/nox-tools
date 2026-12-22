@@ -62,7 +62,7 @@ export default function AccountFields({ role, network, rpcUrl, onNetwork, onRpcU
             data-testid="sui-rpc"
           />
           <span id="sui-rpc-help" className={ui.help}>
-            Sui gRPC 节点，HTTPS，需允许浏览器跨域访问。请确认它属于所选网络，本页不会检查。
+            Sui gRPC 节点，HTTPS，需允许浏览器跨域访问。发送前会核对它是否属于所选网络。
           </span>
         </div>
       </div>
