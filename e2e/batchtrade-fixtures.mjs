@@ -74,6 +74,7 @@ export function createWorld(options = {}) {
     raw: [], // every signed transaction that reached the fixture: { raw, hash, from, tx }
     methods: {},
     delay: 0,
+    hold: null, // a promise: replies wait for it, so a test can look at the loading state for as long as it needs
     ...options,
   }
   const allowances = new Map()
@@ -175,6 +176,7 @@ export function createWorld(options = {}) {
   /** JSON-RPC body (single or batch) → { status, body } */
   const handle = async (body) => {
     if (w.mode === 'error') return { status: 500, body: { error: 'fixture error' } }
+    if (w.hold) await w.hold
     if (w.delay) await new Promise((r) => setTimeout(r, w.delay))
     return { status: 200, body: Array.isArray(body) ? await Promise.all(body.map(answer)) : await answer(body) }
   }
