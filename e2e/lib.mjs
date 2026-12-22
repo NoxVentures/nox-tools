@@ -14,7 +14,9 @@ const TYPES = {
   '.wasm': 'application/wasm',
 }
 
+/** With E2E_ORIGIN set (NV-260: the running container) the tests use that server instead of serving dist/ here. */
 export async function startServer(dist = DIST) {
+  if (process.env.E2E_ORIGIN) return { server: { close() {} }, origin: process.env.E2E_ORIGIN }
   await stat(join(dist, 'index.html')) // fail fast when build is missing
   const server = createServer(async (req, res) => {
     const url = new URL(req.url || '/', 'http://127.0.0.1')
