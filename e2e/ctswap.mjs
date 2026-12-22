@@ -357,13 +357,15 @@ async function loadingAndStop(browser) {
   await ready(page)
   record('wallets per batch come from the batch trade settings and are shown', /每批钱包数（同批量交易设置）2/.test(await text(page, 'sum-list')), await text(page, 'sum-list'))
   await importGroup(page)
-  w.delay = 400
+  let release
+  w.hold = new Promise((ok) => (release = ok))
   await id(page, 'query-balances').click()
   await id(page, 'query-balances').filter({ hasText: '查询中' }).waitFor()
   record('balance query running: button off, reason shown', isOff(await style(id(page, 'query-balances'))) && (await text(page, 'problem')).includes('正在查询余额'))
   await shot(page, 'dark-1440-balance-loading')
+  w.hold = null
+  release()
   await page.waitForFunction(() => [...document.querySelectorAll('[data-testid="cell-native"]')].every((c) => c.textContent === '2.5000'))
-  w.delay = 0
   await trade(page)
   await rowsWith(page, 'success', 5)
   await idle(page)

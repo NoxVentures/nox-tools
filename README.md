@@ -32,9 +32,32 @@ pnpm run test:e2e      # 在 dist/ 上跑视口冒烟（先 build）
 
 不要手改其中的色值；需要更新时从 sso 重新拷贝并更新上面的记录。
 
+## 容器
+
+`Dockerfile` 构建静态文件并由 nginx（`nginx.conf`，容器端口 80）提供。HTTPS 由前面的代理处理。
+
+```bash
+docker build -t nox-tools .
+docker run --rm -p 8080:80 nox-tools    # http://127.0.0.1:8080
+```
+
+可选构建变量用 `--build-arg` 传入，不设置也能正常使用：
+
+| 变量 | 作用 |
+| --- | --- |
+| `VITE_NOX_HUB_URL` | 产品栏「返回 Hub」链接 |
+| `VITE_NOX_PRODUCT_LINKS` | 产品栏链接，JSON：`{"terminal":"https://…"}` |
+| `VITE_NOX_RPC_URLS` | 各链默认 RPC，JSON：`{"56":"https://…"}` |
+| `VITE_NOX_BATCHTRADE_TOKEN` | 批量交易预填的子币地址 |
+
+**这些值会写进公开的 JS 文件，任何访问者都能看到。不要放密钥或带 key 的 RPC 地址。** Dokku 上用 `docker-options:add <应用> build '--build-arg 变量=值'` 设置，改动后须重新构建。
+
+CI 的 `container` 任务会构建并启动容器，用 `e2e/container.mjs` 检查路由、404、文件类型、缓存和响应头，再对容器跑全部页面测试。修改响应头时，`nginx.conf` 和 `e2e/container.mjs` 要一起改；`add_header` 只写在 `server` 一级。
+
 ## 部署与安全
 
-- 本仓不部署。域名与部署留待负责人在后续任务指定。
+- 部署方式由负责人确定（NV-257），部署须单独授权；合并到 `main` 不会自动部署。
+
 - 本仓是公开仓库，不含任何凭据、私钥或助记词；不要提交 `.env` 或任何密钥。
 - 不接入登录 / SSO，不调用后端。
 

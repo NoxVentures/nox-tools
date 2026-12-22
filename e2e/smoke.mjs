@@ -2,46 +2,17 @@
 // 127.0.0.1 and checks the desktop gate, shell dimensions, disabled state and flat colour for
 // 390/768/1023/1024 × dark/light.
 // All non-local requests are aborted; no backend, chain or wallet is contacted.
-import { createServer } from 'node:http'
-import { readFile, stat, mkdir } from 'node:fs/promises'
-import { extname, join, normalize, resolve } from 'node:path'
+import { mkdir } from 'node:fs/promises'
+import { join } from 'node:path'
 import { chromium } from 'playwright'
+import { startServer } from './lib.mjs'
 
-const DIST = resolve(process.cwd(), 'dist')
 const SHOT_DIR = process.env.SMOKE_SCREENSHOT_DIR || ''
 const GATE_TEXT = '请在桌面端操作'
 const WIDTHS = [390, 768, 1023, 1024]
 const THEMES = ['dark', 'light']
 const FLAT = { dark: 'rgb(154, 166, 173)', light: 'rgb(93, 107, 117)' }
 const ACCENT = { dark: 'rgb(47, 212, 124)', light: 'rgb(8, 119, 71)' }
-
-const TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.json': 'application/json',
-}
-
-function startServer() {
-  const server = createServer(async (req, res) => {
-    const url = new URL(req.url || '/', 'http://127.0.0.1')
-    let file = normalize(join(DIST, decodeURIComponent(url.pathname)))
-    if (!file.startsWith(DIST)) {
-      res.writeHead(403).end()
-      return
-    }
-    try {
-      if (!(await stat(file)).isFile()) throw new Error('not a file')
-    } catch {
-      file = join(DIST, 'index.html') // SPA fallback
-    }
-    const body = await readFile(file)
-    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' })
-    res.end(body)
-  })
-  return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)))
-}
 
 const results = []
 function record(name, passed, detail) {
@@ -51,11 +22,9 @@ function record(name, passed, detail) {
 const near = (a, b, tol) => Math.abs(a - b) <= tol
 
 async function main() {
-  await stat(join(DIST, 'index.html')) // fail fast when build is missing
   if (SHOT_DIR) await mkdir(SHOT_DIR, { recursive: true })
 
-  const server = await startServer()
-  const origin = `http://127.0.0.1:${server.address().port}`
+  const { server, origin } = await startServer()
   const executablePath = process.env.CHROME_PATH || process.env.PLAYWRIGHT_CHROMIUM || undefined
   const browser = await chromium.launch({ executablePath })
 

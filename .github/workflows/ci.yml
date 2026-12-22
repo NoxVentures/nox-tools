@@ -31,3 +31,36 @@ jobs:
       - name: E2E smoke + wallet + disperse + batch trade + CT Swap + Sui disperse + Sui coin regression
         if: ${{ !cancelled() && success() }}
         run: pnpm exec playwright install --with-deps chromium && pnpm run test:e2e
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+      - name: Build the image (no build variables)
+        run: docker build -t nox-tools:ci .
+      - name: Start it and copy its files out
+        run: |
+          docker run -d --name nox-tools -p 127.0.0.1:8080:80 nox-tools:ci
+          docker exec nox-tools nginx -t
+          docker cp nox-tools:/usr/share/nginx/html container-dist
+          curl -sS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:8080/
+      - name: Install test tools
+        run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+      - name: Routes, status codes, types, caching, headers, policy
+        env:
+          E2E_ORIGIN: http://127.0.0.1:8080
+          E2E_DIST: container-dist
+        run: node e2e/container.mjs
+      - name: All page tests against the container
+        env:
+          E2E_ORIGIN: http://127.0.0.1:8080
+          E2E_DIST: container-dist
+        run: pnpm run test:e2e
+      - name: Container log
+        if: ${{ failure() }}
+        run: docker logs --tail 100 nox-tools
