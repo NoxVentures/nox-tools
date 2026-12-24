@@ -1,12 +1,12 @@
 /* global URLSearchParams */
-// NV-250 Sui disperse regression (T2, T3). Serves dist/ on 127.0.0.1 and drives /sui/disperse in Chromium.
+// NV-250 Sui disperse regression (T2, T3); NV-275 wait limit, reasons, stop (part waits). Serves dist/ on 127.0.0.1 and drives /sui/disperse in Chromium.
 //
 // - Keys are throwaway keys derived in sui-node.mjs. Every request to the RPC host is answered by an in-memory node;
 //   transactions are recorded there and never broadcast. Every other non-local request is aborted and reported.
 // - Key-leak scan: every request (URL, headers, body, also base64-decoded), console message, page error, storage write,
 //   exported file and the page DOM is searched for any 16-character piece of a key (suiprivkey, hex, base64).
 //
-// Run: pnpm run build && node e2e/sui-disperse.mjs [part …]   parts: dark light rules gate (default: all, in parallel)
+// Run: pnpm run build && node e2e/sui-disperse.mjs [part …]   parts: dark light rules waits gate (default: all, in parallel)
 //      (CHROME_PATH optional; SHOT_DIR=… saves screenshots)
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -305,6 +305,184 @@ async function rules(browser) {
   }
 }
 
+/** NV-275: wait limit, late answers, failure reasons, stop button. The page clock is moved forward; the node is not. */
+async function waits(browser) {
+  const LIMIT = 60_000
+  const start = async (node, form = {}, theme = 'dark') => {
+    const c = await openContext(browser, { theme, node, store: STORE })
+    await c.context.clock.install()
+    const page = await openPage(c.context)
+    await fill(page, form)
+    await check(page)
+    await send(page)
+    return { ...c, page }
+  }
+  const batch = (page, n, status) => page.waitForFunction(([n, s]) => document.querySelectorAll('[data-testid="batch"]')[n]?.dataset.status === s, [n, status])
+  const forward = (page, ms) => page.clock.fastForward(ms)
+  const reason = (page) => id(page, 'record-reason').innerText({ timeout: 3000 }).catch(() => '')
+  const snap = async (page) => JSON.stringify(await stored(page))
+  const at = (n, kind) => (i) => (i === n ? kind : 'ok')
+  const one = async (name, fn) => {
+    const open = []
+    const go = async (...a) => {
+      const c = await start(...a)
+      open.push(c)
+      return c
+    }
+    try {
+      await fn(go)
+    } catch (e) {
+      record(`${name}: finished`, false, String(e.message ?? e).split('\n')[0])
+    } finally {
+      for (const c of open) {
+        await scanPage(c.page).catch(() => {})
+        await c.context.close()
+      }
+    }
+  }
+  const stopped = (page) => settled(page, 'stopped', 4000)
+
+  await Promise.all([
+    one('A1 silent while building', async (go) => {
+      const { page, node } = await go({ simulate: at(0, 'held') })
+      await batch(page, 0, 'preparing')
+      while (!node.simulated) await page.waitForTimeout(20)
+      await forward(page, LIMIT - 5000)
+      record('A1 silent while building: still waiting before the limit', (await states(page)) === 'preparing,pending,pending')
+      await forward(page, 6000)
+      await stopped(page)
+      const saved = await snap(page)
+      const text1 = await reason(page)
+      record('A1 silent while building: stopped at the limit, 未发送, nothing sent, no digest', (await labels(page)).join() === '未发送,未发送,未发送' && node.executed.length === 0 && (await page.locator('[data-testid="batch"] a').count()) === 0 && text1.includes('60 秒') && text1.includes('没有发送'), [await labels(page), text1])
+      await shot(page, 'dark-1440-17-build-limit')
+      node.release()
+      await page.waitForTimeout(800)
+      await forward(page, 5000)
+      record('A2 late answer to the build: nothing is signed or sent, record unchanged, form usable', node.executed.length === 0 && (await snap(page)) === saved && !(await style(id(page, 'preview'))).disabled)
+    }),
+    one('A1 silent after sending', async (go) => {
+      const { page, node } = await go({ execute: at(1, 'held') }, {}, 'light')
+      await batch(page, 0, 'success')
+      await forward(page, 1500)
+      await batch(page, 1, 'sending')
+      while (node.executed.length < 2) await page.waitForTimeout(20)
+      await forward(page, LIMIT + 1000)
+      await stopped(page)
+      const saved = await stored(page)
+      const why = await reason(page)
+      record('A1 silent after sending: 结果待核实 with its digest, later batch 未发送', (await labels(page)).join() === '成功,结果待核实,未发送' && saved.batches[1].digest === node.executed[1].digest && why.includes('60 秒') && (await id(page, 'unresolved').isVisible()), [await labels(page), why])
+      await shot(page, 'light-1440-18-send-limit')
+      await forward(page, 120_000)
+      await page.waitForTimeout(500)
+      record('A1 silent after sending: no later batch, no retry', node.executed.length === 2)
+      // a new run, then the late answer of the old one
+      await fill(page, { csv: listCsv(1, '1', 50) })
+      await check(page)
+      await send(page)
+      await settled(page, 'success')
+      const next = await snap(page)
+      node.release()
+      await page.waitForTimeout(500)
+      record('A2 late answer after the limit: the record of the next run is untouched, nothing more is sent', (await snap(page)) === next && node.executed.length === 3 && JSON.parse(next).id !== saved.id)
+    }),
+    // ---- reasons ----
+    ...[
+      ['Gas 不足', { simulate: () => ({ code: 3, message: 'Error checking transaction input objects: Balance of gas object 10 is lower than the needed amount: 5000000' }) }, {}, ['SUI 不足以支付 Gas', 'lower than the needed amount'], '未发送', '19-gas'],
+      ['余额不足', { coinBalance: 1n }, { coinType: TOKEN }, ['代币余额不足', 'Required: 2000000000, Available: 2'], '未发送'],
+      ['Package ID 错误', { simulate: () => ({ code: 3, message: `object ${PACKAGE_ID} is not a package` }) }, {}, ['找不到合约', 'Package ID', 'is not a package'], '未发送'],
+      ['网络不通', { simulate: () => 'drop' }, {}, ['连不上 RPC 节点'], '未发送'],
+      ['链上失败', { execute: () => ({ failed: { description: 'MoveAbort', command: 1n, errorDetails: { oneofKind: 'abort', abort: { abortCode: 7n, location: { package: PACKAGE_ID, module: 'batch_airdrop', functionName: 'disperse_token' } } } } }) }, {}, ['合约执行中止', '链上返回', 'abort code: 7'], '链上失败', '20-abort'],
+    ].map(([name, node, form, want, label, shotName]) =>
+      one(`A3 ${name}`, async (go) => {
+        const { page } = await go(node, form)
+        await stopped(page)
+        const why = await reason(page)
+        record(`A3 ${name}: readable reason with the original text`, want.every((w) => why.includes(w)) && (await labels(page))[0] === label, [await labels(page), why])
+        if (shotName) await shot(page, `dark-1440-${shotName}`)
+      }),
+    ),
+    one('A3 node address', async (go) => {
+      const TOKEN_PART = 'v3ryS3cretTok3n'
+      const { page } = await go({ simulate: () => ({ code: 14, message: `upstream ${RPC}/${TOKEN_PART}/x refused key ${TOKEN_PART} at rpc.fixture.invalid` }) }, { rpc: `${RPC}/${TOKEN_PART}` })
+      await stopped(page)
+      const why = await reason(page)
+      record('A3 the reason hides the node address and its token', why.includes('refused key') && !why.includes(TOKEN_PART) && !why.includes('fixture.invalid') && !(await stored(page)).reason.includes(TOKEN_PART), why)
+    }),
+    // ---- stop ----
+    one('A4 stop during the interval', async (go) => {
+      const { page, node } = await go({}, { batchIntervalSeconds: '3600' })
+      await batch(page, 1, 'waiting')
+      record('A4 stop button offered during the interval: 立即停止', (await text(page, 'stop')) === '立即停止')
+      await shot(page, 'dark-1440-21-stop-offered')
+      await id(page, 'stop').click()
+      await stopped(page)
+      record('A4 stop during the interval: at once; sent batch kept, the rest 未发送, said so without an error', (await labels(page)).join() === '成功,未发送,未发送' && (await text(page, 'record-stopped')).includes('其余 2 批没有发送') && (await id(page, 'record-error').count()) === 0 && (await id(page, 'countdown').count()) === 0 && (await id(page, 'stop').count()) === 0, await labels(page))
+      await shot(page, 'dark-1440-22-stopped')
+      const saved = await snap(page)
+      await forward(page, 3_700_000)
+      await page.waitForTimeout(500)
+      record('A4 stop during the interval: nothing is sent when the interval would have ended', node.executed.length === 1 && (await snap(page)) === saved)
+      const [d] = await Promise.all([page.waitForEvent('download'), id(page, 'export').click()])
+      const file = await readFile(await d.path(), 'utf8')
+      haystack.push(file)
+      record('A4 export after a stop equals the stored record', JSON.stringify(JSON.parse(file)) === saved)
+      await page.reload()
+      await stopped(page)
+      record('A4 reload after a stop: same record, same labels', (await snap(page)) === saved && (await labels(page)).join() === '成功,未发送,未发送' && (await id(page, 'record-stopped').isVisible()))
+    }),
+    one('A4 stop while sending', async (go) => {
+      const { context, page, node } = await go({ execute: at(0, 'held') })
+      await batch(page, 0, 'sending')
+      while (!node.executed.length) await page.waitForTimeout(20)
+      record('A4 stop button while sending: 发完当前批次后停止', (await text(page, 'stop')) === '发完当前批次后停止')
+      const tab = await openPage(context)
+      await tab.locator('[data-testid="record"][data-place="elsewhere"]').waitFor()
+      record('A4 another tab only watches: no stop button', (await id(tab, 'stop').count()) === 0)
+      await id(page, 'stop').click()
+      await id(page, 'stopping').waitFor()
+      record('A4 stop while sending: waits for the batch, button locked', (await states(page)) === 'sending,pending,pending' && isOff(await style(id(page, 'stop'))))
+      await shot(page, 'dark-1440-23-stopping')
+      await id(tab, 'stopping').waitFor()
+      node.release()
+      await stopped(page)
+      await stopped(tab)
+      record('A4 stop while sending: the batch gets its result, the rest 未发送, in both tabs', (await labels(page)).join() === '成功,未发送,未发送' && (await labels(tab)).join() === '成功,未发送,未发送')
+      const saved = await snap(page)
+      await forward(page, 60_000)
+      await page.waitForTimeout(500)
+      record('A4 stop while sending: nothing follows', node.executed.length === 1 && (await snap(page)) === saved)
+    }),
+    one('A4 stop, then no answer', async (go) => {
+      const { page, node } = await go({ execute: () => 'hang' })
+      await batch(page, 0, 'sending')
+      while (!node.executed.length) await page.waitForTimeout(20)
+      await id(page, 'stop').click()
+      await forward(page, LIMIT + 1000)
+      await stopped(page)
+      record('A4 stop requested, batch never answered: 结果待核实, not a clean stop', (await labels(page)).join() === '结果待核实,未发送,未发送' && (await id(page, 'record-stopped').count()) === 0 && (await id(page, 'record-error').isVisible()))
+    }),
+    one('A4 stop, then reload', async (go) => {
+      const { page, node } = await go({ execute: () => 'hang' })
+      await batch(page, 0, 'sending')
+      while (!node.executed.length) await page.waitForTimeout(20)
+      await id(page, 'stop').click()
+      await id(page, 'stopping').waitFor()
+      await page.reload()
+      await stopped(page)
+      await page.waitForTimeout(500)
+      record('A4 reload while stopping: 结果待核实, the rest 未发送, not resent', (await labels(page)).join() === '结果待核实,未发送,未发送' && node.executed.length === 1 && (await id(page, 'stopping').count()) === 0 && (await id(page, 'record-stopped').count()) === 0)
+    }),
+    one('A4 last batch', async (go) => {
+      const { page, node } = await go({ execute: at(0, 'held') }, { csv: listCsv(2) })
+      await batch(page, 0, 'sending')
+      while (!node.executed.length) await page.waitForTimeout(20)
+      record('A4 last batch: nothing left to stop, no button', (await id(page, 'stop').count()) === 0)
+      node.release()
+      await settled(page, 'success')
+    }),
+  ])
+}
+
 async function gate(browser) {
   const assets = (await readdir(join(DIST, 'assets'))).filter((f) => f.endsWith('.js'))
   const withSdk = []
@@ -366,4 +544,4 @@ async function gate(browser) {
   await context.close()
 }
 
-await runParts({ dark: (b) => mainFlow(b, 'dark'), light: (b) => mainFlow(b, 'light'), rules, gate })
+await runParts({ dark: (b) => mainFlow(b, 'dark'), light: (b) => mainFlow(b, 'light'), rules, waits, gate })

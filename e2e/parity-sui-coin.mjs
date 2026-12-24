@@ -19,7 +19,8 @@ const { record, finish } = recorder()
 const KEY = 'nox-tools.sui_coin_record'
 
 const app = await loader()
-const [meta, build, planMod, run, dispersePlan, disperseRun] = await app.load(['coin/metadata.ts', 'coin/build.ts', 'coin/plan.ts', 'coin/run.ts', 'disperse/plan.ts', 'disperse/run.ts'].map((p) => `/src/lib/sui/${p}`))
+const [meta, build, planMod, run, dispersePlan, disperseRun, submit] = await app.load(['coin/metadata.ts', 'coin/build.ts', 'coin/plan.ts', 'coin/run.ts', 'disperse/plan.ts', 'disperse/run.ts', 'submit.ts'].map((p) => `/src/lib/sui/${p}`))
+env.limitMs = submit.WAIT_LIMIT_MS
 const snapshots = JSON.parse(await readFile(new URL('../public/sui-compiler/coin-framework.json', import.meta.url), 'utf8'))
 // The compiler takes seconds per contract: each side compiles a given source once.
 const cached = (run) => {
@@ -149,11 +150,13 @@ const EXPECT = {
 
 // ---- runners --------------------------------------------------------------------------------------
 const strip = (p) => p && { ...p, id: '', createdAt: '' }
+/** `reason` (NV-275) is the only field the source does not have; it is checked on its own below. */
+const withoutReason = ({ reason, ...record }) => (void reason, record)
 const outcome = (node, final) => ({
   sent: node.executed.map((e) => ({ tx: hash(Buffer.from(e.bytes).toString('hex')), signature: hash(e.signature), digest: e.digest, url: e.baseUrl })),
   calls: node.calls.slice().sort().join(' '),
   writes: env.writes.map(([, v]) => JSON.parse(v)).map((r) => [r.status, r.digest ? 'digest' : '', r.coinType ?? '', r.error ?? ''].join('|')),
-  final: strip(final),
+  final: strip(withoutReason(final)),
 })
 const asError = (p) => p.then((ok) => ({ ok }), (e) => ({ error: e.message }))
 
@@ -284,6 +287,41 @@ await refused('storage refused', /无法保存/, { setup: () => (env.failSave = 
   record('a missing framework package fails instead of being downloaded', /合约编译失败|未知依赖/.test(remote.error), remote)
 }
 
+// ---- wait limit, late answers, reasons (NV-275) ---------------------------------------------------
+{
+  const start = async (options, limitAfter = null) => {
+    reset()
+    env.limitAfter = limitAfter
+    const node = createNode(options)
+    const p = await planMod.prepareCoin(form, compile)
+    await inNode(node, async () => {
+      await run.startPublish(p, form.privateKey)
+      await until(() => p.record.status !== 'publishing' && !env.listeners.has('beforeunload'))
+    })
+    return { node, r: JSON.parse(env.storage.get(KEY)) }
+  }
+  const late = async (node) => {
+    const [n, saved] = [env.writes.length, env.storage.get(KEY)]
+    await inNode(node, async () => {
+      node.release()
+      await sleep(60)
+    })
+    return env.writes.length === n && env.storage.get(KEY) === saved
+  }
+  {
+    const { node, r } = await start({ simulate: () => 'held' }, 40)
+    record('A1 limit while building: 发布失败, not sent, no digest', r.status === 'failed' && !r.digest && node.executed.length === 0 && /60 秒.*没有发送/.test(r.reason), r)
+    record('A2 late answer to the build: not sent, nothing stored', (await late(node)) && node.executed.length === 0)
+  }
+  for (const answer of ['held', 'held-failed']) {
+    const { node, r } = await start({ execute: () => answer }, 40)
+    record(`A1 limit after sending (${answer}): unknown with digest, sent once`, r.status === 'unknown' && r.digest === node.executed[0].digest && node.executed.length === 1 && /60 秒/.test(r.reason), r)
+    record(`A2 late answer after sending (${answer}): stays unknown`, (await late(node)) && node.executed.length === 1)
+  }
+  const reason = async (options) => (await start(options)).r.reason ?? ''
+  record('A3 reasons: Gas, connection, on-chain failure; none on success', (await reason({ simulate: () => ({ failed: { description: 'Insufficient Gas.' } }) })).startsWith('SUI 不足以支付 Gas') && (await reason({ simulate: () => 'drop' })).includes('连不上 RPC 节点') && (await reason({ execute: () => 'failed' })).includes('链上返回：MoveAbort') && (await reason({})) === '')
+}
+
 // ---- one lock, two tools --------------------------------------------------------------------------
 {
   const seed = { kind: 'coin', id: 'x', sender: K.ed.address, walletMode: 'custom', network: 'testnet', rpcUrl: form.rpcUrl, metadata: base, status: 'publishing', createdAt: '' }
@@ -310,6 +348,7 @@ await refused('storage refused', /无法保存/, { setup: () => (env.failSave = 
   env.storage.set(KEY, JSON.stringify({ ...seed, status: 'success' }))
   const node = createNode({ execute: () => 'hang' })
   const p = dispersePlan.preparePlan({ privateKey: form.privateKey, network: 'testnet', rpcUrl: form.rpcUrl, packageId: PUBLISHED.package, coinType: '0x2::sui::SUI', decimals: 9, batchSize: 1, batchIntervalSeconds: 1, csv: `address,amount\n${K.k1.address},1` })
+  env.limitAfter = 1000 // the abandoned run must not keep this process waiting for the full limit
   await inNode(node, async () => {
     await disperseRun.startDisperse(p, form.privateKey)
     await until(() => node.executed.length === 1)
