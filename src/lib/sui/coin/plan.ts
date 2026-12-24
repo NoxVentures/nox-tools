@@ -21,6 +21,8 @@ export interface CoinRecord extends RpcConfig {
   metadataId?: string
   upgradeCap?: string
   error?: string
+  /** Why it failed or is open: readable text with the original message (NV-275; the source has no such field). */
+  reason?: string
 }
 
 export interface PreparedCoin {

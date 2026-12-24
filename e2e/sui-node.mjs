@@ -75,12 +75,16 @@ function moduleName(module) {
 /**
  * options.execute(i): outcome of the i-th executed transaction (0-based):
  *   'ok' | 'failed' (on-chain failure) | 'no-package' (published, but the node lists no objects) | 'timeout' (DEADLINE_EXCEEDED) | 'drop' (connection lost) | 'hang' (never answers)
- * options.simulate(i): 'ok' | 'failed' | 'drop'
+ *   | 'held' / 'held-failed' (answers 'ok' / 'failed' only after node.release()) | { code, message } (gRPC error) | { failed: ExecutionError } (on-chain failure with details)
+ * options.simulate(i): 'ok' | 'failed' | 'drop' | 'hang' | 'held' | { code, message } | { failed: ExecutionError }
  * options.chain: the network the node belongs to (key of CHAIN), or 'none' (no identifier) | 'drop' | 'refused' | 'hang'
  * options.addressBalance: SUI held as address balance; options.coins: number of token coin objects
  */
 export function createNode({ execute = () => 'ok', simulate = () => 'ok', chain = 'testnet', addressBalance = 0n, coins = 2, coinBalance = 1n << 62n } = {}) {
-  const node = { calls: [], executed: [], simulated: 0 }
+  const waiting = []
+  const node = { calls: [], executed: [], simulated: 0, release: () => waiting.splice(0).forEach((go) => go()) }
+  const held = () => new Promise((go) => waiting.push(go))
+  const never = () => new Promise(() => {})
 
   async function handle(url, body) {
     const method = new URL(url).pathname.split('/').pop()
@@ -112,11 +116,14 @@ export function createNode({ execute = () => 'ok', simulate = () => 'ok', chain 
       case 'SimulateTransaction': {
         const outcome = simulate(node.simulated++)
         if (outcome === 'drop') return null
+        if (outcome === 'hang') return never()
+        if (outcome === 'held') await held()
+        if (outcome.code) return refuse(outcome.code, outcome.message)
         const { transaction } = G.SimulateTransactionRequest.fromBinary(message)
-        const failed = outcome === 'failed'
+        const failed = outcome === 'failed' ? { description: 'InsufficientCoinBalance' } : outcome.failed
         return reply(G.SimulateTransactionResponse, {
           transaction: {
-            effects: { epoch: 100n, status: failed ? { success: false, error: { description: 'InsufficientCoinBalance' } } : { success: true } },
+            effects: { epoch: 100n, status: failed ? { success: false, error: failed } : { success: true } },
             transaction: {
               ...transaction,
               gasPayment: { objects: [{ objectId: addr(0xfee), version: 3n, digest: digestOf(8) }], owner: transaction.sender, price: 1000n, budget: 5_000_000n },
@@ -132,13 +139,16 @@ export function createNode({ execute = () => 'ok', simulate = () => 'ok', chain 
         const i = node.executed.length
         node.executed.push({ bytes, signature, digest, at: Date.now(), baseUrl: url.slice(0, url.lastIndexOf('/sui.rpc')) })
         const outcome = execute(i)
-        if (outcome === 'hang') return new Promise(() => {})
+        if (outcome === 'hang') return never()
+        if (outcome === 'held' || outcome === 'held-failed') await held()
+        if (outcome.code) return refuse(outcome.code, outcome.message)
         if (outcome === 'drop') return null
         if (outcome === 'timeout') return refuse(4, 'deadline exceeded')
+        const failed = outcome === 'failed' || outcome === 'held-failed' ? { description: 'MoveAbort' } : outcome.failed
         return reply(G.ExecuteTransactionResponse, {
           transaction: {
             digest,
-            effects: { changedObjects: outcome === 'failed' ? [] : published(bytes, outcome), epoch: 100n, transactionDigest: digest, status: outcome === 'failed' ? { success: false, error: { description: 'MoveAbort' } } : { success: true }, gasUsed: { computationCost: 1n, storageCost: 1n, storageRebate: 0n, nonRefundableStorageFee: 0n } },
+            effects: { changedObjects: failed ? [] : published(bytes, outcome), epoch: 100n, transactionDigest: digest, status: failed ? { success: false, error: failed } : { success: true }, gasUsed: { computationCost: 1n, storageCost: 1n, storageRebate: 0n, nonRefundableStorageFee: 0n } },
           },
         })
       }

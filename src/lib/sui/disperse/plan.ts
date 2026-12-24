@@ -35,6 +35,10 @@ export interface DisperseRecord {
   status: 'preview' | 'running' | 'success' | 'stopped'
   nextBatchAt?: number
   error?: string
+  /** Why it stopped: readable text with the original message (NV-275; the source has no such field). */
+  reason?: string
+  /** The user asked to stop. Kept after a stop that left no failed or open batch. */
+  stopRequested?: true
 }
 
 export interface PreparedPlan {

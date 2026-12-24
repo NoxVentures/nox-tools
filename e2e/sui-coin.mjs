@@ -1,8 +1,8 @@
-// NV-251 Sui coin creation regression (T2, T3). Serves dist/ on 127.0.0.1 and drives /sui/coin in Chromium with the
+// NV-251 Sui coin creation regression (T2, T3); NV-275 wait limit and reasons (part waits). Serves dist/ on 127.0.0.1 and drives /sui/coin in Chromium with the
 // real Move compiler. Throwaway keys and the in-memory node only: nothing is broadcast (see sui-browser.mjs, which also
 // searches requests, console, DOM, storage writes and exports for any piece of a key).
 //
-// Run: pnpm run build && node e2e/sui-coin.mjs [part …]   parts: dark light rules gate (default: all, in parallel)
+// Run: pnpm run build && node e2e/sui-coin.mjs [part …]   parts: dark light rules waits gate (default: all, in parallel)
 //      (CHROME_PATH optional; SHOT_DIR=… saves screenshots)
 import { readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -231,6 +231,66 @@ async function rules(browser) {
   })
 }
 
+/** NV-275: wait limit, late answers, failure reasons. The page clock is moved forward; the node is not. */
+async function waits(browser) {
+  const LIMIT = 60_000
+  const outcome = { simulate: 'ok', execute: 'ok' }
+  const { context, node } = await openContext(browser, { store: STORE, node: { simulate: () => outcome.simulate, execute: () => outcome.execute } })
+  await context.clock.install()
+  const page = await openPage(context)
+  const publish = async (next) => {
+    Object.assign(outcome, { simulate: 'ok', execute: 'ok' }, next)
+    await fill(page)
+    await compile(page)
+    await send(page)
+    await id(page, 'publishing').waitFor({ timeout: 3000 }).catch(() => {}) // may already be over
+  }
+  const until = async (ok) => {
+    for (let i = 0; i < 200 && !ok(); i++) await page.waitForTimeout(25)
+  }
+  const reason = () => id(page, 'record-reason').innerText({ timeout: 3000 }).catch(() => '')
+  const snap = async () => JSON.stringify(await stored(page))
+  const label = () => text(page, 'coin-status')
+
+  await publish({ simulate: 'held' })
+  await until(() => node.simulated === 1)
+  await page.clock.fastForward(LIMIT - 5000)
+  record('A1 silent while building: still waiting before the limit', (await label()) === '发布中')
+  await page.clock.fastForward(6000)
+  await settled(page, 'failed', 4000)
+  let saved = await snap()
+  record('A1 silent while building: 发布失败, 没有发送, no digest', node.executed.length === 0 && !JSON.parse(saved).digest && (await reason()).includes('没有发送') && (await id(page, 'tx').count()) === 0, await reason())
+  await shot(page, 'dark-1440-14-build-limit')
+  node.release()
+  await page.waitForTimeout(800)
+  record('A2 late answer to the build: nothing is sent, record unchanged', node.executed.length === 0 && (await snap()) === saved)
+
+  await publish({ execute: 'held' })
+  await until(() => node.executed.length === 1)
+  await page.clock.fastForward(LIMIT + 1000)
+  await settled(page, 'unknown', 4000)
+  saved = await snap()
+  record('A1 silent after sending: 结果待核实 with its digest, warning on top', JSON.parse(saved).digest === node.executed[0].digest && (await reason()).includes('60 秒') && (await id(page, 'unresolved').isVisible()) && (await id(page, 'tx').isVisible()), await reason())
+  await shot(page, 'dark-1440-15-send-limit')
+  node.release()
+  await page.waitForTimeout(500)
+  await page.clock.fastForward(LIMIT)
+  record('A2 late answer after sending: stays 结果待核实, sent once', node.executed.length === 1 && (await snap()) === saved)
+  await page.reload()
+  await settled(page, 'unknown', 4000)
+  record('A1 reload keeps the reason', (await reason()).includes('60 秒') && (await snap()) === saved)
+
+  await publish({ simulate: { code: 3, message: 'Gas object does not have enough balance to cover minimal gas spend' } })
+  await settled(page, 'failed', 4000)
+  record('A3 Gas 不足: readable reason with the original text', (await reason()).includes('SUI 不足以支付 Gas') && (await reason()).includes('minimal gas spend'), await reason())
+  await publish({ execute: { failed: { description: 'Publish/Upgrade Error, Missing dependency.' } } })
+  await settled(page, 'failed', 4000)
+  record('A3 failed on chain: the error of the chain', (await reason()).includes('链上返回：Publish/Upgrade Error, Missing dependency.') && node.executed.length === 2, await reason())
+  await shot(page, 'dark-1440-16-chain-reason')
+  await scanPage(page)
+  await context.close()
+}
+
 async function gate(browser) {
   const compiler = (u) => /compiler\.worker|sui_move_wasm|coin-framework/.test(u)
   const files = await readdir(join(DIST, 'sui-compiler'))
@@ -289,4 +349,4 @@ async function gate(browser) {
   await context.close()
 }
 
-await runParts({ dark: (b) => mainFlow(b, 'dark'), light: (b) => mainFlow(b, 'light'), rules, gate })
+await runParts({ dark: (b) => mainFlow(b, 'dark'), light: (b) => mainFlow(b, 'light'), rules, waits, gate })

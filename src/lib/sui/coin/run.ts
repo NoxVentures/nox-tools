@@ -1,5 +1,6 @@
 import { Transaction } from '@mysten/sui/transactions'
 import { assertNodeNetwork } from '../chain'
+import { chainReason, rejectionReason } from '../reason'
 import { INTERRUPTED_TEXT, createRecordStore } from '../recordStore'
 import { withSendLock } from '../sendLock'
 import { submitTransaction } from '../submit'
@@ -24,6 +25,7 @@ export const coinRecords = createRecordStore<CoinRecord>({
 /** Publishes once. Never retries: a transaction whose outcome is open must be checked on chain first. */
 async function publish({ record, compiled }: PreparedCoin, signer: SuiSigner) {
   const save = () => coinRecords.save({ ...record })
+  let sending = false
   try {
     const tx = new Transaction()
     const [cap] = tx.publish(compiled)
@@ -33,11 +35,15 @@ async function publish({ record, compiled }: PreparedCoin, signer: SuiSigner) {
         record.digest = digest
         save()
       },
-      onSending: save,
+      onSending: () => {
+        save()
+        sending = true
+      },
     })
     if (result.FailedTransaction) {
       record.status = 'failed'
       record.error = '链上发布失败，请查看交易'
+      record.reason = chainReason(result.FailedTransaction.status.error?.message, record)
       return
     }
     record.status = 'success'
@@ -52,9 +58,10 @@ async function publish({ record, compiled }: PreparedCoin, signer: SuiSigner) {
       if (type.includes('::coin::CoinMetadata<')) record.metadataId = id
       if (type.endsWith('::package::UpgradeCap')) record.upgradeCap = id
     }
-  } catch {
-    record.status = record.digest ? 'unknown' : 'failed'
-    record.error = record.digest ? '交易结果待核实，请根据摘要查链，勿重复发布' : '发布准备失败，请检查 RPC、SUI Gas 和网络'
+  } catch (error) {
+    record.status = sending ? 'unknown' : 'failed'
+    record.reason = rejectionReason(error, record)
+    record.error = sending ? '交易结果待核实，请根据摘要查链，勿重复发布' : '发布准备失败，请检查 RPC、SUI Gas 和网络'
   } finally {
     try {
       save()

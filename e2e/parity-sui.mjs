@@ -20,7 +20,8 @@ const KEY = 'nox-tools.sui_disperse_record'
 
 // ---- modules --------------------------------------------------------------------------------------
 const app = await loader()
-const [csv, units, planMod, run, wallet, chain, input] = await app.load(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts', 'chain.ts', 'input.ts'].map((p) => `/src/lib/sui/${p}`))
+const [csv, units, planMod, run, wallet, chain, input, submit, reasons] = await app.load(['disperse/csv.ts', 'units.ts', 'disperse/plan.ts', 'disperse/run.ts', 'wallet.ts', 'chain.ts', 'input.ts', 'submit.ts', 'reason.ts'].map((p) => `/src/lib/sui/${p}`))
+env.limitMs = submit.WAIT_LIMIT_MS
 
 let source = null
 if (SRC) {
@@ -129,6 +130,8 @@ const runCases = {
 
 // ---- runners --------------------------------------------------------------------------------------
 const strip = (p) => p && { ...p, id: '' }
+/** `reason` (NV-275) is the only field the source does not have; it is checked on its own below. */
+const withoutReason = ({ reason, ...record }) => (void reason, record)
 /** Stored writes in order, without ids and clock values; long lists are hashed. */
 const trail = (raw) =>
   raw.map(([, v]) => {
@@ -140,7 +143,7 @@ const outcome = (node, final) => ({
   calls: node.calls.slice().sort().join(' '),
   waits: env.waits.slice(),
   writes: trail(env.writes),
-  final: hash(strip(final)),
+  final: hash(strip(withoutReason(final))),
   status: final.status,
   batches: final.batches.map((b) => b.status),
 })
@@ -356,6 +359,102 @@ record('formText: any line ending → CRLF, as FormData does', input.formText('a
     await until(() => plan.record.status !== 'running')
   })
   record('NV-254 after a refusal the same plan can be sent once', !!refused && flaky.executed.length === 0 && back.executed.length === 1 && plan.record.status === 'success')
+}
+
+// ---- wait limit, late answers, stop, reasons (NV-275) ---------------------------------------------
+{
+  const over = (p) => p.record.status !== 'running' && !env.listeners.has('beforeunload')
+  const start = async (options, form = {}, act = async () => {}, limitAfter = 40) => {
+    reset()
+    env.limitAfter = limitAfter
+    const node = createNode(options)
+    const plan = planMod.preparePlan({ ...base, batchSize: '1', ...form })
+    await inNode(node, async () => {
+      await run.startDisperse(plan, base.privateKey)
+      await act({ node, plan })
+      await until(() => over(plan))
+    })
+    return { node, plan, saved: env.storage.get(KEY), stored: () => JSON.parse(env.storage.get(KEY)), states: plan.record.batches.map((b) => b.status).join() }
+  }
+  record('NV-275 the wait limit is 60 seconds', submit.WAIT_LIMIT_MS === 60_000)
+  const late = async (r) => {
+    const n = env.writes.length
+    await inNode(r.node, async () => {
+      r.node.release()
+      await sleep(60)
+    })
+    return env.writes.length === n && env.storage.get(KEY) === r.saved
+  }
+  {
+    const r = await start({ simulate: () => 'held' })
+    record('A1 limit while building: stopped, not sent, no digest', r.states === 'preparing,pending,pending' && r.node.executed.length === 0 && !r.stored().batches[0].digest && /60 秒.*没有发送/.test(r.stored().reason), r.stored().reason)
+    record('A2 late answer to the build: not signed, not sent, nothing stored', (await late(r)) && r.node.executed.length === 0)
+  }
+  for (const answer of ['held', 'held-failed']) {
+    const r = await start({ execute: TIMES(answer, 1) })
+    record(`A1 limit after sending (${answer}): unknown with digest, no next batch, no retry`, r.states === 'success,unknown,pending' && r.node.executed.length === 2 && r.stored().batches[1].digest === r.node.executed[1].digest && /发出后节点 60 秒/.test(r.stored().reason), [r.states, r.stored().reason])
+    record(`A2 late answer after sending (${answer}): stays unknown, nothing stored or sent`, (await late(r)) && r.node.executed.length === 2)
+  }
+  {
+    const r = await start({}, { batchIntervalSeconds: '3600' }, async ({ node }) => {
+      globalThis.setTimeout = ((skip) => (fn, ms, ...a) => (ms === 3600_000 ? (env.waits.push(ms), 0) : skip(fn, ms, ...a)))(globalThis.setTimeout)
+      await until(() => env.waits.length === 1)
+      record('A4 (setup) in the interval after batch 1', node.executed.length === 1)
+      run.stopDisperse()
+    })
+    record('A4 stop in the interval: at once, rest unsent, no error', r.states === 'success,pending,pending' && r.stored().status === 'stopped' && !r.stored().error && !r.stored().reason && r.stored().stopRequested && !r.stored().nextBatchAt, r.stored())
+  }
+  {
+    const r = await start({ execute: TIMES('held', 1) }, {}, async ({ node }) => {
+      await until(() => node.executed.length === 2)
+      run.stopDisperse()
+      run.stopDisperse()
+      node.release()
+    }, null)
+    record('A4 stop while sending: the batch is settled, nothing follows', r.states === 'success,success,pending' && r.node.executed.length === 2 && r.stored().status === 'stopped', r.states)
+  }
+  {
+    const r = await start({}, {}, async () => run.stopDisperse())
+    record('A4 stop while the first batch is built: that batch is finished, the rest is not sent', r.states === 'success,pending,pending' && r.node.executed.length === 1)
+    run.stopDisperse()
+    record('A4 stop after the end does nothing', env.storage.get(KEY) === r.saved)
+    const again = await start({})
+    record('A4 the next run is not affected by an earlier stop', again.states === 'success,success,success' && !('stopRequested' in again.stored()))
+  }
+  {
+    reset()
+    env.failSave = (v) => JSON.parse(v).batches.some((b) => b.status === 'sending')
+    const node = createNode()
+    const plan = planMod.preparePlan(base)
+    await inNode(node, async () => {
+      await run.startDisperse(plan, base.privateKey)
+      await until(() => over(plan))
+    })
+    record('storage refused right before the send: shown as unsent, not as open', plan.record.batches[0].status === 'preparing' && node.executed.length === 0, plan.record)
+  }
+  // Texts of @mysten/sui and of the node software (sui-types error.rs, execution_status.rs; sui-rpc-api simulate).
+  const rpcUrl = 'https://abcdefghijkl0123.node.example/v1/s3cr3tT0ken%2Fx'
+  const why = (message, code = 'INVALID_ARGUMENT', ctx = {}) => reasons.rejectionReason(new Error(message, { cause: Object.assign(new Error('x'), { code }) }), { rpcUrl, packageId: PACKAGE_ID, ...ctx })
+  const table = [
+    ['No valid gas coins found for the transaction.', 'SUI 不足以支付 Gas'],
+    ['Balance of gas object 10 is lower than the needed amount: 100', 'SUI 不足以支付 Gas'],
+    ['Gas object does not have enough balance to cover minimal gas spend', 'SUI 不足以支付 Gas'],
+    ['Transaction fails in simulation: Insufficient Gas.', 'SUI 不足以支付 Gas'],
+    [`Insufficient balance of ${addr(7)}::gas::GAS for owner ${K.ed.address}. Required: 5, Available: 1`, '代币余额不足'],
+    ['Transaction fails in simulation: Insufficient coin balance for operation. in command 0', '余额不足'],
+    [`object ${PACKAGE_ID} is not a package`, '请检查 Package ID'],
+    [`Dependent package not found on-chain: ${PACKAGE_ID}`, '请检查 Package ID'],
+    [`Object ${PACKAGE_ID} not found`, '请检查 Package ID'],
+    [`unable to find function ${PACKAGE_ID}::batch_airdrop::disperse_token`, '请检查 Package ID'],
+    ['Move Runtime Abort. Location: x, Abort Code: 3', '合约执行中止'],
+  ]
+  const wrong = table.filter(([m, want]) => !why(m).startsWith(want) && !why(m).split('（')[0].includes(want)).map(([m]) => why(m))
+  record(`A3 ${table.length} node and SDK texts get their reason, original text attached`, wrong.length === 0 && table.every(([m]) => why(m).includes(m)), wrong)
+  record('A3 connection lost, refused, rate limit, unknown text', why('Failed to fetch', 'INTERNAL').includes('连不上 RPC 节点') && why('nope', 'UNAUTHENTICATED').includes('拒绝访问') && why('slow down', 'RESOURCE_EXHAUSTED').includes('限制了请求次数') && why('something new').startsWith('节点返回错误（原始信息：something new'), why('something new'))
+  const dirty = why(`see https://other.example/k?a=1 and ${rpcUrl} token s3cr3tT0ken/x or S3CR3TT0KEN%2Fx at abcdefghijkl0123 ${K.ed.privateKey} ${'z'.repeat(900)}`)
+  record('A3 reasons contain no URL, token, host name or key, and are cut', !/https?:|s3cr3t|abcdefghijkl0123|suiprivkey|example/i.test(dirty) && dirty.length < 400, dirty)
+  record('A3 percent-encoded and broken texts are readable', why('%E4%BD%99%E9%A2%9D').includes('余额') && why('100% wrong').includes('100% wrong'))
+  record('A3 on-chain reasons', reasons.chainReason(undefined, { rpcUrl }) === '链上没有返回原因' && reasons.chainReason('Insufficient Gas.', { rpcUrl }).startsWith('SUI 不足以支付 Gas（链上返回：') && reasons.chainReason('odd', { rpcUrl }) === '链上执行失败（链上返回：odd）')
 }
 await app.close()
 finish()

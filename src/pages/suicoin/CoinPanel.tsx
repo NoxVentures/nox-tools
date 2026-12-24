@@ -4,6 +4,7 @@ import tool from '../../components/tool.module.css'
 import sui from '../../components/sui/sui.module.css'
 import styles from './suicoin.module.css'
 import { NETWORK_LABEL, suiTxUrl } from '../../lib/sui/network'
+import { WAIT_LIMIT_SECONDS } from '../../lib/sui/submit'
 import type { CoinRecord } from '../../lib/sui/coin/plan'
 import type { RecordView } from '../../lib/sui/recordStore'
 import { STATUS_LABEL, disperseLink, expectedType, exportCoin } from './status'
@@ -45,12 +46,19 @@ export default function CoinPanel({ record, place, title }: { record: CoinRecord
       ) : null}
       {status === 'publishing' && place === 'here' ? (
         <div className={ui.notice} role="status" data-testid="publishing">
-          {record.digest ? '交易已构建，正在等待链上结果。' : '正在构建交易。'}请保持本标签页打开，不要重复发布。
+          {record.digest ? '交易已构建，正在等待链上结果。' : '正在构建交易。'}请保持本标签页打开，不要重复发布。节点 {WAIT_LIMIT_SECONDS} 秒没有回应会停止等待，不会重发。
         </div>
       ) : null}
       {record.error ? (
         <div className={`${ui.notice} ${status === 'unknown' ? ui.noticeWarn : ui.noticeError}`} role="alert" data-testid="record-error">
-          <span>{record.error}。</span>
+          <div>
+            {record.error}。
+            {record.reason ? (
+              <p className={sui.reason} data-testid="record-reason">
+                原因：{record.reason}
+              </p>
+            ) : null}
+          </div>
         </div>
       ) : null}
       {published && !record.coinType ? (

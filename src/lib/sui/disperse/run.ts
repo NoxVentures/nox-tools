@@ -1,5 +1,6 @@
 import { Transaction } from '@mysten/sui/transactions'
 import { assertNodeNetwork } from '../chain'
+import { chainReason, rejectionReason } from '../reason'
 import { INTERRUPTED_TEXT, createRecordStore } from '../recordStore'
 import { withSendLock } from '../sendLock'
 import { submitTransaction } from '../submit'
@@ -24,6 +25,7 @@ export const disperseRecords = createRecordStore<DisperseRecord>({
     status: 'stopped',
     error: INTERRUPTED_TEXT,
     nextBatchAt: undefined,
+    stopRequested: undefined,
     batches: r.batches.map((b) => (b.status === 'sending' || b.status === 'preparing' ? { ...b, status: 'unknown' } : b)),
   }),
 })
@@ -49,22 +51,53 @@ export function disperseTransaction(config: DisperseConfig, entries: DisperseEnt
   return tx
 }
 
-/** Sends the batches one after another. Stops at the first failure or unknown outcome; never retries. */
+let requestStop: (() => void) | null = null
+
+/**
+ * Stops the task of this page: at once during an interval, otherwise after the current batch has its outcome.
+ * A batch that is already being built or sent is not interrupted.
+ */
+export const stopDisperse = () => requestStop?.()
+
+/** Sends the batches one after another. Stops at the first failure or unknown outcome, or on request; never retries. */
 async function runBatches(plan: PreparedPlan, signer: SuiSigner) {
   const record = plan.record
   // Every state is published as a new object; `entries` is shared because it never changes.
   const copy = (): DisperseRecord => ({ ...record, batches: record.batches.map((b) => ({ ...b })) })
   const save = () => disperseRecords.save(copy())
+  const context = { rpcUrl: record.config.rpcUrl, packageId: record.config.packageId }
+  let endInterval = () => {}
+  requestStop = () => {
+    if (record.stopRequested) return
+    record.stopRequested = true
+    try {
+      save()
+    } catch {
+      disperseRecords.show(copy())
+    }
+    endInterval()
+  }
   try {
     for (const [i, entries] of plan.batches.entries()) {
       const batch = record.batches[i]
-      if (i) {
+      if (i && !record.stopRequested) {
         const wait = record.config.batchIntervalSeconds * 1000
         batch.status = 'waiting'
         record.nextBatchAt = Date.now() + wait
         save()
-        await new Promise((r) => setTimeout(r, wait))
+        await new Promise<void>((resolve) => {
+          const timer = setTimeout(resolve, wait)
+          endInterval = () => {
+            clearTimeout(timer)
+            resolve()
+          }
+        })
         delete record.nextBatchAt
+      }
+      if (i && record.stopRequested) {
+        batch.status = 'pending'
+        record.status = 'stopped'
+        return
       }
       const tx = disperseTransaction(record.config, entries)
       batch.status = 'preparing'
@@ -76,23 +109,32 @@ async function runBatches(plan: PreparedPlan, signer: SuiSigner) {
         },
         onSending: () => {
           batch.status = 'sending'
-          save()
+          try {
+            save()
+          } catch (error) {
+            batch.status = 'preparing' // not stored, so not sent
+            throw error
+          }
         },
       })
       if (result.FailedTransaction) {
         batch.status = 'failed'
+        record.reason = chainReason(result.FailedTransaction.status.error?.message, context)
         throw new Error('链上执行失败')
       }
       batch.status = 'success'
       save()
     }
     record.status = 'success'
-  } catch {
+  } catch (error) {
+    record.reason ??= rejectionReason(error, context)
     for (const b of record.batches) if (b.status === 'sending') b.status = 'unknown'
     record.status = 'stopped'
     record.error = '分发已停止。请核对已完成批次和交易摘要，勿重发完整名单'
   } finally {
+    requestStop = null
     delete record.nextBatchAt
+    if (record.error || record.status === 'success') delete record.stopRequested
     try {
       save()
     } catch {

@@ -6,7 +6,11 @@ import { createServer } from 'vite'
 
 const real = { setTimeout: globalThis.setTimeout, fetch: globalThis.fetch }
 /** lockHeld: false, or the tool another tab is sending for ('disperse' | 'coin'). */
-export const env = { storage: new Map(), writes: [], waits: [], failSave: null, lockHeld: false, listeners: new Map() }
+/*
+ * limitMs: the wait limit of submit.ts, set by the test; it is not a batch interval. limitAfter: fire it after this many
+ * real milliseconds (null: never within a test).
+ */
+export const env = { limitMs: 0, limitAfter: null, storage: new Map(), writes: [], waits: [], failSave: null, lockHeld: false, listeners: new Map() }
 const localStorage = {
   getItem: (k) => env.storage.get(k) ?? null,
   setItem: (k, v) => {
@@ -42,9 +46,10 @@ const locks = {
   query: async () => ({ held: [...mine, ...others()].map((name) => ({ name })) }),
 }
 Object.defineProperty(globalThis, 'navigator', { value: { locks }, configurable: true })
-export const reset = () => Object.assign(env, { storage: new Map(), writes: [], waits: [], failSave: null, lockHeld: false })
+export const reset = () => Object.assign(env, { limitAfter: null, storage: new Map(), writes: [], waits: [], failSave: null, lockHeld: false })
 // Batch intervals (whole seconds) are recorded and skipped, only while a plan runs.
 const skipWaits = (fn, ms, ...a) => {
+  if (ms === env.limitMs) return real.setTimeout(fn, env.limitAfter ?? ms, ...a)
   if (ms >= 1000 && ms % 1000 === 0 && ms <= 3600_000) {
     env.waits.push(ms)
     return real.setTimeout(fn, 0, ...a)
