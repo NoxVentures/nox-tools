@@ -77,3 +77,9 @@
 .wide {
   grid-column: span 2;
 }
+
+/* Why a task stopped, with the original text of the node or the chain. */
+.reason {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}

@@ -81,6 +81,7 @@ fieldset:disabled .drop input {
 .progress {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 4px 16px;
   margin: 0;

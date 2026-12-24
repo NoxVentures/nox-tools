@@ -32,6 +32,8 @@ export function batchLabel(batch: BatchRecord, plan: DisperseRecord['status']): 
 }
 
 export const isUnresolved = (r: DisperseRecord | null) => !!r?.batches.some((b) => b.status === 'unknown')
+/** Batches not started yet: a stop keeps them from being sent. */
+export const unsentCount = (r: DisperseRecord) => r.batches.filter((b) => b.status === 'pending' || b.status === 'waiting').length
 export const doneCount = (r: DisperseRecord) => r.batches.filter((b) => b.status === 'success').length
 
 export function duration(seconds: number): string {

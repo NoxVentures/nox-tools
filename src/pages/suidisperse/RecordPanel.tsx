@@ -5,9 +5,11 @@ import sui from '../../components/sui/sui.module.css'
 import styles from './suidisperse.module.css'
 import { suiTxUrl } from '../../lib/sui/network'
 import type { RecordView } from '../../lib/sui/recordStore'
+import { stopDisperse } from '../../lib/sui/disperse/run'
+import { WAIT_LIMIT_SECONDS } from '../../lib/sui/submit'
 import type { DisperseRecord } from '../../lib/sui/disperse/plan'
 import EntriesTable from './EntriesTable'
-import { PLAN_LABEL, batchLabel, doneCount, exportRecord } from './status'
+import { PLAN_LABEL, batchLabel, doneCount, exportRecord, unsentCount } from './status'
 
 const WINDOW = 200
 const TONE = { success: tool.ok, failed: tool.bad, unknown: tool.warnText } as Record<string, string | undefined>
@@ -29,6 +31,7 @@ export default function RecordPanel({ record, place }: { record: DisperseRecord;
   const open = record.batches.findIndex((b) => b.status !== 'success')
   const from = total <= WINDOW ? 0 : Math.min(Math.max(0, (open < 0 ? total : open) - 20), total - WINDOW)
   const rows = record.batches.slice(from, from + WINDOW)
+  const unsent = unsentCount(record)
   const unknown = record.batches.filter((b) => b.status === 'unknown')
 
   return (
@@ -54,10 +57,25 @@ export default function RecordPanel({ record, place }: { record: DisperseRecord;
       ) : null}
       {record.error ? (
         <div className={`${ui.notice} ${unknown.length ? ui.noticeWarn : ui.noticeError}`} role="alert" data-testid="record-error">
-          <span>
+          <div>
             {record.error}。
             {unknown.length ? `第 ${unknown.map((b) => b.number).join('、')} 批已构建或已发出，但没有拿到结果：请先打开交易核实。` : null}
-          </span>
+            {record.reason ? (
+              <p className={sui.reason} data-testid="record-reason">
+                原因：{record.reason}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {record.stopRequested && record.status === 'running' ? (
+        <div className={ui.notice} role="status" data-testid="stopping">
+          正在等待当前批次的结果，之后停止。后面的 {unsent} 批不会发送。
+        </div>
+      ) : null}
+      {record.stopRequested && record.status === 'stopped' ? (
+        <div className={ui.notice} role="status" data-testid="record-stopped">
+          已手动停止。已确认 {done} 批，其余 {unsent} 批没有发送。继续分发时，名单里只保留没有发送的地址。
         </div>
       ) : null}
 
@@ -69,6 +87,11 @@ export default function RecordPanel({ record, place }: { record: DisperseRecord;
           已确认 {done} / {total} 批
         </span>
         {record.nextBatchAt ? <Countdown at={record.nextBatchAt} /> : null}
+        {record.status === 'running' && place === 'here' && unsent > 0 ? (
+          <button type="button" className={`${ui.btn} ${ui.btnSm}`} disabled={record.stopRequested} onClick={stopDisperse} data-testid="stop">
+            {record.nextBatchAt ? '立即停止' : '发完当前批次后停止'}
+          </button>
+        ) : null}
       </p>
 
       <dl className={`${tool.facts} ${styles.gap}`}>
@@ -136,7 +159,7 @@ export default function RecordPanel({ record, place }: { record: DisperseRecord;
       </details>
       <p className={tool.help}>
         {record.status === 'running'
-          ? '切换到其他工具页会继续发送；关闭或刷新标签页会中断后面的批次。'
+          ? `切换到其他工具页会继续发送；关闭或刷新标签页会中断后面的批次。节点 ${WAIT_LIMIT_SECONDS} 秒没有回应会停止，不会重发。`
           : '记录只存在本浏览器，下次发送时会被替换。导出文件包含 RPC 地址，不包含私钥。'}
       </p>
     </section>
